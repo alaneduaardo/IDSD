@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IDSD — Intent-Driven Software Development</title>
+<link rel="stylesheet" href="reading.css">
+<body id="inicio">
+<header>
+  <a class="brand" href="#inicio"><svg width="48" height="36" viewBox="0 0 48 36" aria-hidden="true">
+    <circle cx="17" cy="21" r="11" stroke="#213ce4" stroke-width="7" fill="none"/>
+    <circle cx="31" cy="15" r="11" stroke="#ff4c1a" stroke-width="7" fill="none" style="mix-blend-mode:multiply"/>
+  </svg>IDSD</a>
+  <span lang="en">Intent-Driven<br>Software Development</span>
+  <nav aria-label="Capítulos">
+    <details>
+      <summary>Índice</summary>
+      <div>
+        <a href="#inicio">Abertura</a>
+        {{index}}
+      </div>
+    </details>
+  </nav>
+</header>
+<main>
+  <section class="cover">
+    <div>
+      <p class="label">Desenvolvimento de software</p>
+      <h1>O que muda quando a <em>intenção</em> vem primeiro?</h1>
+      {{question}}
+      <a class="action" href="#ciclos">Explorar os dois ciclos <span aria-hidden="true">↓</span></a>
+    </div>
+    <figure>
+      <img src="cycles.svg" width="600" height="490" alt="Duas órbitas entrelaçadas representam os ciclos de Tangibilidade e de Reflexão.">
+      <figcaption><span>TC · Tangibilidade</span><span>RC · Reflexão</span></figcaption>
+    </figure>
+  </section>
+  <div class="intro prose">{{intro}}</div>
+  {{chapters}}
+</main>
+<script>
+  const menu = document.querySelector('nav details')
+  document.addEventListener('click', event => {
+    if (!event.target.closest('summary')) menu.open = false
+  })
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false
+      menu.querySelector('summary').focus()
+    }
+  })
+</script>
+</body>
+</html>

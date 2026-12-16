@@ -110,7 +110,6 @@ article {
 }
 .margin { position: sticky; top: 3rem }
 h2 { font-size: clamp(3rem, 4.7vw, 4.3rem); margin: .35em 0 .5em }
-.margin a { font-size: .95rem }
 .prose { font: 1.29rem/1.6 Georgia, serif }
 .prose > p:first-child { font: 400 1.6em/1.2 'Times New Roman', serif; margin: 0; letter-spacing: -.025em }
 h3 { font-size: 1.92em; margin: 1.35em 0 .6em; scroll-margin-top: 2rem; letter-spacing: -.035em }
@@ -151,4 +150,35 @@ small { color: var(--blue); vertical-align: super }
 }
 @media (max-width: 23rem) {
   header span { display: none }
+}
+
+.intro { border-top: 1px solid; padding: 2rem 0 }
+.intro > p:first-child { max-width: 57ch; margin: auto }
+nav .sub { padding-left: 2.5rem; color: var(--blue) }
+.margin > a { font-size: .95rem }
+h2 a, h3 a { text-decoration: none }
+.prose section { scroll-margin-top: 2rem }
+.prose section:first-child h3 { margin-top: 0 }
+.prose :not(.diagram) > li { margin-bottom: .85rem }
+.prose :is(ul,ol):not(.diagram) { padding-left: 1.35em }
+.prose li::marker { color: var(--blue); font-weight: bold }
+.prose p a, td a { color: var(--blue) }
+table { width: 100%; font: 1rem/1.45 Arial, sans-serif; border-collapse: collapse }
+td, th { text-align: left; vertical-align: top; padding: .8rem .35rem; border-bottom: 1px solid #bbb8ae }
+th { color: var(--blue) }
+@media (max-width: 68rem) {
+  table, tbody, tr, td { display: block }
+  thead { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden }
+  td { padding: .3rem 0; border: none }
+  td:first-child { font-weight: bold; color: var(--blue); border-top: 1px solid; padding-top: 1rem }
+  tr { margin-bottom: 1rem }
+}
+.column { display: none }
+@media (max-width: 68rem) {
+  .column { display: block; font-size: .85rem; font-weight: bold; color: var(--ink) }
+}
+@media (max-width: 50rem) {
+  header { position: sticky; top: 0; z-index: 2; background: var(--paper) }
+  .prose section { scroll-margin-top: 5.5rem }
+  article { scroll-margin-top: 4.5rem }
 }
