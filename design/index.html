@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IDSD — Intent-Driven Software Development</title>
+<link rel="stylesheet" href="reading.css">
+<body id="inicio">
+<header>
+  <a class="brand" href="#inicio"><svg width="48" height="36" viewBox="0 0 48 36" aria-hidden="true">
+    <circle cx="17" cy="21" r="11" stroke="#213ce4" stroke-width="7" fill="none"/>
+    <circle cx="31" cy="15" r="11" stroke="#ff4c1a" stroke-width="7" fill="none" style="mix-blend-mode:multiply"/>
+  </svg>IDSD</a>
+  <span lang="en">Intent-Driven<br>Software Development</span>
+  <nav aria-label="Capítulos">
+    <details>
+      <summary>Índice</summary>
+      <div>
+        <a href="#inicio">Abertura</a>
+        <a href="#ciclos">05 · Os dois ciclos</a>
+        <a href="#tc">5.1 · Ciclo de Tangibilidade</a>
+        <a href="#rc">5.2 · Ciclo de Reflexão</a>
+      </div>
+    </details>
+  </nav>
+</header>
+<main>
+  <section class="cover">
+    <div>
+      <p class="label">Desenvolvimento de software</p>
+      <h1>O que muda quando a <em>intenção</em> vem primeiro?</h1>
+      <p>“Vamos mandar uma mensagem quando o livro chegar?” Na biblioteca deste exemplo fictício, 30 em cada 100 reservas vencem sem retirada.</p>
+      <a class="action" href="#ciclos">Explorar os dois ciclos <span aria-hidden="true">↓</span></a>
+    </div>
+    <figure>
+      <img src="cycles.svg" width="600" height="490" alt="Duas órbitas entrelaçadas representam os ciclos de Tangibilidade e de Reflexão.">
+      <figcaption><span>TC · Tangibilidade</span><span>RC · Reflexão</span></figcaption>
+    </figure>
+  </section>
+  <article id="ciclos">
+    <div class="margin">
+      <p class="label">Capítulo 05</p>
+      <h2>Os dois ciclos</h2>
+      <a href="#inicio">↑ Voltar à pergunta</a>
+    </div>
+    <div class="prose">
+      <p>A equipe da biblioteca quer que mais leitores retirem os livros que reservaram. O que os impede de chegar a tempo?</p>
+      <h3 id="tc">Ciclo de Tangibilidade <small>TC</small></h3>
+      <p>Dos 30 leitores que perderam a reserva, 20 disseram ter descoberto a chegada do livro tarde demais. A equipe tem uma <strong>justificativa</strong> para testar o aviso.</p>
+      <p>E se esses leitores não pudessem ir à biblioteca mesmo sabendo antes? Esse é o papel do <strong>contraditório</strong>. Dos 20, 15 dizem que poderiam ter ido. O relato sustenta a premissa, mas ainda não prova o efeito da mensagem.</p>
+      <ol class="diagram" aria-label="Sequência do Ciclo de Tangibilidade">
+        <li>Intenção</li><li>Justificativa</li><li>Contraditório</li><li>Objetivo</li>
+      </ol>
+      <p>A equipe escolhe um <strong>objetivo</strong> dentro das 15 oportunidades identificadas. No próximo mês, quer passar de 70 para pelo menos 80 retiradas a cada 100 reservas disponíveis.</p>
+      <h3 id="rc">Ciclo de Reflexão <small>RC</small></h3>
+      <p>Imagine que os avisos chegaram no prazo, mas só houve 71 retiradas. Dos 29 leitores que perderam a reserva, 22 dizem que trabalhavam durante todo o horário de atendimento. Como permitir a retirada também a quem trabalha durante o expediente?</p>
+      <p>O Ciclo de Reflexão ainda é uma proposta do IDSD e precisa ser testado na prática.</p>
+      <a class="action" href="#inicio">Voltar à pergunta <span aria-hidden="true">↑</span></a>
+    </div>
+  </article>
+</main>
+<script>
+  const menu = document.querySelector('nav details')
+  document.addEventListener('click', event => {
+    if (!event.target.closest('summary')) menu.open = false
+  })
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false
+      menu.querySelector('summary').focus()
+    }
+  })
+</script>
+</body>
+</html>

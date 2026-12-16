@@ -1,0 +1,154 @@
+:root {
+  --ink: #191915;
+  --paper: #faf7ee;
+  --blue: #213ce4;
+  --red: #ff4c1a;
+}
+* { box-sizing: border-box }
+body {
+  margin: auto;
+  width: min(89%, 1280px);
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.5 Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+a { color: inherit; text-underline-offset: .25em }
+a:hover, summary:hover { color: var(--blue) }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px }
+header, .brand, summary, .action, figcaption, figcaption span, .label {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+}
+header {
+  padding: 1.4rem 0;
+  gap: 1.35rem;
+  border-bottom: 1px solid;
+  font: 500 .85rem/1.15 Arial, sans-serif;
+}
+.brand {
+  font: 900 2.1rem/1 Arial, sans-serif;
+  letter-spacing: -.075em;
+  text-decoration: none;
+}
+nav { margin-left: auto; position: relative }
+summary {
+  cursor: pointer;
+  font: bold 1rem Arial, sans-serif;
+  padding: .8rem 0 .8rem .75rem;
+  list-style: none;
+}
+summary::-webkit-details-marker { display:none }
+summary::after {
+  content: "";
+  width: 1.35rem;
+  height: 6px;
+  border-block: 2px solid;
+}
+[open] summary::after { transform: rotate(90deg) }
+nav div {
+  position: absolute;
+  right: 0;
+  z-index: 1;
+  background: var(--paper);
+  width: min(88vw, 26rem);
+  border: 1px solid;
+  box-shadow: 5px 5px var(--ink);
+  max-height: 65dvh;
+  overflow: auto;
+}
+nav a { display: block; padding: 1rem; text-decoration: none; font-size: 1rem }
+nav a + a { border-top: 1px solid #cac7bf }
+.cover, article {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4%;
+  padding: clamp(3rem, 6vw, 6rem) 0;
+}
+.cover { align-items: center }
+.label, figcaption, small {
+  font: bold .8rem/1.4 'Courier New', monospace;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.label { margin: 0; color: var(--blue) }
+.label::before { content: ''; width: 2rem; height: 2px; background: currentColor }
+h1, h2, h3 { font: 400 1em/1 'Times New Roman', serif; letter-spacing: -.055em; text-wrap: balance }
+h1 { margin: .32em 0; font-size: clamp(3rem, 6.45vw, 5.85rem); line-height: .96 }
+em { color: var(--blue) }
+.cover p:not(.label) { font-size: clamp(1.1rem, 1.48vw, 1.35rem); max-width: 39ch; margin: 0 }
+.action {
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 2rem;
+  gap: 1.5rem;
+  padding: .85rem 1.25rem;
+  background: var(--blue);
+  color: white;
+  font: bold 1rem Arial, sans-serif;
+  text-decoration: none;
+}
+.action:hover { background: var(--ink); color: white }
+.action span { font-size: 1.5em }
+figure { margin: 0 }
+img { display: block; width: 100%; height: auto }
+figcaption { margin-top: 1.5rem; justify-content: center; gap: 1rem 2rem; flex-wrap: wrap }
+figcaption span::before {
+  content: '';
+  border-radius: 50%;
+  width: .8em;
+  height: .8em;
+  background: var(--blue);
+}
+figcaption span + span::before { background: var(--red) }
+article {
+  border-top: 1px solid;
+  grid-template-columns: 29% minmax(0, 43rem);
+  gap: 8%;
+  align-items: start;
+}
+.margin { position: sticky; top: 3rem }
+h2 { font-size: clamp(3rem, 4.7vw, 4.3rem); margin: .35em 0 .5em }
+.margin a { font-size: .95rem }
+.prose { font: 1.29rem/1.6 Georgia, serif }
+.prose > p:first-child { font: 400 1.6em/1.2 'Times New Roman', serif; margin: 0; letter-spacing: -.025em }
+h3 { font-size: 1.92em; margin: 1.35em 0 .6em; scroll-margin-top: 2rem; letter-spacing: -.035em }
+small { color: var(--blue); vertical-align: super }
+.diagram {
+  padding: 1.5rem 0;
+  border-block: 1px solid;
+  margin: 2rem 0;
+  display: flex;
+  list-style: none;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  font: bold 1rem/1.4 Arial, sans-serif;
+  color: var(--blue);
+}
+.diagram li { display: contents }
+.diagram li:not(:last-child)::after { content: '→' / ''; font-size: 1.4em }
+@media (max-width: 68rem) {
+  .diagram { flex-direction: column }
+  .diagram li:not(:last-child)::after { content: '↓' / '' }
+}
+@media (max-width: 50rem) {
+  header { gap: .8rem; padding: .75rem 0 }
+  .cover, article { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding: 2.5rem 0 }
+  h1 { font-size: clamp(2.8rem, 12.5vw, 4.5rem); margin: .5em 0 }
+  figure { width: min(100%, 28rem); margin: auto }
+  figcaption { font-size: .71rem; gap: .75rem; margin-top: .75rem }
+  .margin { position: static }
+  .prose { font-size: 1.16rem }
+  .prose > p:first-child { font-size: 1.45em }
+  .label { font-size: .72rem }
+}
+@media (max-width: 30rem) {
+  header span { font-size: .7rem }
+  .brand { font-size: 1.65rem; gap: .25rem }
+  .brand svg { width: 2rem }
+}
+@media (max-width: 23rem) {
+  header span { display: none }
+}
