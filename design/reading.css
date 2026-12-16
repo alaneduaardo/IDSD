@@ -1,5 +1,6 @@
 :root {
   --ink: #191915;
+  --reading-offset: 7.5rem;
   --paper: #faf7ee;
   --blue: #213ce4;
   --red: #ff4c1a;
@@ -157,7 +158,6 @@ small { color: var(--blue); vertical-align: super }
 nav .sub { padding-left: 2.5rem; color: var(--blue) }
 .margin > a { font-size: .95rem }
 h2 a, h3 a { text-decoration: none }
-.prose section { scroll-margin-top: 2rem }
 .prose section:first-child h3 { margin-top: 0 }
 .prose :not(.diagram) > li { margin-bottom: .85rem }
 .prose :is(ul,ol):not(.diagram) { padding-left: 1.35em }
@@ -179,14 +179,13 @@ th { color: var(--blue) }
 }
 @media (max-width: 50rem) {
   header { position: sticky; top: 0; z-index: 2; background: var(--paper) }
-  .prose section { scroll-margin-top: 5.5rem }
+  :root { --reading-offset: 5.5rem }
   article { scroll-margin-top: 4.5rem }
 }
 .language { margin-left: auto; font-size: .95rem; padding: .8rem 0 }
 [role="status"] { border-left: 4px solid var(--red); padding: .65rem 1rem }
 @media (min-width: 50.01rem) {
   header { position: sticky; top: 0; z-index: 2; background: var(--paper) }
-  .prose section { scroll-margin-top: 7.5rem }
   article { scroll-margin-top: 6rem }
 }
 @media (max-width: 24rem) {
@@ -197,12 +196,13 @@ th { color: var(--blue) }
 
 /* Keep the keyboard outline within the scrolling contents list. */
 nav a:focus-visible { outline-offset: -4px; background: white }
-main a { scroll-margin-block: 7.5rem 1rem }
+.prose section, main a { scroll-margin-block: var(--reading-offset) 1rem }
 h2 a, h3 a { display: block }
 @media (max-height: 32rem) {
   header { padding-block: .25rem }
   .margin { position: static }
-  .prose section, article, main a { scroll-margin-top: 4rem }
+  :root { --reading-offset: 4rem }
+  article { scroll-margin-top: var(--reading-offset) }
   nav div { max-height: calc(100dvh - 4.5rem) }
   h2 { font-size: 2rem }
   h3 { font-size: 1.4em }
