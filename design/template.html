@@ -80,6 +80,9 @@
   switcher.addEventListener('click', updateLanguageLink)
   showDestination()
   const menu = document.querySelector('nav details')
+  document.addEventListener("focusin", event => {
+    if (!menu.contains(event.target)) menu.open = false
+  })
   document.addEventListener('click', event => {
     if (!event.target.closest('summary')) menu.open = false
   })

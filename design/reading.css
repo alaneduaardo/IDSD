@@ -194,3 +194,16 @@ th { color: var(--blue) }
   summary { padding-left: 0; gap: .3rem; font-size: .9rem }
   .language { font-size: .84rem }
 }
+
+/* Keep the keyboard outline within the scrolling contents list. */
+nav a:focus-visible { outline-offset: -4px; background: white }
+main a { scroll-margin-block: 7.5rem 1rem }
+h2 a, h3 a { display: block }
+@media (max-height: 32rem) {
+  header { padding-block: .25rem }
+  .margin { position: static }
+  .prose section, article, main a { scroll-margin-top: 4rem }
+  nav div { max-height: calc(100dvh - 4.5rem) }
+  h2 { font-size: 2rem }
+  h3 { font-size: 1.4em }
+}
