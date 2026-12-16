@@ -4,6 +4,7 @@ import { files, output } from './site.mjs'
 
 const entries = readdirSync(output, { withFileTypes: true })
 deepStrictEqual(entries.map(entry => entry.name).sort(), Object.keys(files).sort())
+let anchors
 for (const entry of entries) {
   ok(entry.isFile(), entry.name)
   const source = readFileSync(output + '/' + entry.name, 'utf8')
@@ -13,6 +14,10 @@ for (const entry of entries) {
   strictEqual(source.match(/class="diagram"/g)?.length, 2)
   const ids = [...source.matchAll(/ id="([^"]+)"/g)].map(match => match[1])
   strictEqual(ids.length, new Set(ids).size, 'Duplicate anchor')
+  if (anchors) deepStrictEqual(ids, anchors, "Missing counterpart")
+  anchors = ids
+  ok(source.includes('<a href="#chapter-07">IDSDLC</a>'))
+  ok(!source.includes("{{") && !source.includes("undefined"))
   const links = [...source.matchAll(/(?:href|src)="([^"]+)"/g)]
   for (const [, target] of links) {
     ok(target.startsWith('#') ? ids.includes(target.slice(1)) : Object.hasOwn(files, target), target)

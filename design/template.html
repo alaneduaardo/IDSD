@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="{{language}}">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" hreflang="{{other}}" href="{{alternate}}">
 <title>IDSD — Intent-Driven Software Development</title>
 <link rel="stylesheet" href="reading.css">
 <body id="inicio">
@@ -11,33 +12,73 @@
     <circle cx="31" cy="15" r="11" stroke="#ff4c1a" stroke-width="7" fill="none" style="mix-blend-mode:multiply"/>
   </svg>IDSD</a>
   <span lang="en">Intent-Driven<br>Software Development</span>
-  <nav aria-label="Capítulos">
+  <a class="language" lang="{{other}}" hreflang="{{other}}" href="{{alternate}}">{{languageName}}</a>
+  <nav aria-label="{{chaptersLabel}}">
     <details>
-      <summary>Índice</summary>
+      <summary>{{contents}}</summary>
       <div>
-        <a href="#inicio">Abertura</a>
+        <a href="#inicio">{{opening}}</a>
         {{index}}
       </div>
     </details>
   </nav>
 </header>
 <main>
+  <p role="status" hidden>{{missing}}</p>
   <section class="cover">
     <div>
-      <p class="label">Desenvolvimento de software</p>
-      <h1>O que muda quando a <em>intenção</em> vem primeiro?</h1>
+      <p class="label">{{field}}</p>
+      <h1>{{headline}}</h1>
       {{question}}
-      <a class="action" href="#ciclos">Explorar os dois ciclos <span aria-hidden="true">↓</span></a>
+      <a class="action" href="#ciclos">{{action}} <span aria-hidden="true">↓</span></a>
     </div>
     <figure>
-      <img src="cycles.svg" width="600" height="490" alt="Duas órbitas entrelaçadas representam os ciclos de Tangibilidade e de Reflexão.">
-      <figcaption><span>TC · Tangibilidade</span><span>RC · Reflexão</span></figcaption>
+      <img src="cycles.svg" width="600" height="490" alt="{{alt}}">
+      <figcaption><span>TC · {{tc}}</span><span>RC · {{rc}}</span></figcaption>
     </figure>
   </section>
   <div class="intro prose">{{intro}}</div>
   {{chapters}}
 </main>
 <script>
+  const switcher = document.querySelector('.language')
+  const alternate = switcher.getAttribute('href')
+  const warning = document.querySelector('[role="status"]')
+  const sections = [...document.querySelectorAll('article, section[id]')]
+
+  function updateLanguageLink() {
+    const hash = location.hash.slice(1)
+    const target = document.getElementById(hash)
+    if (hash && !target) {
+      switcher.href = alternate + location.hash
+      return
+    }
+    // Preserve explicit destinations, including those too near the end to reach the top.
+    if (target) {
+      const offset = parseFloat(getComputedStyle(target).scrollMarginTop)
+      const top = target.getBoundingClientRect().top + scrollY - offset
+      const max = document.documentElement.scrollHeight - innerHeight
+      if (Math.abs(scrollY - Math.min(top, max)) < 3) {
+        switcher.href = alternate + location.hash
+        return
+      }
+    }
+    const edge = document.querySelector('header').offsetHeight + 48
+    const current = sections.findLast(section => section.getBoundingClientRect().top <= edge)
+    switcher.href = alternate + (current ? '#' + current.id : '')
+  }
+
+  function showDestination() {
+    warning.hidden = !location.hash || !!document.getElementById(location.hash.slice(1))
+    if (!warning.hidden) scrollTo(0, 0)
+    updateLanguageLink()
+  }
+  window.addEventListener('hashchange', showDestination)
+  window.addEventListener('pageshow', showDestination)
+  window.addEventListener('scroll', updateLanguageLink, { passive: true })
+  window.addEventListener('resize', updateLanguageLink)
+  switcher.addEventListener('click', updateLanguageLink)
+  showDestination()
   const menu = document.querySelector('nav details')
   document.addEventListener('click', event => {
     if (!event.target.closest('summary')) menu.open = false

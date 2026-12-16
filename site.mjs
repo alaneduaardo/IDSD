@@ -1,3 +1,4 @@
+import { editions } from './editions.mjs'
 import { readFileSync } from 'node:fs'
 import { marked } from 'marked'
 
@@ -31,6 +32,7 @@ function renderSection(source, chapter, position) {
 }
 
 function edition(language) {
+  const labels = editions[language]
   const [opening, ...parts] = read('content/' + language + '.md').trim().split(/^## /m)
   const [, question, intro] = opening.trim().split('\n\n')
   if (!intro || parts.length !== 10) throw Error('Unexpected chapter structure')
@@ -48,17 +50,18 @@ function edition(language) {
     }
     return `<article id="${id}">
       <div class="margin">
-        <p class="label">Capítulo ${number(n)}</p>
+        <p class="label">${labels.chapter} ${number(n)}</p>
         <h2><a href="#${id}">${title.trim()}</a></h2>
-        <a href="#inicio">↑ Voltar à pergunta</a>
+        <a href="#inicio">↑ ${labels.back}</a>
       </div>
       <div class="prose">
         ${sections.map((s, j) => renderSection(s, n, j + 1)).join('\n')}
-        ${n === parts.length ? '<a class="action" href="#inicio">Voltar à pergunta ↑</a>' : ''}
+        ${n === parts.length ? `<a class="action" href="#inicio">${labels.back} ↑</a>` : ''}
       </div>
     </article>`
   })
   const slots = {
+    ...labels, language,
     question: marked.parse(question),
     intro: marked.parse(intro),
     index: index.join('\n'),
@@ -70,6 +73,7 @@ function edition(language) {
 export const output = '.vitepress/dist'
 export const files = {
   'index.html': edition('pt-BR'),
+  'en.html': edition('en'),
   'reading.css': read('design/reading.css'),
   'cycles.svg': read('design/cycles.svg')
 }
