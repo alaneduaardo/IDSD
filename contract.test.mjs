@@ -40,3 +40,6 @@ reject('missing branch in notice', 'en-07.html', 'at River Street Library', 'at 
 reject('missing uncertain owner', 'pt-07.html', 'Às 9h15, quem está no balcão', 'Às 9h15, alguém')
 reject('diagram loses distinct readers', 'en-tc.html', '30 different readers', 'several readers')
 reject('unknowns become established losses', 'pt-tc.html', 'Sobre os outros cinco, não sabemos', 'Os outros cinco não podiam ir')
+reject('missing comparison', 'en-rc.html', '82 pickups · 18 expired', '81 pickups · 19 expired')
+reject('unknown reasons invented', 'pt-rc.html', 'sete casos continuam sem explicação', 'sete não quiseram ir')
+reject('unverified device receipt', 'en-rc.html', 'Acceptance alone leaves delivery unknown', 'Acceptance proves delivery')

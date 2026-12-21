@@ -24,8 +24,15 @@ function renderSection(source, chapter, position, page, labels) {
   if (cycle) {
     const steps = [...body.matchAll(/<li><strong>(.*?)\.<\/strong>/g)]
     if (steps.length !== 4) throw Error('Expected four steps for ' + cycle)
-    const diagram = `<ol class="diagram" aria-label="${title}">${steps.map(([, step], i) =>
-      `<li><span>${step}</span>${labels[cycle] ? `<b>${labels[cycle][i]}</b>` : ''}</li>`).join('')}</ol>`
+    const rows = steps.map(([, step], i) => {
+      const facts = labels[cycle][i]
+      const detail = cycle === 'RC'
+        ? facts.map((fact, j) => `<b><strong>${j ? 'B' : 'A'}</strong> ${fact}</b>`).join('')
+        : `<b>${facts}</b>`
+      return `<li><span>${step}</span>${detail}</li>`
+    })
+    const context = cycle === 'RC' ? `<p class="comparison">${labels.comparison}</p>` : ''
+    const diagram = context + `<ol class="diagram" aria-label="${title}">${rows.join('')}</ol>`
     body = body.replace('<ol>', diagram + '<ol>')
   }
   return `<section id="${id}">

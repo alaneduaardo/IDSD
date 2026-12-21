@@ -5,6 +5,13 @@ export const editions = {
     field: 'Guia de desenvolvimento de produtos',
     caption: link => `No Ciclo de Tangibilidade, em azul, ${link('tc', 'defina a meta de retiradas')}. A sobreposição das curvas ilustra a Produção, em que a equipe pode ${link('chapter-07', 'criar um serviço para avisar os leitores mais cedo')}. No Ciclo de Reflexão, em laranja, ${link('rc', 'investigue por que alguns leitores não buscaram os livros')}. Se os leitores souberam a tempo, mas estavam no trabalho, reveja o horário de atendimento.`,
     TC: ['Mais livros retirados', 'Neste exemplo, 30 reservas venceram, uma por leitor. Dos 30 leitores, 20 disseram que souberam tarde demais.', 'Avisar antes daria tempo de ir? 15 dos 20 dizem que sim. Sobre os outros cinco, não sabemos.', 'De 70 para pelo menos 80 retiradas por 100 reservas disponíveis no próximo mês'],
+    RC: [
+      ['82 retiradas · 18 vencidas', '71 retiradas · 29 vencidas'],
+      ['Leitores dizem que o tempo extra ajudou na visita.', '29 reservas vencidas, uma por leitor. 22 souberam a tempo, mas trabalhavam durante o atendimento. Sete casos ficam em aberto.'],
+      ['Os relatos sustentam a premissa. A causa continua em aberto.', 'Mesmo com mais sete retiradas, ainda faltariam duas.'],
+      ['Mantenha o aviso antecipado.', 'Confira os turnos e reavalie o acesso depois do trabalho.']
+    ],
+    comparison: 'Mesmo mês, dois cenários · 100 reservas disponíveis em cada um · meta de pelo menos 80 retiradas',
     map: 'Três momentos', here: 'Nesta página',
     headline: 'O que muda quando a <em>intenção</em> vem primeiro?',
     alt: 'Duas órbitas entrelaçadas representam os ciclos de Tangibilidade e de Reflexão.',
@@ -17,6 +24,13 @@ export const editions = {
     field: 'A guide to product development',
     caption: link => `In the blue Tangibility Cycle, ${link('tc', 'set a pickup goal')}. The overlap illustrates Production, where the team can ${link('chapter-07', 'build a service that notifies readers sooner')}. In the orange Reflection Cycle, ${link('rc', 'check why pickups were missed')}. If readers knew in time but were at work, reconsider opening hours.`,
     TC: ['More books collected', 'In this example, 30 expired holds belonged to 30 different readers. Of these, 20 said they found out too late.', 'Would earlier notice have left time to visit? 15 of the 20 say yes. For the other five, we don’t know.', 'From 70 to at least 80 pickups per 100 ready holds next month'],
+    RC: [
+      ['82 pickups · 18 expired', '71 pickups · 29 expired'],
+      ['Readers say the extra time helped them visit.', '29 expired holds, one per reader. 22 knew in time but worked through opening hours. Seven cases remain unexplained.'],
+      ['The accounts support the premise. Causation remains open.', 'Seven more pickups would still leave two to go.'],
+      ['Keep the earlier notice.', 'Check shifts and reconsider access after work.']
+    ],
+    comparison: 'Same month, two alternatives · 100 ready holds each · target of at least 80 pickups',
     map: 'Three moments', here: 'On this page',
     headline: 'What changes when <em>intent</em> comes first?',
     alt: 'Two interwoven orbits represent the Tangibility and Reflection Cycles.',

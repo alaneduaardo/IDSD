@@ -49,6 +49,11 @@ function checkPage(source, language, i) {
     evidence.forEach((text, index) => ok(variants[index].includes(text), file + ' evidence ' + index))
   }
   if (i === 12) {
+    requireText('href="' + local[7] + '#chapter-07-5"')
+    requireText(language === 'en' ? '82 pickups · 18 expired' : '82 retiradas · 18 vencidas')
+    requireText(language === 'en' ? '71 pickups · 29 expired' : '71 retiradas · 29 vencidas')
+    requireText(language === 'en' ? 'seven cases remain unexplained' : 'sete casos continuam sem explicação')
+    requireText(language === 'en' ? 'Acceptance alone leaves delivery unknown' : 'a entrega continua incerta')
     requireText('href="' + local[11] + '#access"')
     requireText(language === 'en' ? '22 of the 29' : '22 dos 29')
     requireText(language === 'en' ? 'awaiting practical validation' : 'sem validação prática')

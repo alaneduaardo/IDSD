@@ -300,3 +300,25 @@ blockquote { border-left: 3px solid var(--blue); margin: 1.5em 0; padding-left: 
 #chapter-07-3 ul { padding: 0; list-style: none }
 #chapter-07-3 li { border-top: 1px solid #cac7bf; padding: 1rem 0 0 }
 #chapter-07-3 li strong { display: block; color: var(--blue); font: bold 1.05rem/1.6 Arial, sans-serif }
+
+.comparison {
+  font: bold 1rem/1.5 Arial, sans-serif;
+  padding: 1rem 0;
+  border-top: 3px solid var(--red);
+  margin: 2rem 0 0;
+}
+#rc .diagram { display: block; color: var(--ink); margin-top: 0; padding: 0 }
+#rc .diagram li {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .45rem 1.5rem;
+  padding: 1rem 0;
+}
+#rc .diagram li + li { border-top: 1px solid #cac7bf }
+#rc .diagram li::after { content: none }
+#rc .diagram span { grid-column: 1 / -1; color: var(--blue) }
+#rc .diagram b { font-weight: normal }
+#rc .diagram strong { margin-right: .25rem }
+@media (max-width: 39rem) {
+  #rc .diagram li { grid-template-columns: 1fr }
+}
