@@ -211,3 +211,23 @@ nav a:focus-visible { outline-offset: -4px; background: white }
 .path h3 a { text-decoration: underline; text-decoration-thickness: 1px; color: var(--blue); line-height: 1.2 }
 nav a[aria-current] { font-weight: bold; border-left: 4px solid var(--blue) }
 main > .action { margin: 0 0 4rem }
+.skip {
+  position: fixed;
+  top: .6rem;
+  left: .6rem;
+  z-index: 3;
+  color: white;
+  background: var(--blue);
+  padding: .8rem 1rem;
+  transform: translateY(-180%);
+}
+.skip:focus { transform: none }
+main { scroll-margin-top: var(--reading-offset) }
+main:focus-visible { outline-offset: -3px }
+@media (max-width: 24rem) {
+  .margin h1, .path h2 { font-size: 2.45rem }
+}
+#concept h1 { font-size: min(11.5vw, 3.25rem) }
+@media (min-width: 50.01rem) {
+  #concept h1 { font-size: min(3.65vw, 3.25rem) }
+}

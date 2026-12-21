@@ -1,7 +1,7 @@
 export const editions = {
   'pt-BR': {
     alternate: 'en.html', other: 'en', languageName: 'English',
-    contents: 'Índice', chaptersLabel: 'Capítulos', opening: 'Abertura',
+    skip: 'Ir para o conteúdo', contents: 'Índice', chaptersLabel: 'Capítulos', opening: 'Abertura',
     field: 'Desenvolvimento de software',
     headline: 'O que muda quando a <em>intenção</em> vem primeiro?',
     alt: 'Duas órbitas entrelaçadas representam os ciclos de Tangibilidade e de Reflexão.',
@@ -10,7 +10,7 @@ export const editions = {
   },
   en: {
     alternate: 'index.html', other: 'pt-BR', languageName: 'Português',
-    contents: 'Contents', chaptersLabel: 'Chapters', opening: 'Opening',
+    skip: 'Skip to content', contents: 'Contents', chaptersLabel: 'Chapters', opening: 'Opening',
     field: 'Software development',
     headline: 'What changes when <em>intent</em> comes first?',
     alt: 'Two interwoven orbits represent the Tangibility and Reflection Cycles.',

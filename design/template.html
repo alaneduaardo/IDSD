@@ -6,6 +6,7 @@
 <title>{{prefix}}IDSD — Intent-Driven Software Development</title>
 <link rel="stylesheet" href="reading.css">
 <body{{bodyId}}>
+<a class="skip" href="#main">{{skip}}</a>
 <header>
   <a class="brand" href="{{home}}"><svg width="48" height="36" viewBox="0 0 48 36" aria-hidden="true">
     <circle cx="17" cy="21" r="11" stroke="#213ce4" stroke-width="7" fill="none"/>
@@ -17,13 +18,12 @@
     <details>
       <summary>{{contents}}</summary>
       <div>
-
         {{index}}
       </div>
     </details>
   </nav>
 </header>
-<main>
+<main id="main" tabindex="-1">
   <p role="status" hidden>{{missing}}</p>
   {{content}}
 </main>
@@ -46,13 +46,14 @@
       const offset = parseFloat(getComputedStyle(target).scrollMarginTop)
       const top = target.getBoundingClientRect().top + scrollY - offset
       const max = document.documentElement.scrollHeight - innerHeight
-      if (Math.abs(scrollY - Math.min(top, max)) < 3) {
+      if (Math.abs(scrollY - Math.max(0, Math.min(top, max))) < 3) {
         switcher.href = alternate + location.hash
         return
       }
     }
     const edge = document.querySelector('header').offsetHeight + 48
-    const current = sections.findLast(section => section.getBoundingClientRect().top <= edge)
+    const atEnd = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2
+    const current = atEnd ? sections.at(-1) : sections.findLast(section => section.getBoundingClientRect().top <= edge)
     switcher.href = alternate + (current ? '#' + current.id : '')
   }
 
@@ -66,8 +67,56 @@
     if (!warning.hidden) scrollTo(0, 0)
     updateLanguageLink()
   }
-  window.addEventListener('hashchange', showDestination)
-  window.addEventListener('pageshow', showDestination)
+  // A fragment identifies a reading position. Keep keyboard navigation there as well.
+  function focusPassage() {
+    const target = document.getElementById(location.hash.slice(1))
+    if (!target || target === document.body) return
+    const heading = target.matches('main') ? target : target.querySelector('h1, h2')
+    if (!heading) return
+    const focus = heading.matches('main') ? heading : heading.querySelector('a') || heading
+    focus.tabIndex = focus.matches('a') ? 0 : -1
+    focus.focus({ preventScroll: true })
+  }
+  // A restored scroll position can be several sections beyond the URL fragment.
+  function recoverReadingPosition() {
+    const active = document.activeElement
+    if (!active.matches('main a, main [tabindex="-1"]')) return
+    const top = document.querySelector('header').getBoundingClientRect().bottom + 4
+    function visible(node) {
+      const rect = node.getBoundingClientRect()
+      return rect.top >= top && rect.bottom <= innerHeight - 4
+    }
+    if (visible(active)) return
+    const candidates = document.querySelectorAll('main .prose :is(h2 a, p, li), .path h3 a, main .action')
+    const passage = [...candidates].find(visible)
+    if (!passage) return
+    if (!passage.matches('a')) passage.tabIndex = -1
+    passage.focus({ preventScroll: true })
+  }
+  window.addEventListener('scrollend', recoverReadingPosition)
+  window.addEventListener('hashchange', () => {
+    showDestination()
+    focusPassage()
+  })
+  window.addEventListener('pageshow', event => {
+    showDestination()
+    requestAnimationFrame(recoverReadingPosition)
+    const returning = event.persisted || performance.getEntriesByType('navigation')[0]?.type === 'back_forward'
+    const previous = returning && history.state?.link
+    if (previous) {
+      const link = document.links[previous - 1]
+      const target = link?.closest('nav')?.querySelector('summary') || link
+      target?.focus({ preventScroll: true })
+    } else {
+      focusPassage()
+    }
+  })
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a')
+    if (link && !link.hash.startsWith('#main') && link.pathname !== location.pathname) {
+      history.replaceState({ link: [...document.links].indexOf(link) + 1 }, '')
+    }
+  })
   window.addEventListener('scroll', updateLanguageLink, { passive: true })
   window.addEventListener('resize', updateLanguageLink)
   switcher.addEventListener('click', updateLanguageLink)
@@ -75,11 +124,18 @@
   const menu = document.querySelector('nav details')
   document.addEventListener("focusin", event => {
     if (!menu.contains(event.target)) menu.open = false
+    if (event.target.matches('main a:focus-visible')) {
+      const bounds = event.target.getBoundingClientRect()
+      if (bounds.top < document.querySelector('header').offsetHeight + 6 || bounds.bottom > innerHeight - 6) {
+        event.target.scrollIntoView({ block: 'center' })
+      }
+    }
   })
   document.addEventListener('click', event => {
     if (!event.target.closest('summary')) menu.open = false
   })
   document.addEventListener('keydown', event => {
+    if (event.key === 'Tab') recoverReadingPosition()
     if (event.key === 'Escape' && menu.open) {
       menu.open = false
       menu.querySelector('summary').focus()

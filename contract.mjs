@@ -27,7 +27,9 @@ function checkPage(source, language, i) {
     strictEqual(source.match(new RegExp('<' + tag + '[ >]', 'g'))?.length, 1, file + ' ' + tag)
   }
   strictEqual(source.split('<article ').length - 1, i ? 1 : 0, file + ' article')
-  deepStrictEqual([...source.matchAll(/ id="([^"]+)"/g)].map(m => m[1]), topics[i], file + ' topics')
+  requireText('<a class="skip" href="#main">')
+  requireText('<main id="main" tabindex="-1">')
+  deepStrictEqual([...source.replace('<main id="main"', '<main').matchAll(/ id="([^"]+)"/g)].map(m => m[1]), topics[i], file + ' topics')
   strictEqual(source.split('class="diagram"').length - 1, [11, 12].includes(i) ? 1 : 0, file + ' diagrams')
   if (i === 3) {
     const name = language === "en" ? "Tangibility Cycle" : "Ciclo de Tangibilidade"
@@ -77,7 +79,7 @@ function checkPage(source, language, i) {
   for (const dest of local) ok(menu.includes(`href="${dest}"`), file + ' menu ' + dest)
   requireText(i === 10 ? `class="action" href="${local[0]}"` : `rel="next" href="${local[i === 11 ? 7 : i === 12 ? 10 : i + 1]}"`)
   for (const [, target] of source.matchAll(/(?:href|src)="([^"]+)"/g)) {
-    if (assets.includes(target) || target === alternate) continue
+    if (target === '#main' || assets.includes(target) || target === alternate) continue
     const [dest, id] = target.split('#')
     const j = local.indexOf(dest || file)
     ok(target && j >= 0 && (id === undefined || topics[j].includes(id)), file + ' invalid link ' + target)

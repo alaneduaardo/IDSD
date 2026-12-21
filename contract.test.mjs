@@ -28,3 +28,6 @@ reject('production skips reflection', 'pt-07.html', 'href="pt-rc.html#rc">Evolu√
 reject('missing RC caveat', 'en-rc.html', 'awaiting practical validation', 'proven in practice')
 reject('generic TC jump', 'pt-rc.html', 'pt-tc.html#access', 'pt-tc.html#tc')
 reject('generic Production jump', 'en-tc.html', 'en-07.html#chapter-07-5', 'en-07.html#chapter-07')
+reject('retired bookmark sent to wrong topic', 'en.html', '"tc":"en-tc.html"', '"tc":"en-rc.html"')
+reject('translated figure changed', 'pt-rc.html', '22 dos 29', '12 dos 29')
+reject('skip link lost', 'en-07.html', 'class="skip"', 'class="lost"')
