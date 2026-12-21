@@ -34,7 +34,15 @@
   const destinations = {{destinations}}
   const sections = [...document.querySelectorAll('article, section[id]')]
 
+  // Reverse tabbing to the header scrolls past other passages. Keep the
+  // reading position from the start of that keyboard journey.
+  let returningToHeader = false
+  function resumeTracking() {
+    returningToHeader = false
+    updateLanguageLink()
+  }
   function updateLanguageLink() {
+    if (returningToHeader) return
     const hash = location.hash.slice(1)
     const target = document.getElementById(hash)
     if (hash && !target) {
@@ -58,6 +66,7 @@
   }
 
   function showDestination() {
+    returningToHeader = false
     const destination = destinations[location.hash.slice(1)]
     if (typeof destination === "string") {
       location.replace(destination + location.hash)
@@ -144,7 +153,9 @@
     }
   })
   window.addEventListener('scroll', updateLanguageLink, { passive: true })
-  window.addEventListener('resize', updateLanguageLink)
+  window.addEventListener('resize', resumeTracking)
+  window.addEventListener('wheel', resumeTracking, { passive: true })
+  window.addEventListener('pointerdown', resumeTracking, { passive: true })
   switcher.addEventListener('click', updateLanguageLink)
   showDestination()
   const menu = document.querySelector('nav details')
@@ -161,6 +172,12 @@
     if (!event.target.closest('summary')) menu.open = false
   })
   document.addEventListener('keydown', event => {
+    if (event.key === 'Tab' && event.shiftKey) {
+      updateLanguageLink()
+      returningToHeader = true
+    } else if (event.key !== 'Shift' && !(event.key === 'Enter' && event.target === switcher)) {
+      resumeTracking()
+    }
     if (event.key === 'Tab') recoverReadingPosition()
     if (event.key === 'Escape' && menu.open) {
       menu.open = false
