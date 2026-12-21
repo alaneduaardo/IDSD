@@ -8,13 +8,21 @@
 
 ### From intent to a choice
 
-The team wants readers to be able to pick up the books they reserve. Sending a message is one possibility. Extending the pickup window is another. Which one is worth building depends on what gets in the way of pickup.
+A library could send every notice on time and still put just as many unclaimed books back on the shelf. What would count as success? For the circulation team, it’s a reader walking out with the book they reserved. That changes both what the team builds and what it measures.
 
-IDSD offers a way to make decisions about how to develop software. It sits one level above the software development life cycle (SDLC). The way a team makes decisions shapes how it works. That means a team can adopt IDSD and keep its existing release schedule and tools.
+Intent-Driven Software Development (IDSD) works one level above the software development life cycle (SDLC). The decisions you make about intent shape how you work. You can keep your tools and release schedule. Start with one choice your team faces.
+
+- **What should change for someone?** More readers should get their books.
+- **What stands in the way?** Some find out too late. Others work through opening hours.
+- **What would change your choice?** If people already know in time but can’t visit, a longer pickup window deserves a trial.
+
+These answers guide the team as it shapes a goal, builds the product and learns from its use. The last question matters just as much after release.
 
 ## The three levels
 
 ### What each level explains
+
+Suppose someone asks for a test of the notification service. A passing test could mean that the service accepted the request. Why might the team also need to know whether the reader still had time to visit?
 
 - **Concept.** IDSD addresses two complementary questions. The natural sequence describes how intent takes shape and evolves. The decision foundation guides choices throughout that sequence.
 - **Conventional SDLC.** Between concept and practice, naming activities such as analysis, design and testing helps an organization coordinate and document its work. Those labels tell us what people do. They leave open how to choose, why to choose and how to resolve conflicts in practice.
@@ -32,7 +40,7 @@ Each moment describes how intent relates to the product. The team might be rethi
 | Production | Build what has taken shape | The underlying structure of the IDSDLC | Pillars and working methods |
 | Evolution | Learn from the product and adapt it | Reflection Cycle (RC) | Metrics and processes for evolving the product |
 
-Counting the books that went back on the shelf is easy. The challenge is knowing whether that number changes a decision. The RC is a proposal for bridging that gap between measuring change and reasoning about it.
+Consider one hold. In Conceptualization, the team asks whether the reader could make a visit if told sooner. In Production, it includes the branch and deadline in the notice and gives staff a way to spot failed sends. In Evolution, it compares the checkout record with what the reader says happened. The Reflection Cycle is a proposal for deciding when that evidence warrants a change.
 
 ## The decision foundation
 
@@ -60,13 +68,19 @@ Consider the cost of being wrong, the cost of waiting, how easily you can revers
 
 Say what each tool for thinking can deliver. A **model** is measurable and verifiable. A **heuristic** helps rank preferences, as in the three guidelines above. A **mnemonic** simply helps you remember. If you use an equation, check that the units on both sides agree. False precision can be more misleading than an openly acknowledged uncertainty, especially when other decisions will depend on the result.
 
+For instance, “an earlier notice leaves enough time for a visit” becomes testable when you specify the reader’s travel time and the closing hour. “Try the cheapest reversible change first” helps rank options. “Who, what, when?” helps you remember what to put in the notice. Only the first gives you a prediction to check.
+
 Three rules hold throughout the work. Preserve intent through every transformation. Verify every claim. Identify who owns each decision.
 
 ## The two cycles
 
 ### How to close the loop with or without AI
 
-Without AI, one person can write down the premise, another can look for counterexamples and the decision owner can compare pickups with readers’ accounts. With AI, the team can ask for competing explanations and check each suggestion against the records. Either way, the team owns the decision and must be able to show the evidence behind it.
+A librarian sees 100 successful requests on the provider’s dashboard. Can the team conclude that 100 readers heard in time? A single reader can have several holds. A request can succeed even if the device never receives the notice. Even a delivered notice can go unread.
+
+**Without AI**, a colleague can look for a counterexample in the logs. **With AI**, the team could ask for competing explanations for a missed pickup. Suppose the suggestion is “the reader ignored the notice.” Which record shows that the reader saw it? If there is none, the circulation lead leaves the reason open and asks the reader. The lead owns the decision in either case.
+
+For the product team the consequence is concrete. In Production, keep the status of the notice separate from the checkout. In Evolution, count each distinct hold collected once. If several books are reserved by one person, each hold still has its own outcome.
 
 Intent takes shape in the TC, production delivers the product and the RC brings learning back into the decision. When something changes, the next TC takes the new choice into production. The RC draws on PDCA (Deming), OODA (Boyd), double-loop learning (Argyris) and build-measure-learn (Lean Startup). It remains a proposal. The original project has yet to put it into practice as its product evolves. The example illustrates the reasoning and leaves that validation open.
 
@@ -79,6 +93,8 @@ Three dimensions determine whether building is feasible. **Tangibility** is how 
 Once the work is feasible, the fourth pillar guides the decision about **when to act**. Weigh the cost of delay by considering how quickly you’re losing the option to reverse course and how much is at stake. This is a heuristic. Understanding the structure makes it possible to build it early, but only the cost of waiting justifies doing so. Putting off a structure you already understand when it will be expensive to change later creates debt.
 
 ### A choice that can wait
+
+What if only one branch needs notices this week and another branch will join next month? A trial at one desk can answer a question about staffing in a day. Signing a multiyear provider contract now would make it costly to act on what the trial reveals.
 
 If every rule for managing holds calls a messaging provider directly, switching providers will mean revisiting every rule. With the dependency inversion principle (DIP), the team can define what it means to notify a reader now and have specific services conform to that definition. This leaves room to choose or switch channels later with less rework.
 
@@ -129,7 +145,11 @@ If [the new objective](en-tc.html#access) survives scrutiny, the library could t
 
 IDSD grew by induction. Decisions on a real software project suggested principles that might hold elsewhere. A record made before the outcome was known preserves the reasons for a choice and the alternatives the team rejected. A commit can help locate that decision in time.
 
-Imagine that the library team chose notices over longer opening hours because readers said they heard too late. In scenario B, the team learns that work schedules kept people away. The original account shows exactly which assumption changed. A story told only after the results came in could make that discovery sound obvious.
+Here’s what a decision could look like before the fictional library ships anything.
+
+> We’ll try immediate notices first. For 15 of the 30 expired holds, readers say an earlier warning would have left time for a visit. We’ll defer evening hours because they require another shift. If people hear in time and still can’t come, the circulation lead will reconsider the hours.
+
+Later, readers report working throughout opening hours. The team can now point to the exact assumption at risk. Had it written the account only after hearing those reports, the choice of evening hours might have sounded obvious all along.
 
 ### What one project can tell us
 
@@ -149,6 +169,8 @@ The library example illustrates one such distinction. The team already understan
 
 ### The limits of automation
 
+“Tell readers in time” leaves a choice open. Should a failed send alert the desk immediately? Should the system try another channel first? A generator could implement either rule. Staff still have to decide which one leaves time for a visit and how to find out if they were wrong.
+
 The history of model-driven architecture and development (MDA and MDD), computer-aided software engineering (CASE) and fourth-generation languages (4GL) is a cautionary tale about repeated failures to deliver on the promise of automatically turning specifications into code. In IDSD, the same intent can lead to different solutions. Choosing among them, testing the rationale and taking responsibility for the decision remain part of the work even when a tool generates the code.
 
 ## Open questions
@@ -158,6 +180,8 @@ The history of model-driven architecture and development (MDA and MDD), computer
 The RC has not been validated in practice. How would a team confirm or revise a working axiom as a real product evolves? The underlying structure of the IDSDLC still needs a test in another domain. Both are candidates for the foundation. The library scenarios illustrate the questions and provide no evidence that either proposal works.
 
 ### Tensions in practice
+
+Imagine a specification that equates a successful send with a pickup. Both the generated report and its generated test could agree on 100 pickups when only 70 books left the library. An independent count at the desk would expose the mistake. Where else might a team be testing its own assumption twice?
 
 - How far can we take the analogy between software development and a compiler? When does a specification precise enough to generate a program become another programming language?
 - If a single source of truth generates both the code and the expected test results, how can the test oracle still provide an independent check for errors?

@@ -2,19 +2,27 @@
 
 “Vamos mandar uma mensagem quando o livro chegar?” Antes de escolher um canal, a equipe da biblioteca precisa descobrir por que tantos livros reservados voltam para a estante sem que ninguém venha buscá-los.
 
-O **desenvolvimento de software orientado pela intenção** começa com o que as pessoas querem mudar e por quê. Acompanha essa intenção até o produto em uso e volta a examiná-la à luz do que aconteceu. A biblioteca e todos os números deste guia são fictícios. Você pode acompanhar as decisões com papel e lápis. O método funciona com ou sem IA e não exige um aplicativo ou fornecedor específico.
+O **desenvolvimento de software orientado pela intenção** começa com o que as pessoas querem mudar e por quê. Acompanha essa intenção até o produto em uso e volta a examiná-la à luz do que aconteceu. A biblioteca e todos os números deste guia são fictícios. Você pode acompanhar as decisões com papel e lápis. Você pode trabalhar com ou sem IA, sem depender de um aplicativo ou fornecedor específico.
 
 ## O que é o IDSD
 
 ### Da intenção à escolha
 
-A equipe quer que os leitores consigam retirar os livros que reservaram. Mandar uma mensagem é uma possibilidade. Estender o prazo de retirada é outra. Qual delas vale a pena construir depende do que impede a retirada.
+A biblioteca pode enviar todos os avisos no prazo e ainda assim devolver à estante a mesma quantidade de livros reservados. Como saber se a mudança deu certo? Para a equipe de empréstimos, o que conta é o leitor sair da biblioteca com o livro que reservou. Isso muda tanto a solução quanto a maneira de avaliá-la.
 
-O IDSD propõe uma forma de decidir como desenvolver software. Ele atua um nível acima do ciclo de vida de desenvolvimento de software (SDLC). Da forma de decidir, a equipe deriva como vai trabalhar. Por isso, pode adotar o IDSD sem trocar o calendário de entregas ou as ferramentas que usa.
+O IDSD atua um nível acima do ciclo de vida de desenvolvimento de software (SDLC). As decisões sobre a intenção orientam o modo de trabalhar da equipe. Você pode manter suas ferramentas e seu calendário de entregas. Comece por uma escolha que sua equipe precisa fazer.
+
+- **O que deve mudar e para quem?** Mais leitores devem conseguir retirar o livro.
+- **O que impede a retirada?** Alguns ficam sabendo tarde demais. Outros trabalham durante todo o horário de atendimento.
+- **O que faria a equipe mudar de ideia?** Se os leitores já sabem a tempo, mas não conseguem ir, vale experimentar um horário mais amplo.
+
+Essas respostas orientam a equipe ao definir o objetivo, construir o produto e aprender com o uso. A última pergunta continua valendo depois da entrega.
 
 ## Os três níveis
 
 ### O que cada nível explica
+
+Alguém pede um teste do serviço de avisos. O teste pode passar assim que o serviço aceitar o pedido. Por que a equipe também precisa saber se ainda havia tempo para buscar o livro?
 
 - **Conceito.** O IDSD aborda duas questões complementares. A sequência natural descreve como a intenção ganha forma e evolui. A fundação de decisão orienta as escolhas ao longo de toda essa sequência.
 - **SDLC convencional.** Entre o conceito e a operação, os nomes das atividades, como análise, design e testes, ajudam a empresa a coordenar e registrar o trabalho. Por si só, dizem o que se faz. Deixam em aberto como escolher, por que escolher e como resolver conflitos concretos.
@@ -32,7 +40,7 @@ Os momentos descrevem a relação entre a intenção e o produto. A equipe pode 
 | Produção | Construir o que ganhou forma | Metaestrutura do IDSDLC | Pilares e métodos de trabalho |
 | Evolução | Aprender com o produto e ajustá-lo | Ciclo de Reflexão (RC) | Métricas e processos de evolução |
 
-É fácil contar quantos livros voltaram à estante. O desafio é saber se esse número muda alguma decisão. O RC foi proposto para preencher essa lacuna entre medir a evolução e raciocinar sobre ela.
+Pense em uma reserva. Na Conceitualização, a equipe pergunta se o leitor conseguiria buscar o livro caso soubesse antes. Na Produção, inclui a unidade e o prazo no aviso e cria uma forma de a equipe do balcão identificar falhas de envio. Na Evolução, compara o registro do empréstimo com o relato do leitor. O Ciclo de Reflexão é uma proposta para decidir quando essas evidências justificam uma mudança.
 
 ## A fundação de decisão
 
@@ -60,13 +68,19 @@ Considere o custo de errar e o de esperar, a facilidade de desfazer a escolha, o
 
 Declare o alcance de cada recurso. Um **modelo** é mensurável e verificável. Uma **heurística** ordena preferências, como nas três relações acima. Um **mnemônico** apenas ajuda a lembrar. Se usar uma fórmula, confira se as unidades dos dois lados são compatíveis. Uma conta que inventa precisão pode induzir mais erro do que admitir a dúvida, sobretudo quando outras decisões vão depender dela.
 
-Três invariantes atravessam o trabalho. Preserve a intenção em cada transformação. Verifique toda afirmação. Identifique quem responde por cada decisão.
+Por exemplo, “avisar mais cedo dá tempo de buscar o livro” vira uma previsão verificável quando se conhece o tempo de deslocamento do leitor e a hora de fechamento. “Experimente primeiro a mudança mais barata de desfazer” ajuda a ordenar opções. “Quem, o quê, quando?” ajuda a lembrar os dados do aviso. Só a primeira frase traz uma previsão para testar.
+
+Três regras valem em todo o trabalho. Preserve a intenção em cada transformação. Verifique toda afirmação. Identifique quem responde por cada decisão.
 
 ## Os dois ciclos
 
 ### Como fechar o laço com ou sem IA
 
-Sem IA, uma pessoa pode anotar a premissa, outra pode procurar casos que a contradigam e a responsável pela decisão pode comparar as retiradas com os relatos. Com IA, a equipe pode pedir sugestões de explicações concorrentes e conferir cada sugestão nos registros. Em ambos os casos, a equipe responde pela decisão e precisa mostrar a evidência que a sustenta.
+O painel do fornecedor mostra 100 pedidos de envio aceitos. Dá para concluir que 100 leitores souberam a tempo? Uma pessoa pode ter várias reservas. O serviço pode aceitar o pedido e o aviso nunca chegar ao aparelho. Mesmo que chegue, pode ficar sem leitura.
+
+**Sem IA**, um colega pode procurar um contraexemplo nos registros. **Com IA**, a equipe pode pedir hipóteses para explicar uma retirada perdida. Suponha que a resposta seja “o leitor ignorou o aviso”. Qual registro mostra que ele viu a mensagem? Se não houver nenhum, a pessoa responsável pelos empréstimos deixa a causa em aberto e ouve o leitor. Nos dois casos, é ela quem responde pela decisão.
+
+Isso muda o produto. Na Produção, a equipe separa a situação do aviso do registro do empréstimo. Na Evolução, conta cada reserva retirada uma única vez. Se uma pessoa reservar vários livros, cada reserva terá seu próprio desfecho.
 
 A intenção ganha forma no TC, a produção entrega o produto e o RC traz o aprendizado de volta. Quando algo muda, o próximo TC conduz a nova decisão à produção. O RC tem antecedentes em PDCA (Deming), OODA (Boyd), aprendizagem de ciclo duplo (Argyris) e construir, medir e aprender (Lean Startup). Ainda é uma proposta sem exercício prático na evolução do projeto de origem. O exemplo ilustra o raciocínio e deixa essa validação em aberto.
 
@@ -79,6 +93,8 @@ Três dimensões determinam se dá para construir. A **tangibilidade** indica qu
 Quando é viável, entra o quarto pilar, a decisão de **quando agir**. Avalie o custo de adiar combinando a velocidade com que se perde a possibilidade de voltar atrás e a importância das consequências. Trata-se de uma heurística. Conhecer a estrutura permite antecipá-la, mas só o custo de esperar justifica essa antecipação. Adiar uma estrutura já compreendida que ficará cara de mudar cria dívida.
 
 ### Uma escolha que pode esperar
+
+E se só uma unidade precisar dos avisos nesta semana e outra aderir no mês que vem? Um teste no balcão pode revelar em um dia se há gente suficiente para atender às falhas. Assinar agora um contrato de vários anos com o fornecedor pode encarecer uma mudança que o teste indicar.
 
 Se cada regra de reserva chamar diretamente um fornecedor de mensagens, mudar de fornecedor exigirá rever todas as regras. Pelo princípio da inversão de dependência (DIP), a equipe pode definir agora a operação de avisar o leitor e fazer os serviços concretos se adaptarem a ela. Assim preserva a possibilidade de escolher ou trocar o canal mais tarde, com menos retrabalho.
 
@@ -129,7 +145,11 @@ Se [o novo objetivo](pt-tc.html#access) resistir ao exame, a biblioteca pode tes
 
 O IDSD surgiu por indução. Decisões reais em um projeto de software sugeriram princípios que talvez valham em outros contextos. Um registro feito antes de conhecer o resultado preserva os motivos da escolha e as alternativas descartadas. O histórico de alterações no código pode ajudar a localizar essa decisão no tempo.
 
-Imagine que a equipe da biblioteca tenha preferido enviar avisos a ampliar o horário de atendimento porque os leitores disseram que souberam tarde demais. No cenário B, a equipe descobre que o trabalho impedia a visita. O relato original mostra qual premissa mudou. Uma história contada só depois de conhecer o resultado poderia dar a impressão de que isso sempre foi óbvio.
+Veja como a equipe da biblioteca fictícia poderia explicar a escolha antes de entregar a primeira versão.
+
+> Vamos testar o aviso imediato. Em 15 das 30 reservas vencidas, os leitores disseram que teriam conseguido ir se soubessem antes. Vamos adiar a abertura à noite porque ela exige outro turno. Se os leitores souberem a tempo e ainda assim não puderem ir, a pessoa responsável pelos empréstimos vai reavaliar o horário.
+
+Mais tarde, os leitores relatam que trabalhavam durante todo o atendimento. Agora a equipe sabe qual premissa está em dúvida. Se a história fosse escrita só depois de ouvir esses relatos, abrir à noite poderia parecer a escolha óbvia desde o início.
 
 ### O que um único projeto permite concluir
 
@@ -149,6 +169,8 @@ A biblioteca ilustra uma dessas distinções. A equipe já sabe o que um aviso p
 
 ### Onde termina a automação
 
+“Avisar a tempo” deixa uma escolha em aberto. Se o envio falhar, o sistema deve acionar o balcão na hora ou tentar outro canal primeiro? Um gerador poderia implementar qualquer uma das regras. Cabe à equipe decidir qual delas ainda dá tempo para a visita e como descobrir se errou.
+
 As experiências com arquitetura e desenvolvimento orientados por modelos (MDA e MDD), engenharia de software assistida por computador (CASE) e linguagens de quarta geração (4GL) alertam para os fracassos recorrentes da promessa de converter especificações em código automaticamente. No IDSD, uma mesma intenção admite soluções diferentes. Escolher entre elas, testar a justificativa e assumir a decisão continuam sendo parte do trabalho, mesmo quando uma ferramenta gera o código.
 
 ## Questões em aberto
@@ -158,6 +180,8 @@ As experiências com arquitetura e desenvolvimento orientados por modelos (MDA e
 O RC ainda não foi validado na prática. Como uma equipe confirmaria ou reveria um axioma de trabalho durante a evolução de um produto real? A metaestrutura do IDSDLC ainda precisa passar por um teste em outro domínio. O ciclo e a metaestrutura continuam como candidatos à fundação. Os cenários da biblioteca ilustram as perguntas e não comprovam que essas propostas funcionam.
 
 ### Tensões da operação
+
+Imagine uma especificação que trate cada envio bem-sucedido como uma retirada. O relatório e o teste gerados a partir dela podem concordar em 100 retiradas quando só 70 livros saíram da biblioteca. Uma contagem independente no balcão revelaria o erro. Em que outras situações a equipe pode estar testando a mesma premissa duas vezes?
 
 - Até onde vale comparar o desenvolvimento a um compilador? Em que ponto uma especificação tão precisa que gera o programa vira outra linguagem de programação?
 - Se uma única fonte de verdade gerar o código e também o resultado esperado nos testes, o que restará de independente no oráculo que deveria detectar o erro?
