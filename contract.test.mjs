@@ -1,0 +1,21 @@
+import { test } from 'node:test'
+import { throws, notEqual } from 'node:assert'
+import { files } from './site.mjs'
+import { validate } from './contract.mjs'
+
+test('complete guide', () => validate(files))
+function reject(name, file, before, after) {
+  test(name, () => {
+    const changed = files[file].replace(before, after)
+    notEqual(changed, files[file])
+    throws(() => validate({ ...files, [file]: changed }), { name: 'AssertionError' })
+  })
+}
+reject('missing topic', 'en-04.html', /<section id="chapter-04-2">[\s\S]*?<\/section>/, '')
+reject('broken link', 'pt-03.html', 'pt-07.html#chapter-07', 'pt-07.html#tc')
+reject('duplicate id', 'en-08.html', 'id="chapter-08-2"', 'id="chapter-08-1"')
+reject('missing diagram', 'pt-05.html', 'class="diagram"', '')
+reject('wrong language topic', 'en-09.html', 'class="language" lang="pt-BR" hreflang="pt-BR" href="pt-09.html"', 'class="language" lang="pt-BR" hreflang="pt-BR" href="pt-08.html"')
+for (const name of ['draft.html', 'backup.md']) {
+  test(name, () => throws(() => validate({ ...files, [name]: 'private' }), /inventory/))
+}

@@ -61,7 +61,7 @@ nav div {
 }
 nav a { display: block; padding: 1rem; text-decoration: none; font-size: 1rem }
 nav a + a { border-top: 1px solid #cac7bf }
-.cover, article {
+.cover, .path, article {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 4%;
@@ -103,17 +103,17 @@ figcaption span::before {
   background: var(--blue);
 }
 figcaption span + span::before { background: var(--red) }
-article {
+article, .path {
   border-top: 1px solid;
   grid-template-columns: 29% minmax(0, 43rem);
   gap: 8%;
   align-items: start;
 }
 .margin { position: sticky; top: 7.5rem }
-h2 { font-size: clamp(3rem, 4.7vw, 4.3rem); margin: .35em 0 .5em }
+h2, .margin h1 { font-size: clamp(3rem, 4.7vw, 4.3rem); margin: .35em 0 .5em }
 .prose { font: 1.29rem/1.6 Georgia, serif }
 .prose > p:first-child { font: 400 1.6em/1.2 'Times New Roman', serif; margin: 0; letter-spacing: -.025em }
-h3 { font-size: 1.92em; margin: 1.35em 0 .6em; scroll-margin-top: 2rem; letter-spacing: -.035em }
+h3, .prose h2 { font-size: 1.92em; margin: 1.35em 0 .6em; scroll-margin-top: 2rem; letter-spacing: -.035em }
 small { color: var(--blue); vertical-align: super }
 .diagram {
   padding: 1.5rem 0;
@@ -135,7 +135,7 @@ small { color: var(--blue); vertical-align: super }
 }
 @media (max-width: 50rem) {
   header { gap: .8rem; padding: .75rem 0 }
-  .cover, article { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding: 2.5rem 0 }
+  .cover, .path, article { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding: 2.5rem 0 }
   h1 { font-size: clamp(2.8rem, 12.5vw, 4.5rem); margin: .5em 0 }
   figure { width: min(100%, 28rem); margin: auto }
   figcaption { font-size: .71rem; gap: .75rem; margin-top: .75rem }
@@ -157,8 +157,8 @@ small { color: var(--blue); vertical-align: super }
 .intro > p:first-child { max-width: 57ch; margin: auto }
 nav .sub { padding-left: 2.5rem; color: var(--blue) }
 .margin > a { font-size: .95rem }
-h2 a, h3 a { text-decoration: none }
-.prose section:first-child h3 { margin-top: 0 }
+.margin h1 a, h2 a, h3 a { text-decoration: none }
+.prose section:first-child h2 { margin-top: 0 }
 .prose :not(.diagram) > li { margin-bottom: .85rem }
 .prose :is(ul,ol):not(.diagram) { padding-left: 1.35em }
 .prose li::marker { color: var(--blue); font-weight: bold }
@@ -197,13 +197,17 @@ th { color: var(--blue) }
 /* Keep the keyboard outline within the scrolling contents list. */
 nav a:focus-visible { outline-offset: -4px; background: white }
 .prose section, main a { scroll-margin-block: var(--reading-offset) 1rem }
-h2 a, h3 a { display: block }
+.margin h1 a, h2 a, h3 a { display: block }
 @media (max-height: 32rem) {
   header { padding-block: .25rem }
   .margin { position: static }
   :root { --reading-offset: 4rem }
   article { scroll-margin-top: var(--reading-offset) }
   nav div { max-height: calc(100dvh - 4.5rem) }
-  h2 { font-size: 2rem }
-  h3 { font-size: 1.4em }
+  h2, .margin h1 { font-size: 2rem }
+  h3, .prose h2 { font-size: 1.4em }
 }
+.path { scroll-margin-top: var(--reading-offset) }
+.path h3 a { text-decoration: underline; text-decoration-thickness: 1px; color: var(--blue); line-height: 1.2 }
+nav a[aria-current] { font-weight: bold; border-left: 4px solid var(--blue) }
+main > .action { margin: 0 0 4rem }

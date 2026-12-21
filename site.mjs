@@ -1,4 +1,4 @@
-import { editions } from './editions.mjs'
+import { editions, orientation } from './editions.mjs'
 import { readFileSync } from 'node:fs'
 import { marked } from 'marked'
 
@@ -6,13 +6,13 @@ const read = file => readFileSync(file, 'utf8')
 const number = n => String(n).padStart(2, '0')
 const chapterId = n => n === 5 ? 'ciclos' : 'chapter-' + number(n)
 
-function renderSection(source, chapter, position) {
+function renderSection(source, chapter, position, page) {
   const [title, ...lines] = source.split('\n')
   const cycle = title.match(/^(TC|RC) — /)?.[1]
   const id = cycle?.toLowerCase() ?? chapterId(chapter) + '-' + position
   let body = marked.parse(lines.join('\n'))
   if (chapter === 3) {
-    body = body.replace('IDSDLC', '<a href="#chapter-07">IDSDLC</a>')
+    body = body.replace('IDSDLC', '<a href="' + page(7) + '#chapter-07">IDSDLC</a>')
     const headings = [...body.matchAll(/<th>(.*?)<\/th>/g)].map(match => match[1])
     let column = 0
     body = body.replaceAll('<td>', () =>
@@ -26,54 +26,88 @@ function renderSection(source, chapter, position) {
     body = body.replace('<ol>', diagram + '<ol>')
   }
   return `<section id="${id}">
-    <h3><a href="#${id}">${title}</a></h3>
+    <h2><a href="#${id}">${title}</a></h2>
     ${body}
   </section>`
 }
 
+const template = (file, values) => read('design/' + file + '.html')
+  .replace(/{{(\w+)}}/g, (_, key) => values[key])
+
 function edition(language) {
-  const labels = editions[language]
+  const labels = { ...editions[language], ...orientation[language], language }
+  const route = (lang, n) => n
+    ? lang.slice(0, 2) + '-' + number(n) + '.html'
+    : lang === 'en' ? 'en.html' : 'index.html'
+  const page = n => route(language, n)
   const [opening, ...parts] = read('content/' + language + '.md').trim().split(/^## /m)
   const [, question, intro] = opening.trim().split('\n\n')
   if (!intro || parts.length !== 10) throw Error('Unexpected chapter structure')
-  const index = []
+
   const chapters = parts.map((part, i) => {
     const [title, ...sections] = part.trim().split(/^### /m)
     const n = i + 1
-    const id = chapterId(n)
-    index.push(`<a href="#${id}">${number(n)} · ${title.trim()}</a>`)
-    if (n === 5) {
-      for (const section of sections) {
-        const cycle = section.match(/^(TC|RC) — .*/)?.[0]
-        if (cycle) index.push(`<a class="sub" href="#${cycle.slice(0, 2).toLowerCase()}">${cycle}</a>`)
+    return {
+      n, id: chapterId(n), title: title.trim(),
+      body: sections.map((s, j) => renderSection(s, n, j + 1, page)).join('\n')
+    }
+  })
+  const destinations = {}
+  for (const chapter of chapters) {
+    destinations[chapter.id] = page(chapter.n)
+    for (const [, id] of chapter.body.matchAll(/<section id="([^"]+)"/g)) destinations[id] = page(chapter.n)
+  }
+  const link = (id, text) => `<a href="${destinations[id]}#${id}">${text}</a>`
+  const moments = labels.moments.map(([title, detail], i) => {
+    const target = ['tc', 'chapter-07', 'rc'][i]
+    return `<h3>${link(target, title)}</h3><p>${detail}</p>`
+  }).join('\n')
+  const cover = template('cover', { ...labels, question: marked.parse(question), intro: marked.parse(intro) })
+  const home = `${cover}
+    <section class="path" id="moments">
+      <div class="margin"><h2>${labels.title}</h2></div>
+      <div class="prose"><p>${labels.overview}</p>
+        ${moments}
+        <p>${link('chapter-04', labels.foundation)}. ${labels.principle}</p>
+      </div>
+    </section>`
+
+  const pages = {}
+  for (const {n, id, title, body} of [{n: 0, title: labels.opening}, ...chapters]) {
+    const menuLink = (i, text) => `<a href="${page(i)}"${n === i ? ' aria-current="page"' : ''}>${text}</a>`
+    const index = [menuLink(0, labels.opening)]
+    for (const chapter of chapters) {
+      index.push(menuLink(chapter.n, number(chapter.n) + ' · ' + chapter.title))
+      if (chapter.n === 5) {
+        for (const [, cycle, name] of chapter.body.matchAll(/href="#(tc|rc)">(.*?)<\/a>/g)) {
+          index.push(`<a class="sub" href="${destinations[cycle]}#${cycle}">${name}</a>`)
+        }
       }
     }
-    return `<article id="${id}">
+    const next = chapters[n]
+    const onward = next
+      ? `<a class="action" rel="next" href="${page(next.n)}">${number(next.n)} · ${next.title} →</a>`
+      : `<a class="action" href="${page(0)}">${labels.back} ↑</a>`
+    const content = n ? `<article id="${id}">
       <div class="margin">
         <p class="label">${labels.chapter} ${number(n)}</p>
-        <h2><a href="#${id}">${title.trim()}</a></h2>
-        <a href="#inicio">↑ ${labels.back}</a>
+        <h1><a href="#${id}">${title}</a></h1>
+        <a href="${page(0)}">↑ ${labels.back}</a>
       </div>
-      <div class="prose">
-        ${sections.map((s, j) => renderSection(s, n, j + 1)).join('\n')}
-        ${n === parts.length ? `<a class="action" href="#inicio">${labels.back} ↑</a>` : ''}
-      </div>
-    </article>`
-  })
-  const slots = {
-    ...labels, language,
-    question: marked.parse(question),
-    intro: marked.parse(intro),
-    index: index.join('\n'),
-    chapters: chapters.join('\n')
+      <div class="prose">${body}${onward}</div>
+    </article>` : home + onward
+    pages[page(n)] = template('template', {
+      ...labels, index: index.join('\n'), home: page(0), content,
+      alternate: route(labels.other, n), bodyId: n ? '' : ' id="inicio"',
+      prefix: n ? title + ' · ' : '', destinations: JSON.stringify(n ? {} : destinations)
+    })
   }
-  return read('design/template.html').replace(/{{(\w+)}}/g, (_, key) => slots[key])
+  return pages
 }
 
 export const output = '.vitepress/dist'
 export const files = {
-  'index.html': edition('pt-BR'),
-  'en.html': edition('en'),
+  ...edition('pt-BR'), ...edition('en'),
   'reading.css': read('design/reading.css'),
   'cycles.svg': read('design/cycles.svg')
 }

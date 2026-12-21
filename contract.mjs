@@ -1,0 +1,65 @@
+import { deepStrictEqual, ok, strictEqual } from 'node:assert'
+
+const names = ['inicio moments', 'chapter-01', 'chapter-02', 'chapter-03', 'chapter-04',
+  'ciclos tc ciclos-2 rc ciclos-4', 'chapter-06', 'chapter-07', 'chapter-08', 'chapter-09', 'chapter-10']
+const counts = [0, 1, 1, 1, 3, 0, 2, 2, 2, 2, 3]
+const topics = names.map((name, i) => [
+  ...name.split(' '), ...Array.from({ length: counts[i] }, (_, j) => name + '-' + (j + 1))
+])
+const routes = (prefix, home) => topics.map((_, i) => i ? prefix + '-' + String(i).padStart(2, '0') + '.html' : home)
+const pages = { 'pt-BR': routes('pt', 'index.html'), en: routes('en', 'en.html') }
+const assets = ['reading.css', 'cycles.svg']
+const inventory = [...assets, ...Object.values(pages).flat()].sort()
+
+function checkPage(source, language, i) {
+  const local = pages[language]
+  const other = language === 'en' ? 'pt-BR' : 'en'
+  const file = local[i]
+  const alternate = pages[other][i]
+  const requireText = text => ok(source.includes(text), file + ' missing ' + text)
+  requireText(`<html lang="${language}">`)
+  requireText(`rel="alternate" hreflang="${other}" href="${alternate}"`)
+  requireText(`class="language" lang="${other}" hreflang="${other}" href="${alternate}"`)
+  requireText(`href="${file}" aria-current="page"`)
+  requireText('href="reading.css"')
+  for (const tag of ['header', 'nav', 'main', 'h1']) {
+    strictEqual(source.match(new RegExp('<' + tag + '[ >]', 'g'))?.length, 1, file + ' ' + tag)
+  }
+  strictEqual(source.split('<article ').length - 1, i ? 1 : 0, file + ' article')
+  deepStrictEqual([...source.matchAll(/ id="([^"]+)"/g)].map(m => m[1]), topics[i], file + ' topics')
+  strictEqual(source.split('class="diagram"').length - 1, i === 5 ? 2 : 0, file + ' diagrams')
+  if (i) {
+    requireText(`<article id="${topics[i][0]}">`)
+    for (const id of topics[i].slice(1)) {
+      const section = source.split(`<section id="${id}">`)[1]?.split('</section>')[0]
+      ok(section?.includes('<p>') || section?.includes('<li>'), file + ' empty ' + id)
+    }
+  } else {
+    requireText('src="cycles.svg"')
+    ok(/alt="[^"]+"/.test(source) && source.includes('<figcaption>'), file + ' illustration')
+    const legacy = JSON.parse(source.match(/const destinations = (.*)/)[1])
+    for (const [j, ids] of topics.entries()) if (j) {
+      for (const id of ids) strictEqual(legacy[id], local[j], file + ' legacy ' + id)
+    }
+    const path = source.split('id="moments">')[1].split('</section>')[0]
+    deepStrictEqual([...path.matchAll(/href="([^"]+)"/g)].map(m => m[1]),
+      [local[5] + '#tc', local[7] + '#chapter-07', local[5] + '#rc', local[4] + '#chapter-04'])
+  }
+  const menu = source.split('<nav ')[1].split('</nav>')[0]
+  for (const dest of local) ok(menu.includes(`href="${dest}"`), file + ' menu ' + dest)
+  requireText(i === 10 ? `class="action" href="${local[0]}"` : `rel="next" href="${local[i + 1]}"`)
+  for (const [, target] of source.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    if (assets.includes(target) || target === alternate) continue
+    const [dest, id] = target.split('#')
+    const j = local.indexOf(dest || file)
+    ok(target && j >= 0 && (id === undefined || topics[j].includes(id)), file + ' invalid link ' + target)
+  }
+}
+
+export function validate(files) {
+  deepStrictEqual(Object.keys(files).sort(), inventory, 'Unexpected site inventory')
+  for (const [file, text] of Object.entries(files)) {
+    ok(text && !/\{\{|undefined|\bADR\b|_idsd|_sdlc|MEMORY\.md|\/Users\/|Copero/i.test(text), file + ' unexpected content')
+  }
+  for (const [lang, list] of Object.entries(pages)) list.forEach((file, i) => checkPage(files[file], lang, i))
+}

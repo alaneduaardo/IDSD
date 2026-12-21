@@ -3,11 +3,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="alternate" hreflang="{{other}}" href="{{alternate}}">
-<title>IDSD — Intent-Driven Software Development</title>
+<title>{{prefix}}IDSD — Intent-Driven Software Development</title>
 <link rel="stylesheet" href="reading.css">
-<body id="inicio">
+<body{{bodyId}}>
 <header>
-  <a class="brand" href="#inicio"><svg width="48" height="36" viewBox="0 0 48 36" aria-hidden="true">
+  <a class="brand" href="{{home}}"><svg width="48" height="36" viewBox="0 0 48 36" aria-hidden="true">
     <circle cx="17" cy="21" r="11" stroke="#213ce4" stroke-width="7" fill="none"/>
     <circle cx="31" cy="15" r="11" stroke="#ff4c1a" stroke-width="7" fill="none" style="mix-blend-mode:multiply"/>
   </svg>IDSD</a>
@@ -17,7 +17,7 @@
     <details>
       <summary>{{contents}}</summary>
       <div>
-        <a href="#inicio">{{opening}}</a>
+
         {{index}}
       </div>
     </details>
@@ -25,25 +25,13 @@
 </header>
 <main>
   <p role="status" hidden>{{missing}}</p>
-  <section class="cover">
-    <div>
-      <p class="label">{{field}}</p>
-      <h1>{{headline}}</h1>
-      {{question}}
-      <a class="action" href="#ciclos">{{action}} <span aria-hidden="true">↓</span></a>
-    </div>
-    <figure>
-      <img src="cycles.svg" width="600" height="490" alt="{{alt}}">
-      <figcaption><span>TC · {{tc}}</span><span>RC · {{rc}}</span></figcaption>
-    </figure>
-  </section>
-  <div class="intro prose">{{intro}}</div>
-  {{chapters}}
+  {{content}}
 </main>
 <script>
   const switcher = document.querySelector('.language')
   const alternate = switcher.getAttribute('href')
   const warning = document.querySelector('[role="status"]')
+  const destinations = {{destinations}}
   const sections = [...document.querySelectorAll('article, section[id]')]
 
   function updateLanguageLink() {
@@ -69,6 +57,11 @@
   }
 
   function showDestination() {
+    const destination = destinations[location.hash.slice(1)]
+    if (typeof destination === "string") {
+      location.replace(destination + location.hash)
+      return
+    }
     warning.hidden = !location.hash || !!document.getElementById(location.hash.slice(1))
     if (!warning.hidden) scrollTo(0, 0)
     updateLanguageLink()
