@@ -6,7 +6,7 @@ const read = file => readFileSync(file, 'utf8')
 const number = n => String(n).padStart(2, '0')
 const chapterId = n => n === 5 ? 'ciclos' : 'chapter-' + number(n)
 
-function renderSection(source, chapter, position, page) {
+function renderSection(source, chapter, position, page, labels) {
   const [title, ...lines] = source.split('\n')
   const cycle = title.match(/^(TC|RC) — /)?.[1]
   const id = { tc: ['tc', 'ciclos-2', 'objective', 'access'], rc: ['rc', 'revision'], 5: ['ciclos-4'] }[chapter]?.[position - 1]
@@ -24,8 +24,8 @@ function renderSection(source, chapter, position, page) {
   if (cycle) {
     const steps = [...body.matchAll(/<li><strong>(.*?)\.<\/strong>/g)]
     if (steps.length !== 4) throw Error('Expected four steps for ' + cycle)
-    const diagram = `<ol class="diagram" aria-label="${title}">${steps.map(([, step]) =>
-      `<li><span>${step}</span></li>`).join('')}</ol>`
+    const diagram = `<ol class="diagram" aria-label="${title}">${steps.map(([, step], i) =>
+      `<li><span>${step}</span>${labels[cycle] ? `<b>${labels[cycle][i]}</b>` : ''}</li>`).join('')}</ol>`
     body = body.replace('<ol>', diagram + '<ol>')
   }
   return `<section id="${id}">
@@ -51,7 +51,7 @@ function edition(language) {
     const [title, ...sections] = part.trim().split(/^### /m)
     return {
       n, id: ({ tc: 'concept', rc: 'evolution' })[n] ?? chapterId(n), title: title.trim(),
-      body: sections.map((s, j) => renderSection(s, n, j + 1, page)).join('\n')
+      body: sections.map((s, j) => renderSection(s, n, j + 1, page, labels)).join('\n')
     }
   }
   const chapters = parts.map((part, i) => chapterPage(part, i + 1))

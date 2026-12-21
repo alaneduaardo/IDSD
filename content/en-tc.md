@@ -2,37 +2,38 @@
 
 ### TC — Tangibility Cycle
 
-The *Tangibility Cycle* turns intent into an observable objective. In this fictional library, reserved books often go back on the shelf unclaimed. The numbers illustrate a decision. A team can work through it with or without AI. Whoever owns the decision must check the evidence and preserve the original intent.
+A library wants more readers to get the books they reserve. Should it send earlier notices or stay open later? The Tangibility Cycle (TC) helps the team agree on a result worth pursuing before it picks a solution. The library and its numbers are fictional.
 
-1. **Intent.** We want more readers to pick up the books they reserve so they get to read the books they’ve waited for.
-2. **Rationale.** Last month, 100 books on hold became available and readers picked up 70 of them. Of the 30 readers whose holds expired, 20 said they found out too late. The team thinks late notice accounts for a substantial share of missed pickups.
-3. **Challenge.** Try to disprove that explanation. Did readers already know the book was in through another channel? Would knowing sooner have given them a chance to get to the library? In this example, the team checks timestamps and interviews readers. Of the 20, 15 say they could have come in if they’d known earlier. The premise survives the challenge, although those accounts alone can’t establish the effect of sending a notice.
-4. **Objective.** Gain at least 10 pickups per 100 holds ready for collection, going from 70 to at least 80 next month. The team chooses a target within the 15 opportunities it identified. The number is a bet the team will test.
+1. **Intent.** More reserved books in readers’ hands. A book returned to the shelf after the deadline means someone waited for it in vain.
+2. **Rationale.** Of 100 holds ready last month, 70 ended in pickup. The 30 expired holds belonged to 30 different readers in this example. Of those, 20 said they learned too late. Could earlier notice prevent enough missed pickups?
+3. **Challenge.** Could they actually have visited? The team checks when each reader first heard, including other channels, and compares their availability with branch hours. **15 of the 20** say they could have come sooner. The remaining five do not confirm that possibility.
+4. **Objective.** Reach **at least 80 pickups per 100 ready holds next month**. That means 10 more per 100 than last month. Recovering 10 of 15 possible visits would be enough if conditions stayed similar. It’s a bet. Interviews alone cannot predict what a notice will change.
 
-The challenge tests the **soundness** of the premise. Once the premise withstands scrutiny, it becomes a **working axiom**. The team can move on without repeating the same debate. Only new evidence can reopen it. Consider a rival explanation. Were readers at work whenever the library was open? Compare their available hours with the pickup window. If even readers who knew in time had no way to visit, the team would need to reconsider whether late notice explains enough missed pickups.
+**Is the premise sound?** The circulation lead accepts late discovery as a **working axiom** after checking the accounts. The team can act on it until new evidence warrants another challenge. Suppose shift records show that 12 of the 15 worked throughout opening hours. Only three of those opportunities remain plausible. Reopen the premise before committing to faster notices.
 
-**Validity** calls for a different question. Does the objective follow from the rationale? Messages sent would be easy to count, but even a hundred messages could lead to zero pickups. Picking a metric first and finding a justification afterward is one way to create a vanity metric.
+**Is the reasoning valid?** The objective has to follow from the rationale. Sending 100 notices could still yield zero pickups. Choosing a convenient measure first and justifying it afterward creates a vanity metric. A colleague or an AI tool can suggest competing explanations. The circulation lead checks them against the records and owns the decision.
 
 ### How to break down an objective and preserve intent
 
-Repeat the TC each time you divide the work. At the root, the rationale comes from observations or external data. From then on, **the parent’s objective becomes each child’s rationale**. Each child has its own challenge and objective. Stop when the work is concrete enough to act on and breaking it down further adds no clarity.
+At the root of the decision tree, interviews and checkout records supply the rationale. Repeat the TC as you divide the work. **The parent’s objective becomes each child’s rationale.** Here, two possible branches start from the same need for at least 80 pickups per 100 ready holds.
 
-The team might decide to notify readers as soon as a book arrives and offer a way to arrange pickup. Another team might try a flexible deadline. The objective limits the options while leaving the choice open. This tree records decisions. It can’t generate features automatically.
+- **Give readers time to plan.** If the 15 accounts hold up, try to ensure a reader learns about the book while at least one feasible visit remains. Would a delivery receipt prove that? A device can receive an unread message.
+- **Make a visit possible.** If schedules rule out a visit, try to offer a pickup window the reader can reach after work. Check travel time too. An extra hour is useless if the bus arrives after closing.
 
-Trace a path from any leaf back to the root. The chain of axioms should explain how that piece of work preserves the original intent. A proposal to rank readers with no link to the parent objective is an orphan, a sign of scope creep.
+Follow the first branch down to one check. A reader needs 30 minutes to reach a branch that closes at 6 p.m. The device received a notice at 4 p.m. The reader says they first saw it at 5:45. Even leaving immediately, they would arrive at 6:15.
 
-Going the other way, check whether the parts together cover the entire parent objective. When aiming for a MECE breakdown, with mutually exclusive and collectively exhaustive parts, look for overlap too. If two channels reach the same reader, count the pickup only once. If both channels leave out people without a mobile phone, investigate the gap.
+Stop here. This **leaf** is a check someone can perform now. Compare first awareness with the last feasible departure. Trace it back through time to plan, a possible pickup and access to a book. Only a checkout counts toward the pickup goal.
 
-Consider two possible children of the pickup objective. Both inherit the same rationale, reaching at least 80 pickups per 100 ready holds next month. One aims to give readers time to plan a visit. The other aims to make pickup possible outside regular hours. If readers have time to visit but hear too late, the team can try the first option. If their schedules rule out a visit, a faster message alone cannot help.
-
-For the first option, a smaller objective might be for a reader to learn that the book is ready while at least one feasible visit remains. That objective becomes the rationale for a specific check. Would a delivery receipt prove that the reader knew? A provider can accept a message that nobody reads. For one hold, the team can instead ask when the reader found out and compare that time with the last visit they could have made. This is a leaf. The team can perform the check now and trace it through time to plan, to pickups, to access to books. A positive answer still counts as a pickup only if the reader collects the book.
+Check the whole tree too. A reader ranking with no link to the pickup objective is an orphan and a sign of scope creep. Look for gaps and overlaps (mutually exclusive, collectively exhaustive, or MECE). Two phone channels can exclude readers without a phone. Two notices for the same hold still yield at most one pickup. The objective constrains the choices and leaves the team responsible for selecting them.
 
 ### What goes into production?
 
-The objective remains **at least 80 pickups per 100 holds ready for collection next month**, up from 70. The team still has to choose between timely notices, a longer pickup window or a combination. In Production, IDSDLC helps the team build and check its choice. Work can overlap without a fixed timetable. As the product evolves, the Reflection Cycle (RC) brings evidence back to the premise.
+The target is **at least 80 pickups per 100 holds ready for collection next month**, up from 70. Include every distinct hold that becomes ready that month, even if a notice fails. Follow it through its deadline. One person with two holds can collect two books.
+
+In [Production with IDSDLC](en-07.html#chapter-07), the team still has to choose earlier notices, a longer pickup window or both. The Reflection Cycle (RC) brings evidence from use back to the premise. The three moments can overlap without a fixed timetable.
 
 ### Can readers visit after work?
 
-In [the alternative with 71 pickups](en-rc.html#revision), 22 of 29 readers who missed pickup report working throughout opening hours. The revised intent is access for those readers. The circulation lead checks whether a later visit is feasible by comparing shifts, travel time and proposed hours. If transport stops too early, opening later may still leave people out.
+In [the alternative with 71 pickups](en-rc.html#revision), the 29 expired holds belong to different readers. Of these, 22 report working throughout opening hours. The circulation lead compares shifts, travel time and proposed hours. If transport stops too early, opening later may still leave people out.
 
-If at least ten such visits look feasible, try for 10 distinct after-hours pickups by otherwise excluded readers per 100 holds ready the following month. These count toward the overall target of at least 80. This is a bet. The team still needs to [choose how to offer access in Production](en-07.html#chapter-07-5).
+If at least ten such visits look feasible, try for 10 distinct after-hours pickups by otherwise excluded readers per 100 holds ready the following month. These count toward the overall target of at least 80. The team still needs to [choose how to offer access in Production](en-07.html#chapter-07-5).

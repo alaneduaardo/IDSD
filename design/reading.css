@@ -263,3 +263,26 @@ blockquote { border-left: 3px solid var(--blue); margin: 1.5em 0; padding-left: 
 @media (max-height: 51rem) {
   .margin:has(.outline) { position: static }
 }
+
+#tc .diagram {
+  display: grid;
+  padding: 0;
+  gap: 0;
+  counter-reset: step;
+}
+#tc .diagram li {
+  display: grid;
+  grid-template-columns: 2rem 9rem 1fr;
+  align-items: baseline;
+  padding: .9rem 0;
+  gap: .5rem;
+  counter-increment: step;
+}
+#tc .diagram li::before { content: counter(step, decimal-leading-zero); font: bold .85rem monospace }
+#tc .diagram li::after { content: none }
+#tc .diagram li + li { border-top: 1px solid #cac7bf }
+#tc .diagram b { font-weight: normal; color: var(--ink) }
+@media (max-width: 39rem) {
+  #tc .diagram li { grid-template-columns: 1.65rem 1fr; gap: .15rem .4rem }
+  #tc .diagram b { grid-column: 2 }
+}
