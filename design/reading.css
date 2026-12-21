@@ -287,3 +287,16 @@ blockquote { border-left: 3px solid var(--blue); margin: 1.5em 0; padding-left: 
   #tc .diagram li { grid-template-columns: 1.65rem 1fr; gap: .15rem .4rem }
   #tc .diagram b { grid-column: 2 }
 }
+
+#chapter-07-3 blockquote {
+  border: 1px solid var(--ink);
+  border-left: .35rem solid var(--blue);
+  padding: 1.15rem;
+  font: 1.12rem/1.5 Arial, sans-serif;
+}
+#chapter-07-3 blockquote p { margin: 0 }
+#chapter-07-3 blockquote p + p { margin-top: .65rem }
+#chapter-07-3 blockquote strong { color: var(--blue) }
+#chapter-07-3 ul { padding: 0; list-style: none }
+#chapter-07-3 li { border-top: 1px solid #cac7bf; padding: 1rem 0 0 }
+#chapter-07-3 li strong { display: block; color: var(--blue); font: bold 1.05rem/1.6 Arial, sans-serif }

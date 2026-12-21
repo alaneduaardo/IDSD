@@ -38,6 +38,8 @@ function checkPage(source, language, i) {
   if (i === 7) {
     requireText('href="' + local[11] + '#objective"')
     ok(source.split('<section id="chapter-07-4">')[1].split('</section>')[0].includes('href="' + local[12] + '#rc"'), file + ' RC')
+    requireText(language === 'en' ? 'at River Street Library' : 'à Biblioteca da Rua do Rio')
+    requireText(language === 'en' ? 'The librarian on duty checks' : 'Às 9h15, quem está no balcão')
     const outcomes = source.split('<section id="chapter-07-3">')[1].split('</section>')[0]
     const variants = outcomes.split('<li>').slice(1).map(item => item.split('</li>')[0])
     const evidence = language === 'en'
@@ -56,6 +58,8 @@ function checkPage(source, language, i) {
     const handoff = source.split('<section id="objective">')[1].split('</section>')[0]
     ok(handoff.includes('href="' + local[7] + '#chapter-07"'), file + ' production choice')
     const diagram = source.split('<ol class="diagram"')[1].split('</ol>')[0]
+    const cohort = language === 'en' ? ['30 expired holds', '30 different readers', 'other five, we don’t know'] : ['30 reservas venceram', '30 leitores', 'Sobre os outros cinco, não sabemos']
+    for (const phrase of cohort) ok(diagram.includes(phrase), file + ' missing ' + phrase)
     strictEqual(diagram.split('<b>').length, 5, file + ' worked steps')
     ok(diagram.includes('15') && diagram.includes(language === 'en' ? '80 pickups per 100 ready holds' : '80 retiradas por 100 reservas disponíveis'), file + ' example')
     requireText(language === 'en' ? '<strong>15 of the 20' : '<strong>15 dos 20')

@@ -6,7 +6,7 @@ A library wants more readers to get the books they reserve. Should it send earli
 
 1. **Intent.** More reserved books in readers’ hands. A book returned to the shelf after the deadline means someone waited for it in vain.
 2. **Rationale.** Of 100 holds ready last month, 70 ended in pickup. The 30 expired holds belonged to 30 different readers in this example. Of those, 20 said they learned too late. Could earlier notice prevent enough missed pickups?
-3. **Challenge.** Could they actually have visited? The team checks when each reader first heard, including other channels, and compares their availability with branch hours. **15 of the 20** say they could have come sooner. The remaining five do not confirm that possibility.
+3. **Challenge.** Could they actually have visited? The team checks when each reader first heard, including other channels, and compares their availability with branch hours. **15 of the 20** say they could have come sooner. Whether the other five could have visited is unknown.
 4. **Objective.** Reach **at least 80 pickups per 100 ready holds next month**. That means 10 more per 100 than last month. Recovering 10 of 15 possible visits would be enough if conditions stayed similar. It’s a bet. Interviews alone cannot predict what a notice will change.
 
 **Is the premise sound?** The circulation lead accepts late discovery as a **working axiom** after checking the accounts. The team can act on it until new evidence warrants another challenge. Suppose shift records show that 12 of the 15 worked throughout opening hours. Only three of those opportunities remain plausible. Reopen the premise before committing to faster notices.

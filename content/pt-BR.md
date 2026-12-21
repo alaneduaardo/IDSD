@@ -102,7 +102,9 @@ Se cada regra de reserva chamar diretamente um fornecedor de mensagens, mudar de
 
 ### Como a equipe define o próprio modo de trabalhar
 
-Nesta biblioteca fictícia, os leitores muitas vezes ficam sabendo tarde demais que um livro chegou. Na [Conceitualização](pt-tc.html#objective), o Ciclo de Tangibilidade (TC) transformou essa premissa em uma aposta. Passar de 70 para **pelo menos 80 retiradas em cada 100 reservas disponíveis no próximo mês**. A equipe prefere avisar imediatamente a ampliar o horário de atendimento porque os leitores relataram que perderam oportunidades de ir à biblioteca. Se a jornada de trabalho impedir a visita, vale rever a escolha.
+Na terça às 9h, um livro chega à biblioteca. Se às 9h15 ainda não houver confirmação de entrega do aviso ao aparelho do leitor, a pessoa de plantão no balcão recebe um alerta e precisa decidir como agir. Esse acompanhamento faz parte do produto.
+
+Por que começar por aí? Na [Conceitualização](pt-tc.html#objective), a biblioteca fictícia decidiu passar de 70 para **pelo menos 80 retiradas em cada 100 reservas disponíveis no próximo mês**. As 30 reservas vencidas no mês passado eram de 30 leitores diferentes. Dos 20 que relataram atraso no aviso, 15 disseram que teriam conseguido ir se soubessem antes. Não sabemos se os outros cinco conseguiriam. A equipe testa o aviso imediato antes de criar um turno à noite. Se o horário impedir a visita, vale rever a escolha.
 
 **Quando agir** é uma decisão distinta dos três pilares da execução. A equipe conhece o evento que dispara o aviso e o prazo de retirada (tangibilidade), tem pessoal para tratar exceções (capacidade) e consegue entregar uma versão pequena antes do próximo mês (tempo). O trabalho é viável. Adiar custaria um mês de oportunidades de retirada. A equipe implementa o aviso agora e preserva a possibilidade de trocar de fornecedor. Enquanto a troca for barata, o contrato de longo prazo pode esperar.
 
@@ -112,9 +114,13 @@ IDSDLC é o nome provisório da metodologia de execução. Sua metaestrutura org
 - **Produto.** Quanto tempo precisa sobrar para o leitor conseguir buscar o livro?
 - **Tecnologia (Tech).** Como saber se o aviso chegou e evitar repetições?
 
-Os pilares se encontram nas **células**, onde uma resposta afeta outra. O primeiro desenho prometia avisar todos a tempo, mas o serviço só informava que tinha aceitado o pedido. Quem perceberia uma falha silenciosa? Nessa célula, **Produto** prevê uma tentativa imediata com o prazo de retirada e uma alternativa enquanto ainda dá tempo de ir à biblioteca. **Tecnologia** distingue o pedido da entrega confirmada e sinaliza a falta de confirmação após 15 minutos. **Processo** atribui o alerta ao responsável pelo balcão de empréstimos no turno. Uma falha explícita dispara o alerta na hora. A equipe confere os dois caminhos à luz do objetivo. Depois do fechamento seria tarde para buscar o livro. Por isso, o responsável também revisa as pendências antes do último período de retirada.
+Uma **célula** é o ponto em que uma resposta afeta as outras. A primeira versão prometia avisar todos a tempo. O fornecedor podia aceitar o pedido sem informar se entregou a mensagem. Quem perceberia uma falha silenciosa?
 
-A intenção mantém as respostas coerentes. Para verificar a completude, procure perguntas relevantes sem resposta e conflitos entre pilares ainda sem solução. A matriz ajuda a formular as perguntas. As respostas da equipe constituem sua metodologia de trabalho.
+- **Produto** prevê uma tentativa imediata com a unidade e o prazo, além de uma alternativa enquanto ainda dá tempo de ir à biblioteca.
+- **Tecnologia** acompanha cada reserva. Sinaliza uma recusa na hora e a falta de confirmação após 15 minutos.
+- **Processo** encaminha o alerta a quem está de plantão no balcão de empréstimos. Essa pessoa confere a reserva, tenta o canal alternativo combinado e registra o resultado.
+
+Confira a decisão à luz da intenção. Se o leitor precisar sair em dez minutos, o alerta chegará tarde. Antes do último período de retirada, a pessoa de plantão revisa as pendências e antecipa o contato quando necessário. Se já for impossível ir à biblioteca, registra essa limitação. Acelerar o envio não amplia o horário de atendimento.
 
 ### O que pode ser generalizado
 
@@ -122,12 +128,20 @@ A primeira aplicação concreta do IDSDLC forneceu decisões para investigar. A 
 
 ### Um livro está disponível
 
-Na versão fictícia, o livro da reserva 42 fica disponível na terça às 9h. O aviso informa ao leitor qual é o livro, em qual unidade buscá-lo e até quando, quarta às 18h. No balcão, a equipe vê o horário de disponibilidade, o prazo, as tentativas e a situação da entrega ao lado do registro separado de empréstimo. A mesma reserva pode seguir caminhos diferentes.
+Na terça às 9h, a equipe marca a reserva 42 como disponível. O serviço envia este aviso.
 
-- **Pedido aceito.** Às 9h01 o fornecedor aceita o pedido. Ainda não se sabe se o aviso chegou. Se o sistema receber de novo a informação de que a reserva 42 está disponível, não envia outro aviso.
-- **Aviso entregue.** Às 9h03 o canal confirma a entrega ao aparelho. Ainda não se sabe se o leitor viu a mensagem. Ao meio-dia, o leitor busca o livro e a equipe registra o empréstimo. Esse registro conta como uma retirada e cancela os lembretes pendentes. Uma confirmação tardia não os reativa.
-- **Entrega incerta.** Às 9h15 ainda não há confirmação. O responsável pelo balcão verifica se a reserva continua aberta, tenta o contato alternativo combinado e registra o resultado. Se o leitor buscar o livro sem confirmação de entrega do aviso, a retirada conta uma vez.
-- **Falha.** Uma recusa às 9h01 leva o responsável a fazer a mesma verificação imediatamente. Se ninguém conseguir contato e o prazo de quarta terminar sem empréstimo, a reserva vence. A equipe vê a tentativa frustrada e nenhuma retirada. Antes de repetir o envio, o sistema verifica se houve retirada ou vencimento e cancela avisos que perderam a validade.
+> **Reserva 42 · Disponível para retirada**
+>
+> Seu exemplar de *O mapa do rio* chegou à Biblioteca da Rua do Rio. Retire o livro no balcão de empréstimos até quarta às 18h.
+
+No balcão, a equipe vê em separado o horário de disponibilidade, o prazo, as tentativas de contato e o empréstimo. Acompanhe os caminhos da mesma reserva. O fornecedor pode recusar ou aceitar o pedido. Se aceitar, a entrega pode ser confirmada ou ficar em aberto.
+
+- **Pedido aceito.** Às 9h01 o fornecedor aceita o pedido. Ainda não se sabe se o aviso chegou. A repetição do evento de disponibilidade não gera outro aviso. A equipe vê a tentativa e o horário.
+- **Aviso entregue.** Às 9h03 o canal confirma a entrega ao aparelho. Ainda não se sabe se houve leitura. Ao meio-dia, o leitor busca o livro. O registro do empréstimo conta uma retirada e cancela os lembretes. Uma confirmação tardia não os reativa.
+- **Entrega incerta.** Ainda não há confirmação. Às 9h15, quem está no balcão confere se a reserva 42 continua aberta, liga para o número combinado e registra o resultado. Se o leitor buscar o livro ao meio-dia, o empréstimo conta uma vez mesmo sem confirmação de entrega.
+- **Falha.** Às 9h01 o fornecedor recusa o pedido. O alerta chega na hora. A pessoa de plantão faz a mesma verificação e liga. Ninguém atende. Na quarta às 18h, a reserva vence sem empréstimo. A tentativa frustrada continua visível e a contagem de retiradas fica em zero.
+
+Antes de repetir o envio, o serviço verifica se houve retirada ou vencimento. Repita o evento de disponibilidade depois do empréstimo. A equipe deve ver a retirada original e nenhum aviso novo.
 
 ### O que a equipe pode aprender?
 

@@ -36,3 +36,7 @@ reject('missing Production in moment menu', 'pt-04.html', 'href="pt-07.html#chap
 reject('missing objective to production link', 'en-tc.html', 'href="en-07.html#chapter-07">Production with IDSDLC<', 'href="en-07.html#chapter-07-5">Production with IDSDLC<')
 reject('missing challenge count', 'pt-tc.html', '<strong>15 dos 20', '<strong>20 dos 20')
 reject('diagram loses denominator', 'en-tc.html', '80 pickups per 100 ready holds', '80 pickups per 100 sends')
+reject('missing branch in notice', 'en-07.html', 'at River Street Library', 'at your library')
+reject('missing uncertain owner', 'pt-07.html', 'Às 9h15, quem está no balcão', 'Às 9h15, alguém')
+reject('diagram loses distinct readers', 'en-tc.html', '30 different readers', 'several readers')
+reject('unknowns become established losses', 'pt-tc.html', 'Sobre os outros cinco, não sabemos', 'Os outros cinco não podiam ir')

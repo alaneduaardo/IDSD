@@ -102,7 +102,9 @@ If every rule for managing holds calls a messaging provider directly, switching 
 
 ### How a team defines its own way of working
 
-In this fictional library, readers often learn too late that a book is ready. During [Conceptualization](en-tc.html#objective), the Tangibility Cycle (TC) turned that premise into a bet. Raise pickups from 70 to **at least 80 per 100 holds ready for collection next month**. The team chooses immediate notices over longer opening hours because readers reported missed opportunities to visit. If their schedules prevent visits, that choice deserves another look.
+At 9 a.m. on Tuesday, a book arrives at the library. By 9:15, if nobody can tell whether the notice reached the reader’s device, the librarian on duty has an alert and a decision to make. That follow-up is part of the product.
+
+Why build this first? In [Conceptualization](en-tc.html#objective), the fictional library set a target of **at least 80 pickups per 100 holds ready for collection next month**, up from 70. Last month’s 30 expired holds belonged to 30 different readers. Of the 20 who reported hearing too late, 15 said they could have visited with earlier notice. The other five remain an open question. The team tries immediate notices before adding an evening shift. If opening hours prevent visits, that choice deserves another look.
 
 **When to act** is distinct from the three pillars of execution. The trigger and deadline are known (tangibility), staff can cover exceptions (capacity) and a small release fits before next month (time). That makes the work feasible. Waiting would cost a month of pickup opportunities. The team builds the notice now but keeps the provider replaceable. A permanent contract can wait while switching remains cheap.
 
@@ -112,9 +114,13 @@ IDSDLC is the provisional name for the method of putting IDSD into practice. Its
 - **Product.** How much time does a reader need to have left to pick up the book?
 - **Technology (Tech).** How do we know whether the notice arrived and prevent duplicate messages?
 
-The pillars meet in **cells**, where one answer affects another. The first design promised to tell every reader in time, but the service could only report that it had accepted the request. Who would notice a silent failure? In this cell, **Product** promises a prompt attempt with the deadline and a fallback while a visit is still possible. **Technology** distinguishes a request from a confirmed delivery and flags missing confirmation after 15 minutes. **Process** assigns the alert to the circulation librarian on duty. An explicit failure raises the alert immediately. The team checks both paths against the objective. A fallback after closing would leave no chance to collect the book, so the librarian also reviews pending holds before the last pickup window.
+A **cell** is where the answers affect one another. The first design promised to tell every reader in time. The provider could acknowledge a request without reporting delivery. Who would discover a silent failure?
 
-Intent keeps the answers consistent. To check for completeness, look for relevant questions that still need answers and unresolved conflicts between pillars. The matrix helps frame the questions. The team’s answers form its working method.
+- **Product** promises a prompt attempt with the branch and deadline, plus a fallback while a visit is still possible.
+- **Technology** tracks each hold separately. It flags a rejection immediately and missing confirmation after 15 minutes.
+- **Process** puts the alert on the circulation librarian’s desk. The librarian checks the hold, tries the agreed backup channel and records the outcome.
+
+Check the decision against the intent. If a reader has to leave in ten minutes, the alert would come too late. Before the last pickup window the librarian reviews pending holds and intervenes sooner where necessary. If a visit is already impossible, record that constraint. Faster software alone cannot extend opening hours.
 
 ### What can we generalize?
 
@@ -122,12 +128,20 @@ The first practical use of the IDSDLC supplied decisions to investigate. The und
 
 ### A book is ready
 
-In the fictional release, hold 42 becomes available at 9 a.m. on Tuesday. The service sends a notice naming the book and branch and giving the pickup deadline of Wednesday at 6 p.m. Staff can see the ready time, deadline, attempts and delivery status alongside the separate checkout record. Consider different paths for that same hold.
+When staff mark hold 42 ready on Tuesday at 9 a.m., the service sends this notice.
 
-- **Accepted.** At 9:01 the provider accepts the request. Receipt is unknown. A repeated ready event for hold 42 creates no second notice.
-- **Delivered.** At 9:03 the channel confirms delivery to the device. Whether the reader saw it is still unknown. When the reader collects the book at noon, staff scan the checkout. That scan counts one pickup and cancels pending reminders. A late callback cannot restart them.
-- **Uncertain.** At 9:15 there is still no confirmation. The librarian checks whether the hold is open, tries the agreed alternative contact and logs the result. A reader who collects without a confirmed notice still counts once.
-- **Failed.** A rejection at 9:01 sends the librarian straight to the same check. If nobody can be reached and Wednesday’s deadline passes without checkout, the hold expires. Staff see the failed attempt and zero pickups. Before any retry the system checks for collection or expiry and suppresses stale notices.
+> **Hold 42 · Ready for pickup**
+>
+> Your copy of *A Map of the River* is at River Street Library. Pick it up at the circulation desk by Wednesday at 6 p.m.
+
+The desk shows the ready time, deadline, contact attempts and checkout separately. Trace the same hold through the alternatives below. A rejection takes the place of acceptance. After acceptance, delivery may be confirmed or remain uncertain.
+
+- **Accepted.** At 9:01 the provider accepts the request. Receipt is unknown. A duplicate ready event creates no second notice. The librarian can see the attempt and its time.
+- **Delivered.** At 9:03 the channel confirms delivery to the device. Whether the reader saw it is unknown. At noon the reader collects the book. The checkout scan records one pickup and cancels reminders. A late delivery report cannot restart them.
+- **Uncertain.** At 9:15 there is no confirmation. The librarian on duty checks that hold 42 is still open, calls the agreed number and logs the result. If the reader collects at noon, the checkout counts once even without delivery confirmation.
+- **Failed.** At 9:01 a rejection alerts the librarian immediately. The same check and call follow. Nobody answers. On Wednesday at 6 p.m. the hold expires without checkout. The failed attempt stays visible and the pickup count is zero.
+
+Before any retry the service checks for collection or expiry. Test it by replaying the ready event after checkout. Staff should see the original pickup and no new notice.
 
 ### What can the team learn?
 
