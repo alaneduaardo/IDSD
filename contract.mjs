@@ -68,7 +68,7 @@ function checkPage(source, language, i) {
     const handoff = source.split('<section id="objective">')[1].split('</section>')[0]
     ok(handoff.includes('href="' + local[7] + '#chapter-07"'), file + ' production choice')
     const diagram = source.split('<ol class="diagram"')[1].split('</ol>')[0]
-    const cohort = language === 'en' ? ['30 expired holds', '30 different readers', 'other five, we don’t know'] : ['30 reservas venceram', '30 leitores', 'Sobre os outros cinco, não sabemos']
+    const cohort = language === 'en' ? ['30 expired holds', '30 different readers', 'whether the other five could have visited'] : ['30 reservas venceram', '30 leitores', 'Sobre os outros cinco, não sabemos']
     for (const phrase of cohort) ok(diagram.includes(phrase), file + ' missing ' + phrase)
     strictEqual(diagram.split('<b>').length, 5, file + ' worked steps')
     ok(diagram.includes('15') && diagram.includes(language === 'en' ? '80 pickups per 100 ready holds' : '80 retiradas por 100 reservas disponíveis'), file + ' example')
@@ -99,6 +99,7 @@ function checkPage(source, language, i) {
       for (const id of ids) strictEqual(legacy[id], local[j], file + ' legacy ' + id)
     }
     const path = source.split('id="moments">')[1].split('</section>')[0]
+    ok(path.includes(language === 'en' ? 'readers found out too late' : 'leitores souberam tarde demais'), file + ' discovery')
     deepStrictEqual([...path.matchAll(/href="([^"]+)"/g)].map(m => m[1]),
       [local[11] + '#tc', local[7] + '#chapter-07', local[12] + '#rc', local[4] + '#chapter-04'])
   }

@@ -45,3 +45,5 @@ reject('unknown reasons invented', 'pt-rc.html', 'sete casos continuam sem expli
 reject('unverified device receipt', 'en-rc.html', 'Acceptance alone leaves delivery unknown', 'Acceptance proves delivery')
 reject('reported awareness becomes timely awareness', 'en-rc.html', '22 say they knew the book was ready', '22 knew in time')
 reject('limite sem condição', 'pt-rc.html', 'Se os conflitos se confirmarem e o horário não mudar', 'Em qualquer situação')
+reject('reported discovery is not delivery latency', 'index.html', 'leitores souberam tarde demais', 'o aviso chegou tarde')
+reject('late discovery on English home', 'en.html', 'readers found out too late', 'the service was slow')

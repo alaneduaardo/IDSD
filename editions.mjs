@@ -23,7 +23,7 @@ export const editions = {
     skip: 'Skip to content', contents: 'Contents', chaptersLabel: 'Chapters', opening: 'Opening',
     field: 'A guide to product development',
     caption: link => `In the blue Tangibility Cycle, ${link('tc', 'set a pickup goal')}. The overlap illustrates Production, where the team can ${link('chapter-07', 'build a service that notifies readers sooner')}. In the orange Reflection Cycle, ${link('rc', 'check why pickups were missed')}. If readers report that work prevented a visit, check their shifts and reconsider opening hours.`,
-    TC: ['More books collected', 'In this example, 30 expired holds belonged to 30 different readers. Of these, 20 said they found out too late.', 'Would earlier notice have left time to visit? 15 of the 20 say yes. For the other five, we don’t know.', 'From 70 to at least 80 pickups per 100 ready holds next month'],
+    TC: ['More books collected', 'In this example, 30 expired holds belonged to 30 different readers. Of these, 20 said they found out too late.', 'Would earlier notice have left time to visit? 15 of the 20 say yes. We don’t know whether the other five could have visited.', 'From 70 to at least 80 pickups per 100 ready holds next month'],
     RC: [
       ['82 pickups · 18 expired', '71 pickups · 29 expired'],
       ['Readers say the extra time helped them visit.', '29 expired holds, one per reader. 22 say they knew the book was ready but worked throughout opening hours. Seven cases remain unexplained.'],
@@ -47,7 +47,7 @@ export const orientation = {
     foundation: 'The decision foundation applies throughout',
     principle: 'Preserve the intent, check the evidence and name who owns each choice.',
     moments: [
-      ['Conceptualization · Tangibility Cycle (TC)', 'Derive an objective. If late notice explains missed pickups, could readers collect at least 80 of every 100 available holds next month, up from 70?'],
+      ['Conceptualization · Tangibility Cycle (TC)', 'Derive an objective. Some readers found out too late. Could earlier notice raise pickups from 70 to at least 80 per 100 ready holds next month?'],
       ['Production · IDSDLC', 'Build the notice. Include the branch and pickup deadline. Give the librarian an alert if delivery fails and a way to contact the reader while there’s still time.'],
       ['Evolution · Reflection Cycle (RC)', 'Reconsider the premise. Compare actual pickups with readers’ accounts. If library hours are the obstacle, take that evidence back to the TC and rethink the objective.']
     ]
@@ -59,7 +59,7 @@ export const orientation = {
     foundation: 'A fundação de decisão vale nos três momentos',
     principle: 'Preserve a intenção, confira as evidências e identifique quem responde por cada escolha.',
     moments: [
-      ['Conceitualização · Ciclo de Tangibilidade (TC)', 'Defina um objetivo. Se o aviso tardio explica as perdas, seria possível passar de 70 para pelo menos 80 retiradas em cada 100 reservas disponíveis no próximo mês?'],
+      ['Conceitualização · Ciclo de Tangibilidade (TC)', 'Defina um objetivo. Alguns leitores souberam tarde demais. Avisar antes ajudaria a passar de 70 para pelo menos 80 retiradas em cada 100 reservas disponíveis no próximo mês?'],
       ['Produção · IDSDLC', 'Crie um aviso com a unidade e o prazo de retirada. Se o envio falhar, alerte a equipe do balcão e ofereça outra forma de contato enquanto ainda dá tempo de buscar o livro.'],
       ['Evolução · Ciclo de Reflexão (RC)', 'Reexamine a premissa. Compare as retiradas com os relatos dos leitores. Se o obstáculo for o horário da biblioteca, leve essa evidência de volta ao TC para repensar o objetivo.']
     ]
