@@ -35,3 +35,4 @@ reject('missing Production on cover', 'en.html', /<a href="en-07.html#chapter-07
 reject('missing Production in moment menu', 'pt-04.html', 'href="pt-07.html#chapter-07">Produção', 'href="pt-03.html#chapter-03">Produção')
 reject('missing objective to production link', 'en-tc.html', 'href="en-07.html#chapter-07">Production with IDSDLC<', 'href="en-07.html#chapter-07-5">Production with IDSDLC<')
 reject('missing challenge count', 'pt-tc.html', '<strong>15 dos 20', '<strong>20 dos 20')
+reject('diagram loses denominator', 'en-tc.html', '80 pickups per 100 ready holds', '80 pickups per 100 sends')

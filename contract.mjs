@@ -57,13 +57,13 @@ function checkPage(source, language, i) {
     ok(handoff.includes('href="' + local[7] + '#chapter-07"'), file + ' production choice')
     const diagram = source.split('<ol class="diagram"')[1].split('</ol>')[0]
     strictEqual(diagram.split('<b>').length, 5, file + ' worked steps')
-    ok(diagram.includes('15') && diagram.includes('80'), file + ' example')
+    ok(diagram.includes('15') && diagram.includes(language === 'en' ? '80 pickups per 100 ready holds' : '80 retiradas por 100 reservas disponíveis'), file + ' example')
     requireText(language === 'en' ? '<strong>15 of the 20' : '<strong>15 dos 20')
     const objective = language === "en"
       ? "at least 80 pickups per 100 holds ready for collection next month"
       : "pelo menos 80 retiradas em cada 100 reservas disponíveis no próximo mês"
     const goal = language === "en" ? "80 pickups per 100 ready holds next month" : objective
-    ok(source.split('<section id="tc">')[1].split("</section>")[0].includes(goal), file + " initial goal")
+    ok(source.split('<section id="tc">')[1].split("</section>")[0].split('</ol>')[1].includes(goal), file + " initial goal")
     ok(handoff.includes(objective), file + " objective")
   }
   if (i) {
