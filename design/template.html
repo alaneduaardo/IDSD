@@ -78,17 +78,43 @@
     focus.focus({ preventScroll: true })
   }
   // A restored scroll position can be several sections beyond the URL fragment.
+  // A short viewport can show only part of a paragraph. Give a visible phrase
+  // temporary focus without adding a Tab stop or moving the reader's viewport.
+  function visiblePhrase(visible) {
+    for (const block of document.querySelectorAll('main .prose :is(p, li)')) {
+      const bounds = block.getBoundingClientRect()
+      if (bounds.bottom < 0 || bounds.top > innerHeight) continue
+      const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT)
+      for (let text = walker.nextNode(); text; text = walker.nextNode()) {
+        if (text.parentElement.closest('a')) continue
+        for (const match of text.data.matchAll(/\S+(?:[ \t]+\S+){0,5}/g)) {
+          const range = document.createRange()
+          range.setStart(text, match.index)
+          range.setEnd(text, match.index + match[0].length)
+          if (!visible(range)) continue
+          const phrase = document.createElement('span')
+          range.surroundContents(phrase)
+          phrase.addEventListener('blur', () => {
+            phrase.replaceWith(...phrase.childNodes)
+            block.normalize()
+          }, { once: true })
+          return phrase
+        }
+      }
+    }
+  }
+
   function recoverReadingPosition() {
     const active = document.activeElement
     if (!active.matches('main a, main [tabindex="-1"]')) return
     const top = document.querySelector('header').getBoundingClientRect().bottom + 4
     function visible(node) {
       const rect = node.getBoundingClientRect()
-      return rect.top >= top && rect.bottom <= innerHeight - 4
+      return rect.height > 0 && rect.top >= top && rect.bottom <= innerHeight - 4
     }
     if (visible(active)) return
-    const candidates = document.querySelectorAll('main .prose :is(h2 a, p, li), .path h3 a, main .action')
-    const passage = [...candidates].find(visible)
+    const candidates = document.querySelectorAll('main .prose :is(h2 a, p, li, td, .diagram span), .path h3 a, main .action')
+    const passage = [...candidates].find(visible) || visiblePhrase(visible)
     if (!passage) return
     if (!passage.matches('a')) passage.tabIndex = -1
     passage.focus({ preventScroll: true })

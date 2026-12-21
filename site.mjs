@@ -25,7 +25,7 @@ function renderSection(source, chapter, position, page) {
     const steps = [...body.matchAll(/<li><strong>(.*?)\.<\/strong>/g)]
     if (steps.length !== 4) throw Error('Expected four steps for ' + cycle)
     const diagram = `<ol class="diagram" aria-label="${title}">${steps.map(([, step]) =>
-      `<li>${step}</li>`).join('')}</ol>`
+      `<li><span>${step}</span></li>`).join('')}</ol>`
     body = body.replace('<ol>', diagram + '<ol>')
   }
   return `<section id="${id}">
