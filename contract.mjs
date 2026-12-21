@@ -71,6 +71,7 @@ function checkPage(source, language, i) {
     deepStrictEqual([...caption.matchAll(/href="([^"]+)"/g)].map(m => m[1]),
       [local[11] + '#tc', local[7] + '#chapter-07', local[12] + '#rc'])
     ok(caption.includes(language === 'en' ? 'opening hours' : 'horário de atendimento'), file + ' revision')
+    ok(caption.includes(language === "en" ? "overlap illustrates Production" : "sobreposição das curvas ilustra a Produção"), file + " overlap")
     const legacy = JSON.parse(source.match(/const destinations = (.*)/)[1])
     for (const [j, ids] of topics.entries()) if (j) {
       for (const id of ids) strictEqual(legacy[id], local[j], file + ' legacy ' + id)
