@@ -1,8 +1,8 @@
 import { deepStrictEqual, ok, strictEqual } from 'node:assert'
 
 const names = ['inicio moments', 'chapter-01', 'chapter-02', 'chapter-03', 'chapter-04',
-  'ciclos ciclos-4', 'chapter-06', 'chapter-07', 'chapter-08', 'chapter-09', 'chapter-10']
-const counts = [0, 1, 1, 1, 3, 0, 2, 5, 2, 2, 3]
+  'ciclos ciclos-4 draft', 'chapter-06', 'chapter-07', 'chapter-08', 'chapter-09', 'chapter-10']
+const counts = [0, 1, 1, 1, 3, 0, 2, 5, 2, 2, 4]
 const topics = names.map((name, i) => [
   ...name.split(' '), ...Array.from({ length: counts[i] }, (_, j) => name + '-' + (j + 1))
 ])
@@ -31,6 +31,10 @@ function checkPage(source, language, i) {
   requireText('<main id="main" tabindex="-1">')
   deepStrictEqual([...source.replace('<main id="main"', '<main').matchAll(/ id="([^"]+)"/g)].map(m => m[1]), topics[i], file + ' topics')
   strictEqual(source.split('class="diagram"').length - 1, [11, 12].includes(i) ? 1 : 0, file + ' diagrams')
+  if (i === 10) {
+    requireText('href="https://github.com/alaneduaardo/IDSD/issues"')
+    requireText(language === 'en' ? 'The RC has not been validated in practice.' : 'O RC ainda não foi validado na prática.')
+  }
   if (i === 3) {
     const name = language === "en" ? "Tangibility Cycle" : "Ciclo de Tangibilidade"
     requireText(`href="${local[11]}#tc">${name} (TC)</a>`)
@@ -109,6 +113,7 @@ function checkPage(source, language, i) {
   for (const dest of local) ok(menu.includes(`href="${dest}"`), file + ' menu ' + dest)
   requireText(i === 10 ? `class="action" href="${local[0]}"` : `rel="next" href="${local[i === 11 ? 7 : i === 12 ? 10 : i + 1]}"`)
   for (const [, target] of source.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    if (i === 10 && target === 'https://github.com/alaneduaardo/IDSD/issues') continue
     if (target === '#main' || assets.includes(target) || target === alternate) continue
     const [dest, id] = target.split('#')
     const j = local.indexOf(dest || file)

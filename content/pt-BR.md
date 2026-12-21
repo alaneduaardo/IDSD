@@ -1,8 +1,8 @@
 # IDSD — Intent-Driven Software Development
 
-Se o aviso chegasse antes, mais leitores buscariam seus livros? Veja como a equipe de uma biblioteca usa o IDSD para escolher o que construir, colocar a solução em uso e decidir o que mudar, com ou sem IA.
+**IDSD** vem de *Intent-Driven Software Development*, desenvolvimento de software orientado pela intenção. É um método para decidir o que deve mudar na vida de quem usa o produto, construir o software e verificar se ele ajudou. Você pode usá-lo com ou sem IA.
 
-O **desenvolvimento de software orientado pela intenção** começa com o que as pessoas querem mudar e por quê. Acompanha essa intenção até o produto em uso e volta a examiná-la à luz do que aconteceu. A biblioteca e todos os números deste guia são fictícios. Você pode acompanhar as decisões com papel e lápis. Você pode trabalhar com ou sem IA, sem depender de um aplicativo ou fornecedor específico.
+Uma biblioteca quer agilizar os avisos de reserva. Quem trabalha até a hora de fechar pode receber o aviso na hora e ainda assim perder a viagem. O que mudar no sistema e no atendimento? Acompanhe este caso fictício e [experimente o método em outro produto](pt-05.html#draft).
 
 ## O que é o IDSD
 
@@ -10,13 +10,13 @@ O **desenvolvimento de software orientado pela intenção** começa com o que as
 
 A biblioteca pode enviar todos os avisos no prazo e ainda assim devolver à estante a mesma quantidade de livros reservados. Como saber se a mudança deu certo? Para a equipe de empréstimos, o que conta é o leitor sair da biblioteca com o livro que reservou. Isso muda tanto a solução quanto a maneira de avaliá-la.
 
-O IDSD atua um nível acima do ciclo de vida de desenvolvimento de software (SDLC). As decisões sobre a intenção orientam o modo de trabalhar da equipe. Você pode manter suas ferramentas e seu calendário de entregas. Comece por uma escolha que sua equipe precisa fazer.
+No IDSD, **intenção** é o que alguém quer mudar e por que isso importa. “Agilizar os avisos” já aponta uma solução. “Ajudar o leitor a conseguir o livro que esperou” dá um motivo para comparar alternativas. O IDSD atua acima do ciclo de vida de desenvolvimento de software (SDLC). Você pode manter seu processo de entrega e suas ferramentas. Experimente responder no papel com um colega.
 
-- **O que deve mudar e para quem?** Mais leitores devem conseguir retirar o livro.
+- **O que deve mudar e para quem?** Quem reserva um livro deve correr menos risco de perdê-lo por vencimento do prazo.
 - **O que impede a retirada?** Alguns ficam sabendo tarde demais. Outros trabalham durante todo o horário de atendimento.
 - **O que faria a equipe mudar de ideia?** Se os leitores já sabem a tempo, mas não conseguem ir, vale experimentar um horário mais amplo.
 
-Essas respostas orientam a equipe ao definir o objetivo, construir o produto e aprender com o uso. A última pergunta continua valendo depois da entrega.
+Anote em qual resposta você está apostando, quem vai conferir e o que faria a equipe rever a escolha. Guarde essa anotação junto com a mudança entregue. Os números do guia são fictícios e ilustram esse raciocínio. Você não precisa de nenhum aplicativo ou fornecedor específico.
 
 ## Os três níveis
 
@@ -27,6 +27,8 @@ Alguém pede um teste do serviço de avisos. O teste pode passar assim que o ser
 - **Conceito.** O IDSD aborda duas questões complementares. A sequência natural descreve como a intenção ganha forma e evolui. A fundação de decisão orienta as escolhas ao longo de toda essa sequência.
 - **SDLC convencional.** Entre o conceito e a operação, os nomes das atividades, como análise, design e testes, ajudam a empresa a coordenar e registrar o trabalho. Por si só, dizem o que se faz. Deixam em aberto como escolher, por que escolher e como resolver conflitos concretos.
 - **Operação.** Aqui aparecem as responsabilidades de quem desenvolve e as dificuldades do trabalho real. Quem pode alterar o prazo de uma reserva? Como evitar que alguém receba um aviso depois de já ter retirado o livro?
+
+Às 17h55 o serviço aceita o pedido. O teste passa. A biblioteca fecha às 18h e o leitor está a meia hora dali. Além de manter o teste do serviço, a equipe pode conferir com o balcão quando o leitor soube da reserva e se ainda dava tempo de chegar.
 
 ## A sequência natural
 
@@ -41,6 +43,8 @@ Os momentos descrevem a relação entre a intenção e o produto. A equipe pode 
 | Evolução | Aprender com o produto e ajustá-lo | Ciclo de Reflexão (RC) | Métricas e processos de evolução |
 
 Pense em uma reserva. Na Conceitualização, a equipe pergunta se o leitor conseguiria buscar o livro caso soubesse antes. Na Produção, inclui a unidade e o prazo no aviso e cria uma forma de a equipe do balcão identificar falhas de envio. Na Evolução, compara o registro do empréstimo com o relato do leitor. O Ciclo de Reflexão é uma proposta para decidir quando essas evidências justificam uma mudança.
+
+[Acompanhe a escolha](pt-tc.html#tc) das entrevistas até o objetivo, [veja o que a equipe constrói](pt-07.html#chapter-07-3) e [compare dois desfechos possíveis](pt-rc.html#rc). Cada ciclo responde a uma pergunta. O que vale a pena construir? O que aprendemos com o uso?
 
 ## A fundação de decisão
 
@@ -72,6 +76,8 @@ Por exemplo, “avisar mais cedo dá tempo de buscar o livro” vira uma previs�
 
 Três regras valem em todo o trabalho. Preserve a intenção em cada transformação. Verifique toda afirmação. Identifique quem responde por cada decisão.
 
+Experimente tirar o prazo de um aviso para caber no limite de caracteres. A mensagem passa no teste de tamanho, mas deixa o leitor em dúvida. Quem responde pelos empréstimos pode pedir a alguém que planeje a visita só com o aviso em mãos. Esse teste simples liga a escolha das palavras à intenção original.
+
 ## Os dois ciclos
 
 ### Como fechar o laço com ou sem IA
@@ -83,6 +89,24 @@ O painel do fornecedor mostra 100 pedidos de envio aceitos. Dá para concluir qu
 Isso muda o produto. Na Produção, a equipe separa a situação do aviso do registro do empréstimo. Na Evolução, conta cada reserva retirada uma única vez. Se uma pessoa reservar vários livros, cada reserva terá seu próprio desfecho.
 
 A intenção ganha forma no TC, a produção entrega o produto e o RC traz o aprendizado de volta. Quando algo muda, o próximo TC conduz a nova decisão à produção. O RC tem antecedentes em PDCA (Deming), OODA (Boyd), aprendizagem de ciclo duplo (Argyris) e construir, medir e aprender (Lean Startup). Ainda é uma proposta sem exercício prático na evolução do projeto de origem. O exemplo ilustra o raciocínio e deixa essa validação em aberto.
+
+### Dá para recuperar um rascunho perdido?
+
+Alguém pede um botão maior para salvar textos. Que perda essa pessoa quer evitar? Veja uma investigação possível.
+
+1. **Conceitualização.** Uma autora conta que o trem entrou num túnel e o rascunho sumiu. Desligue a internet depois de salvar. Se as alterações seguintes se perderem mesmo quando ela aperta o botão, aumentar o botão não basta. Combine um objetivo verificável. Depois de perder a conexão e reabrir o aplicativo no mesmo aparelho, a autora consegue recuperar toda alteração indicada como salva.
+2. **Produção.** Grave uma cópia local antes de exibir “Salvo neste aparelho”. Oriente o suporte a ajudar na recuperação. Para testar, desligue a internet, digite uma frase inédita, aguarde a confirmação e feche o aplicativo. Abra de novo sem conexão e compare o texto palavra por palavra.
+3. **Evolução.** Convide quem relatou perdas a recuperar um rascunho. Talvez o texto esteja intacto, mas a autora o procure em outro aparelho. O teste passa e a sensação de perda continua. Antes de investir em sincronização, a pessoa responsável pelo produto pode rever com os autores o que o aplicativo deve garantir.
+
+**Monte sua [matriz de produção](pt-07.html#chapter-07).** No papel, reserve uma linha para cada compromisso com a autora. Faça três colunas. Em Produto, escreva o que a autora pode esperar. Em Tecnologia, como o aplicativo garante isso. Em Processo, quem cuida das exceções. Leia uma linha inteira com a equipe.
+
+- **Produto.** Toda alteração confirmada pode ser recuperada neste aparelho.
+- **Tecnologia.** O espaço em disco pode acabar antes da gravação da cópia.
+- **Processo.** O suporte pede que a autora reabra o aplicativo. Isso pode apagar a única cópia do texto.
+
+A linha revela um conflito. Com o disco cheio, o aplicativo precisa suspender a confirmação, manter o texto aberto e permitir que a autora o copie para outro lugar. O suporte deve conferir se o texto foi salvo antes de sugerir que ela reinicie o aplicativo. Encha o disco num ambiente de teste e veja se o alerta aparece enquanto ainda dá para salvar o texto.
+
+Agora escolha um pedido da sua equipe. O que faria vocês decidirem construir outra coisa?
 
 ## O quarto pilar da decisão
 
@@ -147,6 +171,8 @@ Antes de repetir o envio, o serviço verifica se houve retirada ou vencimento. R
 
 A cada 100 reservas distintas que ficarem disponíveis no próximo mês, conte uma vez cada reserva retirada, mesmo com vários canais de contato. Acompanhe essas reservas até os respectivos prazos, inclusive os que terminarem no mês seguinte. Até lá, mantenha em aberto os casos sem desfecho. Reservas com falha no envio continuam no denominador. A equipe compara as retiradas com a meta de 80, confere os horários e pergunta aos leitores quando souberam da chegada do livro e se podiam ir à biblioteca. A entrega do aviso, por si só, não comprova a retirada nem sua causa.
 
+**Quem se beneficiou?** Imagine 70 pessoas retirando um livro cada em um mês e 41 retirando dois cada no mês seguinte, com 100 reservas disponíveis em cada mês. As retiradas sobem para 82, mas menos pessoas levam livros. Entre as pessoas com reservas disponíveis, compare a proporção que retirou pelo menos um livro e confira quantas não retiraram nenhum. Se o acesso piorar para quem reserva pouco, reveja o objetivo antes de ampliar o serviço.
+
 Na [Evolução, o Ciclo de Reflexão (RC)](pt-rc.html#rc) usa essas observações para reexaminar a premissa. É possível aprender enquanto se constrói. Não há calendário obrigatório nem exigência de IA ou de um fornecedor específico. O exemplo ilustra uma escolha e não valida o método na prática.
 
 ### Uma opção de retirada à noite
@@ -170,6 +196,8 @@ Mais tarde, os leitores relatam que trabalhavam durante todo o atendimento. Agor
 Entregar uma funcionalidade representa um avanço no produto. Saber se o raciocínio que levou à escolha vale em outros contextos é uma questão à parte, mesmo que o produto fique inacabado. Um exercício no papel ilustra um princípio. Uma decisão real em outro domínio, como o projeto de um compilador, pode revelar até que ponto esse princípio depende do primeiro projeto.
 
 A biblioteca ilustra uma dessas distinções. A equipe já sabe o que um aviso precisa fazer. Se o adiamento encarecer mudanças futuras, definir a estrutura agora pode preservar a liberdade de escolher o fornecedor mais tarde.
+
+No exemplo do editor de textos, o registro poderia dizer “Escolhemos a recuperação local porque há perdas sem conexão. Adiamos a sincronização porque ninguém relatou troca de aparelho.” O primeiro relato de troca já daria motivo para rever a escolha.
 
 ## Ideias que vieram antes
 
@@ -205,3 +233,11 @@ Imagine uma especificação que trate cada envio bem-sucedido como uma retirada.
 ### Técnicas que atravessam o trabalho
 
 A inversão de dependência, a prática de adiar o que ainda não é necessário (YAGNI) e os princípios de design SOLID são técnicas de software com raízes em decisões mais gerais. Em outros domínios, o pré-registro de hipóteses ou o rigor estatístico podem cumprir funções transversais. Resta investigar o que se mantém quando as técnicas mudam.
+
+O que o IDSD acrescenta ao desenvolvimento iterativo? A proposta é seguir o raciocínio nos dois sentidos. Escolha um detalhe, como o alerta de falha ao salvar, identifique a perda que ele evita e diga que evidência faria a equipe rever a escolha. Outras abordagens também permitem isso. Não há aqui evidência comparativa de que o IDSD faça melhor.
+
+### Como questionar o método
+
+Volte ao [teste de recuperação](pt-05.html#draft). Num computador compartilhado, o rascunho pode ficar à vista da próxima pessoa. O que a equipe presumiu sobre a autora ou o aparelho sem conferir? Que teste você faria?
+
+Para contribuir, [consulte as discussões nas issues do IDSD no GitHub](https://github.com/alaneduaardo/IDSD/issues). Entre na sua conta do GitHub para comentar em uma que trate do assunto ou abrir outra. Cite o trecho, descreva uma situação em que a orientação falha e diga o que permitiria distinguir sua explicação da original. Deixe de fora os dados privados.

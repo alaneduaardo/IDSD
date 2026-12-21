@@ -2,12 +2,14 @@
 
 ### TC — Ciclo de Tangibilidade
 
-Uma biblioteca quer que mais leitores consigam buscar os livros que reservam. Vale avisar mais cedo ou abrir até mais tarde? O Ciclo de Tangibilidade (TC) ajuda a equipe a definir o resultado que procura antes de escolher uma solução. A biblioteca e os números são fictícios.
+Uma biblioteca quer que os leitores percam menos reservas por vencimento do prazo. Vale avisar mais cedo ou abrir até mais tarde? O Ciclo de Tangibilidade (TC) ajuda a equipe a definir o resultado que procura antes de escolher uma solução. A biblioteca e os números são fictícios.
 
 1. **Intenção.** Fazer com que mais livros reservados cheguem às mãos dos leitores. Quando o prazo vence e o livro volta à estante, alguém esperou por ele em vão.
 2. **Justificativa.** Das 100 reservas que ficaram disponíveis no mês passado, 70 terminaram em retirada. Neste exemplo, as 30 reservas vencidas eram de 30 leitores diferentes. Desses, 20 disseram que souberam tarde demais. Isso não revela a hora em que o aviso foi enviado ou entregue. Será que avisar antes evitaria perdas suficientes?
 3. **Contraditório.** Teria dado tempo de ir à biblioteca? A equipe confere quando cada leitor soube da chegada do livro, inclusive por outros canais, e compara a disponibilidade dele com o horário da unidade. **15 dos 20** dizem que poderiam ter ido se soubessem antes. Não sabemos se os outros cinco teriam conseguido ir.
 4. **Objetivo.** Chegar a **pelo menos 80 retiradas em cada 100 reservas disponíveis no próximo mês**. São 10 a mais por 100. Se as condições se mantiverem, bastaria recuperar 10 das 15 visitas possíveis. É uma aposta. Só as entrevistas não permitem prever o efeito do aviso.
+
+A unidade aqui é a reserva. Uma pessoa pode retirar vários livros. Confira [quem se beneficiou](pt-07.html#chapter-07-4) antes de concluir que o aumento das retiradas ampliou o acesso.
 
 **A premissa é sólida?** Depois de conferir os relatos, a pessoa responsável pelos empréstimos aceita como **axioma de trabalho** a ideia de que muitos leitores souberam tarde demais. A equipe segue com essa premissa até surgir uma nova evidência. Imagine que as escalas mostrem que 12 dos 15 trabalhavam durante todo o expediente da biblioteca. Só três das oportunidades continuam plausíveis. É hora de reabrir o contraditório antes de investir em avisos mais rápidos.
 

@@ -1,8 +1,8 @@
 # IDSD — Intent-Driven Software Development
 
-Would earlier notices help more readers collect their books? Follow a library team as it uses IDSD to choose what to build, put it into service and decide what to change, with or without AI.
+**Intent-Driven Software Development (IDSD)** is a method for deciding what software should change for people, building it and checking whether it helped. You can use it with or without AI.
 
-**Intent-Driven Software Development** starts with what people want to change and why. It follows that intent into a working product, then revisits it in light of what actually happened. The library and all the numbers in this guide are fictional. You can work through the decisions with pencil and paper. No particular application, AI system or vendor is required.
+A library asks for faster notices. A reader who works until closing time could get one instantly and still miss the pickup. Should the team change the software, the opening hours or both? Follow this fictional case, then [try the method on a different product](en-05.html#draft).
 
 ## What is IDSD?
 
@@ -10,13 +10,13 @@ Would earlier notices help more readers collect their books? Follow a library te
 
 A library could send every notice on time and still put just as many unclaimed books back on the shelf. What would count as success? For the circulation team, it’s a reader walking out with the book they reserved. That changes both what the team builds and what it measures.
 
-Intent-Driven Software Development (IDSD) works one level above the software development life cycle (SDLC). The decisions you make about intent shape how you work. You can keep your tools and release schedule. Start with one choice your team faces.
+In IDSD, **intent** means the change someone wants and why it matters. “Send faster notices” names a solution. “Help readers get the books they waited for” gives us a reason to compare solutions. IDSD sits above a software development life cycle (SDLC). You can keep your release process and tools. Try these questions with a colleague, on paper.
 
-- **What should change for someone?** More readers should get their books.
+- **What should change for someone?** Readers should lose fewer reservations to expiry.
 - **What stands in the way?** Some find out too late. Others work through opening hours.
 - **What would change your choice?** If people already know in time but can’t visit, a longer pickup window deserves a trial.
 
-These answers guide the team as it shapes a goal, builds the product and learns from its use. The last question matters just as much after release.
+Write down which answer you are relying on, who will check it and what would make you reconsider. Keep it beside the change you ship. The figures in this guide are invented to show how to do that. No particular app or vendor is required.
 
 ## The three levels
 
@@ -27,6 +27,8 @@ Suppose someone asks for a test of the notification service. A passing test coul
 - **Concept.** IDSD addresses two complementary questions. The natural sequence describes how intent takes shape and evolves. The decision foundation guides choices throughout that sequence.
 - **Conventional SDLC.** Between concept and practice, naming activities such as analysis, design and testing helps an organization coordinate and document its work. Those labels tell us what people do. They leave open how to choose, why to choose and how to resolve conflicts in practice.
 - **Practice.** This is where developers face the responsibilities and difficulties of the work itself. Who can change the pickup deadline? How do we keep readers from getting a notice after they’ve already picked up the book?
+
+Suppose the service accepts a request at 5:55 and the branch closes at six. Its test passes. A reader half an hour away still loses the book. Keep the service test and add a separate check with the desk staff. When did the reader find out, and was there still time to get there?
 
 ## The natural sequence
 
@@ -41,6 +43,8 @@ Each moment describes how intent relates to the product. The team might be rethi
 | Evolution | Learn from the product and adapt it | Reflection Cycle (RC) | Metrics and processes for evolving the product |
 
 Consider one hold. In Conceptualization, the team asks whether the reader could make a visit if told sooner. In Production, it includes the branch and deadline in the notice and gives staff a way to spot failed sends. In Evolution, it compares the checkout record with what the reader says happened. The Reflection Cycle is a proposal for deciding when that evidence warrants a change.
+
+[Follow the choice](en-tc.html#tc) from interviews to an objective, [see what the team builds](en-07.html#chapter-07-3) and [compare two possible outcomes](en-rc.html#rc). The two cycles answer different questions. What would be worth building? What did using it teach us?
 
 ## The decision foundation
 
@@ -72,6 +76,8 @@ For instance, “an earlier notice leaves enough time for a visit” becomes tes
 
 Three rules hold throughout the work. Preserve intent through every transformation. Verify every claim. Identify who owns each decision.
 
+Try removing the deadline from a notice to fit a character limit. A shorter message passes the size check but leaves the reader guessing. The circulation lead can ask someone to plan a visit from the message alone. That small test connects a writing choice to the original intent.
+
 ## The two cycles
 
 ### How to close the loop with or without AI
@@ -83,6 +89,24 @@ A librarian sees 100 successful requests on the provider’s dashboard. Can the 
 For the product team the consequence is concrete. In Production, keep the status of the notice separate from the checkout. In Evolution, count each distinct hold collected once. If several books are reserved by one person, each hold still has its own outcome.
 
 Intent takes shape in the TC, production delivers the product and the RC brings learning back into the decision. When something changes, the next TC takes the new choice into production. The RC draws on PDCA (Deming), OODA (Boyd), double-loop learning (Argyris) and build-measure-learn (Lean Startup). It remains a proposal. The original project has yet to put it into practice as its product evolves. The example illustrates the reasoning and leaves that validation open.
+
+### Can a writer recover a lost draft?
+
+A writing app gets a request for a bigger Save button. What loss is the writer trying to prevent? Here is one possible investigation.
+
+1. **Conceptualization.** A writer says a train went into a tunnel and a draft vanished. Try disconnecting after a successful save. If later edits disappear even when the writer presses Save, a more visible button alone cannot protect them. Agree on a testable objective. After a connection failure and restart on the same device, the writer can recover every edit marked saved.
+2. **Production.** Store a local copy before showing “Saved on this device”. Give support staff a way to help writers reopen it. Test by disconnecting, typing a unique sentence, waiting for confirmation and closing the app. Reopen offline and compare the actual words.
+3. **Evolution.** Ask people who reported losses to try recovering a draft. If the words survive but writers look on a second device, the original test can pass while the loss still feels real. The product owner can revisit the promise with writers before committing to synchronization.
+
+**Make your own [production matrix](en-07.html#chapter-07).** On paper, give each promise a row. Use three columns. Under Product write what the writer can rely on, under Technology how the app keeps the promise, and under Process who handles an exception. Read across one row together.
+
+- **Product.** Every confirmed edit can be recovered on this device.
+- **Technology.** The app can run out of space before it writes the copy.
+- **Process.** Support asks the writer to reopen the app. That could destroy the only remaining text.
+
+The row exposes a conflict. With a full disk the app must withhold confirmation, keep the text open and offer a way to copy it out. Support needs to check the save status before suggesting a restart. Fill the disk in a test environment and see whether the warning arrives while the text can still be rescued.
+
+Now pick a request from your own team. What observation would convince you to build something else?
 
 ## The fourth pillar of the decision
 
@@ -147,6 +171,8 @@ Before any retry the service checks for collection or expiry. Test it by replayi
 
 For every 100 distinct holds that become ready next month, count each collected hold once, even across channels. Follow those holds through their deadlines, including any that fall in the following month. Keep unresolved outcomes open until then. Failed notices stay in the denominator. The team compares pickups with the target of 80, checks timestamps and asks readers when they learned about the book and whether they could come. Delivery alone establishes neither pickup nor cause.
 
+**Who benefited?** Imagine 70 people collecting one book each in one month and 41 collecting two each the next, with 100 ready holds in each month. The pickup count rises to 82 while fewer people collect anything. Compare the share of people with a ready hold who collect at least one book, and check how many collect none. If access gets worse for occasional borrowers, revisit the objective before expanding the service.
+
 In [Evolution, the Reflection Cycle (RC)](en-rc.html#rc) uses those observations to reconsider the premise. Learning can overlap with building. There is no required timetable, AI system or vendor. This example illustrates a choice and provides no practical validation of the method.
 
 ### A possible evening pickup window
@@ -170,6 +196,8 @@ Later, readers report working throughout opening hours. The team can now point t
 Shipping a feature shows progress on the product. Whether the reasoning behind it holds elsewhere is a separate question, even if the product remains unfinished. A paper exercise illustrates a principle. A real decision in another domain, such as compiler design, can reveal where the principle depends on the first project.
 
 The library example illustrates one such distinction. The team already understands what a notice must do. If waiting would make that structure expensive to change, defining it now can protect the team’s freedom to choose a provider later.
+
+For the writing app, a useful record might read “We chose local recovery because writers lose work offline. We deferred synchronization because we have no reports of switching devices.” A report from someone who switched devices would give the team a reason to reopen that choice.
 
 ## Earlier ideas
 
@@ -205,3 +233,12 @@ Imagine a specification that equates a successful send with a pickup. Both the g
 ### Techniques that span the work
 
 Dependency inversion, the practice of deferring what you don’t yet need (YAGNI) and the SOLID design principles are software techniques rooted in more general decisions. In other domains, preregistering hypotheses or applying statistical rigor may play a similar role across activities. We still need to investigate what holds when the techniques change.
+
+
+What does IDSD add to iterative development? Its proposal is to make the reasoning traceable in both directions. Pick a detail such as the save warning, trace it to the loss it prevents and say which evidence would reopen the choice. Other approaches can do this too. There is no comparative evidence here that IDSD does it better.
+
+### How to challenge the method
+
+Take the [recovery test](en-05.html#draft). A shared computer might expose a saved draft to the next user. Which assumption about the writer or the device went unchallenged? What would you test instead?
+
+To contribute, [check existing IDSD issues on GitHub](https://github.com/alaneduaardo/IDSD/issues). Sign in to GitHub to add a case to a relevant discussion or open an issue. Quote the passage, describe where its advice breaks down and give an observation that would distinguish your explanation from the original one. Leave out private data.

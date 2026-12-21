@@ -48,3 +48,7 @@ reject('limite sem condição', 'pt-rc.html', 'Se os conflitos se confirmarem e 
 reject('reported discovery is not delivery latency', 'index.html', 'leitores souberam tarde demais', 'o aviso chegou tarde')
 reject('late discovery on English home', 'en.html', 'readers found out too late', 'the service was slow')
 reject('skip link loses contrasting hover', 'reading.css', '.skip:hover', '.missing:hover')
+
+reject('loss of RC caveat', 'en-10.html', 'The RC has not been validated in practice.', '')
+reject('perda da ressalva sobre o RC', 'pt-10.html', 'O RC ainda não foi validado na prática.', '')
+reject('substituted discussion destination', 'pt-10.html', '/IDSD/issues', '/other/issues')

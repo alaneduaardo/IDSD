@@ -9,7 +9,7 @@ const chapterId = n => n === 5 ? 'ciclos' : 'chapter-' + number(n)
 function renderSection(source, chapter, position, page, labels) {
   const [title, ...lines] = source.split('\n')
   const cycle = title.match(/^(TC|RC) — /)?.[1]
-  const id = { tc: ['tc', 'ciclos-2', 'objective', 'access'], rc: ['rc', 'revision'], 5: ['ciclos-4'] }[chapter]?.[position - 1]
+  const id = { tc: ['tc', 'ciclos-2', 'objective', 'access'], rc: ['rc', 'revision'], 5: ['ciclos-4', 'draft'] }[chapter]?.[position - 1]
     ?? chapterId(chapter) + '-' + position
   let body = marked.parse(lines.join('\n'))
   if (chapter === 3) {
