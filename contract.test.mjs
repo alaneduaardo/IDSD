@@ -43,3 +43,5 @@ reject('unknowns become established losses', 'pt-tc.html', 'Sobre os outros cinc
 reject('missing comparison', 'en-rc.html', '82 pickups · 18 expired', '81 pickups · 19 expired')
 reject('unknown reasons invented', 'pt-rc.html', 'sete casos continuam sem explicação', 'sete não quiseram ir')
 reject('unverified device receipt', 'en-rc.html', 'Acceptance alone leaves delivery unknown', 'Acceptance proves delivery')
+reject('reported awareness becomes timely awareness', 'en-rc.html', '22 say they knew the book was ready', '22 knew in time')
+reject('limite sem condição', 'pt-rc.html', 'Se os conflitos se confirmarem e o horário não mudar', 'Em qualquer situação')

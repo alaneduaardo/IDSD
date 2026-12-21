@@ -49,6 +49,11 @@ function checkPage(source, language, i) {
     evidence.forEach((text, index) => ok(variants[index].includes(text), file + ' evidence ' + index))
   }
   if (i === 12) {
+    const comparison = source.split('<ol class="diagram"')[1].split('</ol>')[0]
+    const conditions = language === 'en'
+      ? ['22 say they knew the book was ready', 'If the conflicts hold and hours stay the same']
+      : ['22 dizem que sabiam da chegada do livro', 'Se os conflitos se confirmarem e o horário não mudar']
+    for (const phrase of [...conditions, '78 (71 + 7)']) ok(comparison.includes(phrase), file + ' missing ' + phrase)
     requireText('href="' + local[7] + '#chapter-07-5"')
     requireText(language === 'en' ? '82 pickups · 18 expired' : '82 retiradas · 18 vencidas')
     requireText(language === 'en' ? '71 pickups · 29 expired' : '71 retiradas · 29 vencidas')
