@@ -322,3 +322,4 @@ blockquote { border-left: 3px solid var(--blue); margin: 1.5em 0; padding-left: 
 @media (max-width: 39rem) {
   #rc .diagram li { grid-template-columns: 1fr }
 }
+.skip:hover { color: white; text-decoration-thickness: 2px }

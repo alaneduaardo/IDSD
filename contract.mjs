@@ -118,6 +118,7 @@ function checkPage(source, language, i) {
 
 export function validate(files) {
   deepStrictEqual(Object.keys(files).sort(), inventory, 'Unexpected site inventory')
+  ok(files["reading.css"].includes(".skip:hover { color: white;"), "skip link hover contrast")
   for (const [file, text] of Object.entries(files)) {
     ok(text && !/\{\{|undefined|\bADR\b|_idsd|_sdlc|MEMORY\.md|\/Users\/|Copero/i.test(text), file + ' unexpected content')
   }
