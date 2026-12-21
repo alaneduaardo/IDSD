@@ -1,13 +1,13 @@
 import { deepStrictEqual, ok, strictEqual } from 'node:assert'
 
 const names = ['inicio moments', 'chapter-01', 'chapter-02', 'chapter-03', 'chapter-04',
-  'ciclos rc ciclos-4', 'chapter-06', 'chapter-07', 'chapter-08', 'chapter-09', 'chapter-10']
-const counts = [0, 1, 1, 1, 3, 0, 2, 4, 2, 2, 3]
+  'ciclos ciclos-4', 'chapter-06', 'chapter-07', 'chapter-08', 'chapter-09', 'chapter-10']
+const counts = [0, 1, 1, 1, 3, 0, 2, 5, 2, 2, 3]
 const topics = names.map((name, i) => [
   ...name.split(' '), ...Array.from({ length: counts[i] }, (_, j) => name + '-' + (j + 1))
 ])
-topics.push(['concept', 'tc', 'ciclos-2', 'objective'])
-const routes = (prefix, home) => topics.map((_, i) => i ? prefix + '-' + (i === 11 ? 'tc' : String(i).padStart(2, '0')) + '.html' : home)
+topics.push(['concept', 'tc', 'ciclos-2', 'objective', 'access'], ['evolution', 'rc', 'revision'])
+const routes = (prefix, home) => topics.map((_, i) => i ? prefix + '-' + (i === 11 ? 'tc' : i === 12 ? 'rc' : String(i).padStart(2, '0')) + '.html' : home)
 const pages = { 'pt-BR': routes('pt', 'index.html'), en: routes('en', 'en.html') }
 const assets = ['reading.css', 'cycles.svg']
 const inventory = [...assets, ...Object.values(pages).flat()].sort()
@@ -28,14 +28,14 @@ function checkPage(source, language, i) {
   }
   strictEqual(source.split('<article ').length - 1, i ? 1 : 0, file + ' article')
   deepStrictEqual([...source.matchAll(/ id="([^"]+)"/g)].map(m => m[1]), topics[i], file + ' topics')
-  strictEqual(source.split('class="diagram"').length - 1, [5, 11].includes(i) ? 1 : 0, file + ' diagrams')
+  strictEqual(source.split('class="diagram"').length - 1, [11, 12].includes(i) ? 1 : 0, file + ' diagrams')
   if (i === 3) {
     const name = language === "en" ? "Tangibility Cycle" : "Ciclo de Tangibilidade"
     requireText(`href="${local[11]}#tc">${name} (TC)</a>`)
   }
   if (i === 7) {
     requireText('href="' + local[11] + '#objective"')
-    ok(source.split('<section id="chapter-07-4">')[1].split('</section>')[0].includes('href="' + local[5] + '#rc"'), file + ' RC')
+    ok(source.split('<section id="chapter-07-4">')[1].split('</section>')[0].includes('href="' + local[12] + '#rc"'), file + ' RC')
     const outcomes = source.split('<section id="chapter-07-3">')[1].split('</section>')[0]
     const variants = outcomes.split('<li>').slice(1).map(item => item.split('</li>')[0])
     const evidence = language === 'en'
@@ -44,7 +44,13 @@ function checkPage(source, language, i) {
     strictEqual(variants.length, evidence.length, file + ' variants')
     evidence.forEach((text, index) => ok(variants[index].includes(text), file + ' evidence ' + index))
   }
+  if (i === 12) {
+    requireText('href="' + local[11] + '#access"')
+    requireText(language === 'en' ? '22 of the 29' : '22 dos 29')
+    requireText(language === 'en' ? 'awaiting practical validation' : 'sem validação prática')
+  }
   if (i === 11) {
+    requireText('href="' + local[7] + '#chapter-07-5"')
     const objective = language === "en"
       ? "at least 80 pickups per 100 holds ready for collection next month"
       : "pelo menos 80 retiradas em cada 100 reservas disponíveis no próximo mês"
@@ -65,11 +71,11 @@ function checkPage(source, language, i) {
     }
     const path = source.split('id="moments">')[1].split('</section>')[0]
     deepStrictEqual([...path.matchAll(/href="([^"]+)"/g)].map(m => m[1]),
-      [local[11] + '#tc', local[7] + '#chapter-07', local[5] + '#rc', local[4] + '#chapter-04'])
+      [local[11] + '#tc', local[7] + '#chapter-07', local[12] + '#rc', local[4] + '#chapter-04'])
   }
   const menu = source.split('<nav ')[1].split('</nav>')[0]
   for (const dest of local) ok(menu.includes(`href="${dest}"`), file + ' menu ' + dest)
-  requireText(i === 10 ? `class="action" href="${local[0]}"` : `rel="next" href="${local[i === 11 ? 7 : i + 1]}"`)
+  requireText(i === 10 ? `class="action" href="${local[0]}"` : `rel="next" href="${local[i === 11 ? 7 : i === 12 ? 10 : i + 1]}"`)
   for (const [, target] of source.matchAll(/(?:href|src)="([^"]+)"/g)) {
     if (assets.includes(target) || target === alternate) continue
     const [dest, id] = target.split('#')

@@ -14,7 +14,7 @@ function reject(name, file, before, after) {
 reject('missing topic', 'en-04.html', /<section id="chapter-04-2">[\s\S]*?<\/section>/, '')
 reject('broken link', 'pt-03.html', 'pt-07.html#chapter-07', 'pt-07.html#tc')
 reject('duplicate id', 'en-08.html', 'id="chapter-08-2"', 'id="chapter-08-1"')
-reject('missing diagram', 'pt-05.html', 'class="diagram"', '')
+reject('missing diagram', 'pt-rc.html', 'class="diagram"', '')
 reject('wrong language topic', 'en-09.html', 'class="language" lang="pt-BR" hreflang="pt-BR" href="pt-09.html"', 'class="language" lang="pt-BR" hreflang="pt-BR" href="pt-08.html"')
 for (const name of ['draft.html', 'backup.md']) {
   test(name, () => throws(() => validate({ ...files, [name]: 'private' }), /inventory/))
@@ -24,4 +24,7 @@ reject('changed pickup denominator', 'pt-tc.html', '80 retiradas em cada 100 res
 reject('wrong handover', 'en-tc.html', 'rel="next" href="en-07.html"', 'rel="next" href="en-08.html"')
 reject('provider acceptance mistaken for delivery', 'en-07.html', 'Receipt is unknown.', 'Acceptance confirms delivery.')
 reject('aceite confundido com entrega', 'pt-07.html', 'Ainda não se sabe se o aviso chegou.', 'O aceite confirma a entrega.')
-reject('production skips reflection', 'pt-07.html', 'href="pt-05.html#rc">Evolução', 'href="pt-05.html#ciclos-4">Evolução')
+reject('production skips reflection', 'pt-07.html', 'href="pt-rc.html#rc">Evolução', 'href="pt-05.html#ciclos-4">Evolução')
+reject('missing RC caveat', 'en-rc.html', 'awaiting practical validation', 'proven in practice')
+reject('generic TC jump', 'pt-rc.html', 'pt-tc.html#access', 'pt-tc.html#tc')
+reject('generic Production jump', 'en-tc.html', 'en-07.html#chapter-07-5', 'en-07.html#chapter-07')

@@ -30,3 +30,9 @@ Na primeira opção, um objetivo menor pode ser que o leitor saiba da disponibil
 ### O que vai para a produção?
 
 O objetivo continua sendo passar de 70 para **pelo menos 80 retiradas em cada 100 reservas disponíveis no próximo mês**. A equipe ainda precisa escolher entre antecipar os avisos, ampliar o prazo de retirada ou combinar as duas alternativas. Na Produção, o IDSDLC ajuda a equipe a construir e verificar a solução escolhida. Os momentos podem se sobrepor, sem calendário obrigatório. Na Evolução, o Ciclo de Reflexão (RC) traz as evidências de uso de volta à discussão da premissa.
+
+### Dá para buscar o livro depois do trabalho?
+
+Na [alternativa com 71 retiradas](pt-rc.html#revision), 22 dos 29 leitores que perderam a reserva relatam que trabalhavam durante todo o atendimento. A intenção revista é dar acesso a esses leitores. Quem responde pelos empréstimos compara turnos, tempo de deslocamento e horários propostos. Se o transporte parar cedo demais, abrir até mais tarde ainda pode excluir parte dessas pessoas.
+
+Se pelo menos dez visitas parecerem viáveis, a equipe pode buscar 10 retiradas distintas fora do horário habitual por leitores antes excluídos a cada 100 reservas disponíveis no mês seguinte. Elas contam para a meta geral de pelo menos 80. É uma aposta. Ainda falta [escolher como oferecer acesso na Produção](pt-07.html#chapter-07-5).

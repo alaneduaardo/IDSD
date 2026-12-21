@@ -64,17 +64,6 @@ Three rules hold throughout the work. Preserve intent through every transformati
 
 ## The two cycles
 
-### RC — Reflection Cycle
-
-The *Reflection Cycle* takes the return journey. Start with the product in use. Keep the counting rule from the TC and compare two possible outcomes for the same month.
-
-1. **Signal.** Look at usage, metrics, incidents and acceptance. In scenario A, readers picked up 82 books out of 100 holds ready for collection. In scenario B, they picked up 71 out of 100. In both cases the logs show that notices arrived on time.
-2. **Interpretation.** In scenario A, readers who used to miss the deadline say the notice helped them plan a visit. In B, 22 of the 29 who missed pickup say they knew the book was in but were at work the entire time the library was open.
-3. **Learning.** What did the feature reveal that we didn’t know? In A, readers’ accounts and pickup figures support the premise. In B, there’s evidence against the idea that earlier notice can prevent enough missed pickups. It’s worth reopening the challenge and reconsidering what access to a book means.
-4. **Revised or confirmed intent.** In A, keep the intent and record the fresh evidence confirming the axiom. In B, revise the intent so that people who work during library hours can pick up books too. Take the new accounts back into the TC, derive a verifiable objective and put the choice into production.
-
-Confirmation is a complete outcome in its own right. The method anticipates it will be the more common one. Missing a target calls for investigation. Evidence about the premise is what warrants reopening the decision. Likewise, beating a target alone doesn’t establish causation.
-
 ### How to close the loop with or without AI
 
 Without AI, one person can write down the premise, another can look for counterexamples and the decision owner can compare pickups with readers’ accounts. With AI, the team can ask for competing explanations and check each suggestion against the records. Either way, the team owns the decision and must be able to show the evidence behind it.
@@ -128,7 +117,11 @@ In the fictional release, hold 42 becomes available at 9 a.m. on Tuesday. The se
 
 For every 100 distinct holds that become ready next month, count each collected hold once, even across channels. Follow those holds through their deadlines, including any that fall in the following month. Keep unresolved outcomes open until then. Failed notices stay in the denominator. The team compares pickups with the target of 80, checks timestamps and asks readers when they learned about the book and whether they could come. Delivery alone establishes neither pickup nor cause.
 
-In [Evolution, the Reflection Cycle (RC)](en-05.html#rc) uses those observations to reconsider the premise. Learning can overlap with building. There is no required timetable, AI system or vendor. This example illustrates a choice and provides no practical validation of the method.
+In [Evolution, the Reflection Cycle (RC)](en-rc.html#rc) uses those observations to reconsider the premise. Learning can overlap with building. There is no required timetable, AI system or vendor. This example illustrates a choice and provides no practical validation of the method.
+
+### A possible evening pickup window
+
+If [the new objective](en-tc.html#access) survives scrutiny, the library could try a staffed evening window before investing in lockers. The circulation lead checks staffing and travel times first. Readers see the extended deadline in their notice. Staff record the checkout time and ask whether a regular visit was possible. The 10 after-hours pickups sought per 100 ready holds count toward the same 80, never on top of them. This is a possible trial, separate from the original release.
 
 ## How IDSD grew from practice
 

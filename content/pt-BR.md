@@ -64,17 +64,6 @@ Três invariantes atravessam o trabalho. Preserve a intenção em cada transform
 
 ## Os dois ciclos
 
-### RC — Ciclo de Reflexão
-
-O *Reflection Cycle* percorre o caminho de volta. Comece pelo produto em uso. Mantenha o critério de contagem do TC e compare dois desfechos possíveis para o mesmo mês.
-
-1. **Sinal.** Observe uso, métricas, incidentes e aceitação. No cenário A, houve 82 retiradas em 100 reservas disponíveis. No cenário B, houve 71 em 100. Em ambos, os registros indicam que os avisos chegaram no prazo.
-2. **Interpretação.** No cenário A, leitores que antes perdiam o prazo contam que o aviso os ajudou a planejar a visita. No B, 22 dos 29 que perderam a reserva dizem que sabiam da chegada, mas trabalhavam durante todo o horário de atendimento.
-3. **Aprendizado.** O que a funcionalidade revelou de novo? No cenário A, os relatos e as retiradas sustentam a premissa. No B, há evidência contra a ideia de que antecipar o aviso resolve uma parcela suficiente das perdas. Vale reabrir o contraditório e rever o que a equipe entende por acesso ao livro.
-4. **Intenção revista ou confirmada.** Em A, mantenha a intenção e registre a confirmação do axioma com a nova evidência. Em B, reformule a intenção para permitir a retirada também a quem trabalha durante o expediente. Volte ao TC com os novos relatos, derive um objetivo verificável e leve a escolha à produção.
-
-A confirmação é um resultado completo e, na expectativa do método, o mais comum. Uma meta perdida pede investigação. É a evidência sobre a premissa que justifica reabrir a decisão. Da mesma forma, superar a meta, por si só, não prova causalidade.
-
 ### Como fechar o laço com ou sem IA
 
 Sem IA, uma pessoa pode anotar a premissa, outra pode procurar casos que a contradigam e a responsável pela decisão pode comparar as retiradas com os relatos. Com IA, a equipe pode pedir sugestões de explicações concorrentes e conferir cada sugestão nos registros. Em ambos os casos, a equipe responde pela decisão e precisa mostrar a evidência que a sustenta.
@@ -128,7 +117,11 @@ Na versão fictícia, o livro da reserva 42 fica disponível na terça às 9h. O
 
 A cada 100 reservas distintas que ficarem disponíveis no próximo mês, conte uma vez cada reserva retirada, mesmo com vários canais de contato. Acompanhe essas reservas até os respectivos prazos, inclusive os que terminarem no mês seguinte. Até lá, mantenha em aberto os casos sem desfecho. Reservas com falha no envio continuam no denominador. A equipe compara as retiradas com a meta de 80, confere os horários e pergunta aos leitores quando souberam da chegada do livro e se podiam ir à biblioteca. A entrega do aviso, por si só, não comprova a retirada nem sua causa.
 
-Na [Evolução, o Ciclo de Reflexão (RC)](pt-05.html#rc) usa essas observações para reexaminar a premissa. É possível aprender enquanto se constrói. Não há calendário obrigatório nem exigência de IA ou de um fornecedor específico. O exemplo ilustra uma escolha e não valida o método na prática.
+Na [Evolução, o Ciclo de Reflexão (RC)](pt-rc.html#rc) usa essas observações para reexaminar a premissa. É possível aprender enquanto se constrói. Não há calendário obrigatório nem exigência de IA ou de um fornecedor específico. O exemplo ilustra uma escolha e não valida o método na prática.
+
+### Uma opção de retirada à noite
+
+Se [o novo objetivo](pt-tc.html#access) resistir ao exame, a biblioteca pode testar um plantão à noite antes de investir em armários de retirada. Quem responde pelos empréstimos verifica primeiro a escala e o tempo de deslocamento. Os leitores veem o prazo estendido no aviso. A equipe registra o horário da retirada e pergunta se seria possível ir no horário habitual. As 10 retiradas fora do horário pretendidas a cada 100 reservas disponíveis entram na conta das mesmas 80. Esse teste é uma possibilidade para o futuro, separada da entrega original.
 
 ## Como o IDSD surgiu na prática
 

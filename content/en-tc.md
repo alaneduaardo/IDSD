@@ -30,3 +30,9 @@ For the first option, a smaller objective might be for a reader to learn that th
 ### What goes into production?
 
 The objective remains **at least 80 pickups per 100 holds ready for collection next month**, up from 70. The team still has to choose between timely notices, a longer pickup window or a combination. In Production, IDSDLC helps the team build and check its choice. Work can overlap without a fixed timetable. As the product evolves, the Reflection Cycle (RC) brings evidence back to the premise.
+
+### Can readers visit after work?
+
+In [the alternative with 71 pickups](en-rc.html#revision), 22 of 29 readers who missed pickup report working throughout opening hours. The revised intent is access for those readers. The circulation lead checks whether a later visit is feasible by comparing shifts, travel time and proposed hours. If transport stops too early, opening later may still leave people out.
+
+If at least ten such visits look feasible, try for 10 distinct after-hours pickups by otherwise excluded readers per 100 holds ready the following month. These count toward the overall target of at least 80. This is a bet. The team still needs to [choose how to offer access in Production](en-07.html#chapter-07-5).

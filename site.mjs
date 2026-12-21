@@ -9,12 +9,13 @@ const chapterId = n => n === 5 ? 'ciclos' : 'chapter-' + number(n)
 function renderSection(source, chapter, position, page) {
   const [title, ...lines] = source.split('\n')
   const cycle = title.match(/^(TC|RC) — /)?.[1]
-  const id = { tc: ['tc', 'ciclos-2', 'objective'], 5: ['rc', 'ciclos-4'] }[chapter]?.[position - 1]
+  const id = { tc: ['tc', 'ciclos-2', 'objective', 'access'], rc: ['rc', 'revision'], 5: ['ciclos-4'] }[chapter]?.[position - 1]
     ?? chapterId(chapter) + '-' + position
   let body = marked.parse(lines.join('\n'))
   if (chapter === 3) {
     body = body.replace('IDSDLC', '<a href="' + page(7) + '#chapter-07">IDSDLC</a>')
     body = body.replace(/(Tangibility Cycle|Ciclo de Tangibilidade) \(TC\)/, '<a href="' + page('tc') + '#tc">$&</a>')
+    body = body.replace(/(Reflection Cycle|Ciclo de Reflexão) \(RC\)/, name => '<a href="' + page('rc') + '#rc">' + name + '</a>')
     const headings = [...body.matchAll(/<th>(.*?)<\/th>/g)].map(match => match[1])
     let column = 0
     body = body.replaceAll('<td>', () =>
@@ -49,13 +50,14 @@ function edition(language) {
   function chapterPage(part, n) {
     const [title, ...sections] = part.trim().split(/^### /m)
     return {
-      n, id: n === 'tc' ? 'concept' : chapterId(n), title: title.trim(),
+      n, id: ({ tc: 'concept', rc: 'evolution' })[n] ?? chapterId(n), title: title.trim(),
       body: sections.map((s, j) => renderSection(s, n, j + 1, page)).join('\n')
     }
   }
   const chapters = parts.map((part, i) => chapterPage(part, i + 1))
   const concept = chapterPage(read('content/' + language + '-tc.md').slice(3), 'tc')
-  const articles = [...chapters, concept]
+  const evolution = chapterPage(read('content/' + language + '-rc.md').slice(3), 'rc')
+  const articles = [...chapters, concept, evolution]
   const destinations = {}
   for (const chapter of articles) {
     destinations[chapter.id] = page(chapter.n)
@@ -87,18 +89,16 @@ function edition(language) {
       index.push(menuLink(chapter.n, number(chapter.n) + ' · ' + chapter.title))
       if (chapter.n === 5) {
         index.push(menuLink('tc', labels.moments[0][0]))
-        for (const [, cycle, name] of chapter.body.matchAll(/href="#(tc|rc)">(.*?)<\/a>/g)) {
-          index.push(`<a class="sub" href="${destinations[cycle]}#${cycle}">${name}</a>`)
-        }
+        index.push(menuLink('rc', labels.moments[2][0]))
       }
     }
-    const next = n === 'tc' ? chapters[6] : chapters[n]
+    const next = n === 'tc' ? chapters[6] : n === 'rc' ? chapters[9] : chapters[n]
     const onward = next
       ? `<a class="action" rel="next" href="${page(next.n)}">${number(next.n)} · ${next.title} →</a>`
       : `<a class="action" href="${page(0)}">${labels.back} ↑</a>`
     const content = n ? `<article id="${id}">
       <div class="margin">
-        <p class="label">${n === 'tc' ? 'IDSD' : labels.chapter + ' ' + number(n)}</p>
+        <p class="label">${typeof n === 'string' ? 'IDSD' : labels.chapter + ' ' + number(n)}</p>
         <h1><a href="#${id}">${title}</a></h1>
         <a href="${page(0)}">↑ ${labels.back}</a>
       </div>
@@ -108,7 +108,7 @@ function edition(language) {
       ...labels, index: index.join('\n'), home: page(0), content,
       alternate: route(labels.other, n), bodyId: n ? '' : ' id="inicio"',
       prefix: n ? title + ' · ' : '', destinations: JSON.stringify(n === 5
-        ? { tc: page('tc'), 'ciclos-2': page('tc') }
+        ? { tc: page('tc'), rc: page('rc'), 'ciclos-2': page('tc') }
         : n ? {} : destinations)
     })
   }
