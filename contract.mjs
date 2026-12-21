@@ -63,7 +63,7 @@ function checkPage(source, language, i) {
       ? "at least 80 pickups per 100 holds ready for collection next month"
       : "pelo menos 80 retiradas em cada 100 reservas disponíveis no próximo mês"
     const goal = language === "en" ? "80 pickups per 100 ready holds next month" : objective
-    ok(source.split(x27<section id="tc">x27)[1].split("</section>")[0].includes(goal), file + " initial goal")
+    ok(source.split('<section id="tc">')[1].split("</section>")[0].includes(goal), file + " initial goal")
     ok(handoff.includes(objective), file + " objective")
   }
   if (i) {
