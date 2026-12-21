@@ -2,7 +2,7 @@ import { deepStrictEqual, ok, strictEqual } from 'node:assert'
 
 const names = ['inicio moments', 'chapter-01', 'chapter-02', 'chapter-03', 'chapter-04',
   'ciclos rc ciclos-4', 'chapter-06', 'chapter-07', 'chapter-08', 'chapter-09', 'chapter-10']
-const counts = [0, 1, 1, 1, 3, 0, 2, 2, 2, 2, 3]
+const counts = [0, 1, 1, 1, 3, 0, 2, 4, 2, 2, 3]
 const topics = names.map((name, i) => [
   ...name.split(' '), ...Array.from({ length: counts[i] }, (_, j) => name + '-' + (j + 1))
 ])
@@ -32,6 +32,17 @@ function checkPage(source, language, i) {
   if (i === 3) {
     const name = language === "en" ? "Tangibility Cycle" : "Ciclo de Tangibilidade"
     requireText(`href="${local[11]}#tc">${name} (TC)</a>`)
+  }
+  if (i === 7) {
+    requireText('href="' + local[11] + '#objective"')
+    ok(source.split('<section id="chapter-07-4">')[1].split('</section>')[0].includes('href="' + local[5] + '#rc"'), file + ' RC')
+    const outcomes = source.split('<section id="chapter-07-3">')[1].split('</section>')[0]
+    const variants = outcomes.split('<li>').slice(1).map(item => item.split('</li>')[0])
+    const evidence = language === 'en'
+      ? ['Receipt is unknown.', 'confirms delivery to the device', 'no confirmation', 'hold expires']
+      : ['Ainda não se sabe se o aviso chegou.', 'confirma a entrega ao aparelho', 'não há confirmação', 'a reserva vence']
+    strictEqual(variants.length, evidence.length, file + ' variants')
+    evidence.forEach((text, index) => ok(variants[index].includes(text), file + ' evidence ' + index))
   }
   if (i === 11) {
     const objective = language === "en"

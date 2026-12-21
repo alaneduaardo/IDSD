@@ -93,9 +93,13 @@ Quando é viável, entra o quarto pilar, a decisão de **quando agir**. Avalie o
 
 Se cada regra de reserva chamar diretamente um fornecedor de mensagens, mudar de fornecedor exigirá rever todas as regras. Pelo princípio da inversão de dependência (DIP), a equipe pode definir agora a operação de avisar o leitor e fazer os serviços concretos se adaptarem a ela. Assim preserva a possibilidade de escolher ou trocar o canal mais tarde, com menos retrabalho.
 
-## IDSDLC, a camada de execução
+## Produção com o IDSDLC
 
 ### Como a equipe define o próprio modo de trabalhar
+
+Nesta biblioteca fictícia, os leitores muitas vezes ficam sabendo tarde demais que um livro chegou. Na [Conceitualização](pt-tc.html#objective), o Ciclo de Tangibilidade (TC) transformou essa premissa em uma aposta. Passar de 70 para **pelo menos 80 retiradas em cada 100 reservas disponíveis no próximo mês**. A equipe prefere avisar imediatamente a ampliar o horário de atendimento porque os leitores relataram que perderam oportunidades de ir à biblioteca. Se a jornada de trabalho impedir a visita, vale rever a escolha.
+
+**Quando agir** é uma decisão distinta dos três pilares da execução. A equipe conhece o evento que dispara o aviso e o prazo de retirada (tangibilidade), tem pessoal para tratar exceções (capacidade) e consegue entregar uma versão pequena antes do próximo mês (tempo). O trabalho é viável. Adiar custaria um mês de oportunidades de retirada. A equipe implementa o aviso agora e preserva a possibilidade de trocar de fornecedor. Enquanto a troca for barata, o contrato de longo prazo pode esperar.
 
 IDSDLC é o nome provisório da metodologia de execução. Sua metaestrutura organiza três pilares independentes em uma matriz. Cada pilar gera perguntas que a equipe responde para definir a própria prática.
 
@@ -103,13 +107,28 @@ IDSDLC é o nome provisório da metodologia de execução. Sua metaestrutura org
 - **Produto.** Quanto tempo precisa sobrar para o leitor conseguir buscar o livro?
 - **Tecnologia (Tech).** Como saber se o aviso chegou e evitar repetições?
 
-Os pilares se encontram nas **células**, onde uma resposta afeta outra. Se o serviço só confirma que aceitou a mensagem, a equipe não pode usar essa confirmação para afirmar que o leitor a recebeu. Precisa conciliar o que promete, o que consegue observar e o que fará diante da incerteza.
+Os pilares se encontram nas **células**, onde uma resposta afeta outra. O primeiro desenho prometia avisar todos a tempo, mas o serviço só informava que tinha aceitado o pedido. Quem perceberia uma falha silenciosa? Nessa célula, **Produto** prevê uma tentativa imediata com o prazo de retirada e uma alternativa enquanto ainda dá tempo de ir à biblioteca. **Tecnologia** distingue o pedido da entrega confirmada e sinaliza a falta de confirmação após 15 minutos. **Processo** atribui o alerta ao responsável pelo balcão de empréstimos no turno. Uma falha explícita dispara o alerta na hora. A equipe confere os dois caminhos à luz do objetivo. Depois do fechamento seria tarde para buscar o livro. Por isso, o responsável também revisa as pendências antes do último período de retirada.
 
 A intenção mantém as respostas coerentes. Para verificar a completude, procure perguntas relevantes sem resposta e conflitos entre pilares ainda sem solução. A matriz ajuda a formular as perguntas. As respostas da equipe constituem sua metodologia de trabalho.
 
 ### O que pode ser generalizado
 
 A primeira aplicação concreta do IDSDLC forneceu decisões para investigar. A metaestrutura continua candidata à fundação até ser exercitada e passar pelo teste de domínio. Já as escolhas concretas, como Kanban, Arquitetura Limpa e desenvolvimento orientado por testes (TDD), pertencem à operação. Os três pilares da matriz organizam a execução. O quarto pilar do capítulo anterior trata de outro problema, o momento de agir.
+
+### Um livro está disponível
+
+Na versão fictícia, o livro da reserva 42 fica disponível na terça às 9h. O aviso informa ao leitor qual é o livro, em qual unidade buscá-lo e até quando, quarta às 18h. No balcão, a equipe vê o horário de disponibilidade, o prazo, as tentativas e a situação da entrega ao lado do registro separado de empréstimo. A mesma reserva pode seguir caminhos diferentes.
+
+- **Pedido aceito.** Às 9h01 o fornecedor aceita o pedido. Ainda não se sabe se o aviso chegou. Se o sistema receber de novo a informação de que a reserva 42 está disponível, não envia outro aviso.
+- **Aviso entregue.** Às 9h03 o canal confirma a entrega ao aparelho. Ainda não se sabe se o leitor viu a mensagem. Ao meio-dia, o leitor busca o livro e a equipe registra o empréstimo. Esse registro conta como uma retirada e cancela os lembretes pendentes. Uma confirmação tardia não os reativa.
+- **Entrega incerta.** Às 9h15 ainda não há confirmação. O responsável pelo balcão verifica se a reserva continua aberta, tenta o contato alternativo combinado e registra o resultado. Se o leitor buscar o livro sem confirmação de entrega do aviso, a retirada conta uma vez.
+- **Falha.** Uma recusa às 9h01 leva o responsável a fazer a mesma verificação imediatamente. Se ninguém conseguir contato e o prazo de quarta terminar sem empréstimo, a reserva vence. A equipe vê a tentativa frustrada e nenhuma retirada. Antes de repetir o envio, o sistema verifica se houve retirada ou vencimento e cancela avisos que perderam a validade.
+
+### O que a equipe pode aprender?
+
+A cada 100 reservas distintas que ficarem disponíveis no próximo mês, conte uma vez cada reserva retirada, mesmo com vários canais de contato. Acompanhe essas reservas até os respectivos prazos, inclusive os que terminarem no mês seguinte. Até lá, mantenha em aberto os casos sem desfecho. Reservas com falha no envio continuam no denominador. A equipe compara as retiradas com a meta de 80, confere os horários e pergunta aos leitores quando souberam da chegada do livro e se podiam ir à biblioteca. A entrega do aviso, por si só, não comprova a retirada nem sua causa.
+
+Na [Evolução, o Ciclo de Reflexão (RC)](pt-05.html#rc) usa essas observações para reexaminar a premissa. É possível aprender enquanto se constrói. Não há calendário obrigatório nem exigência de IA ou de um fornecedor específico. O exemplo ilustra uma escolha e não valida o método na prática.
 
 ## Como o IDSD surgiu na prática
 

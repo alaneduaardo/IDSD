@@ -93,9 +93,13 @@ Once the work is feasible, the fourth pillar guides the decision about **when to
 
 If every rule for managing holds calls a messaging provider directly, switching providers will mean revisiting every rule. With the dependency inversion principle (DIP), the team can define what it means to notify a reader now and have specific services conform to that definition. This leaves room to choose or switch channels later with less rework.
 
-## IDSDLC, the execution layer
+## Production with IDSDLC
 
 ### How a team defines its own way of working
+
+In this fictional library, readers often learn too late that a book is ready. During [Conceptualization](en-tc.html#objective), the Tangibility Cycle (TC) turned that premise into a bet. Raise pickups from 70 to **at least 80 per 100 holds ready for collection next month**. The team chooses immediate notices over longer opening hours because readers reported missed opportunities to visit. If their schedules prevent visits, that choice deserves another look.
+
+**When to act** is distinct from the three pillars of execution. The trigger and deadline are known (tangibility), staff can cover exceptions (capacity) and a small release fits before next month (time). That makes the work feasible. Waiting would cost a month of pickup opportunities. The team builds the notice now but keeps the provider replaceable. A permanent contract can wait while switching remains cheap.
 
 IDSDLC is the provisional name for the method of putting IDSD into practice. Its underlying structure organizes three independent pillars in a matrix. Each pillar prompts questions that the team answers to define its own practice.
 
@@ -103,13 +107,28 @@ IDSDLC is the provisional name for the method of putting IDSD into practice. Its
 - **Product.** How much time does a reader need to have left to pick up the book?
 - **Technology (Tech).** How do we know whether the notice arrived and prevent duplicate messages?
 
-The pillars meet in **cells**, where one answer affects another. If a service only confirms that it accepted a message, the team can’t use that acknowledgment to claim the reader received it. The team needs to reconcile what it promises, what it can observe and what it will do when it’s unsure.
+The pillars meet in **cells**, where one answer affects another. The first design promised to tell every reader in time, but the service could only report that it had accepted the request. Who would notice a silent failure? In this cell, **Product** promises a prompt attempt with the deadline and a fallback while a visit is still possible. **Technology** distinguishes a request from a confirmed delivery and flags missing confirmation after 15 minutes. **Process** assigns the alert to the circulation librarian on duty. An explicit failure raises the alert immediately. The team checks both paths against the objective. A fallback after closing would leave no chance to collect the book, so the librarian also reviews pending holds before the last pickup window.
 
 Intent keeps the answers consistent. To check for completeness, look for relevant questions that still need answers and unresolved conflicts between pillars. The matrix helps frame the questions. The team’s answers form its working method.
 
 ### What can we generalize?
 
 The first practical use of the IDSDLC supplied decisions to investigate. The underlying structure remains a candidate for the foundation until it has been put into practice and passed the domain test. Specific choices such as Kanban, Clean Architecture and test-driven development (TDD) belong at the operational level. The three pillars of the matrix organize execution. The fourth pillar in the previous chapter concerns when to act.
+
+### A book is ready
+
+In the fictional release, hold 42 becomes available at 9 a.m. on Tuesday. The service sends a notice naming the book and branch and giving the pickup deadline of Wednesday at 6 p.m. Staff can see the ready time, deadline, attempts and delivery status alongside the separate checkout record. Consider different paths for that same hold.
+
+- **Accepted.** At 9:01 the provider accepts the request. Receipt is unknown. A repeated ready event for hold 42 creates no second notice.
+- **Delivered.** At 9:03 the channel confirms delivery to the device. Whether the reader saw it is still unknown. When the reader collects the book at noon, staff scan the checkout. That scan counts one pickup and cancels pending reminders. A late callback cannot restart them.
+- **Uncertain.** At 9:15 there is still no confirmation. The librarian checks whether the hold is open, tries the agreed alternative contact and logs the result. A reader who collects without a confirmed notice still counts once.
+- **Failed.** A rejection at 9:01 sends the librarian straight to the same check. If nobody can be reached and Wednesday’s deadline passes without checkout, the hold expires. Staff see the failed attempt and zero pickups. Before any retry the system checks for collection or expiry and suppresses stale notices.
+
+### What can the team learn?
+
+For every 100 distinct holds that become ready next month, count each collected hold once, even across channels. Follow those holds through their deadlines, including any that fall in the following month. Keep unresolved outcomes open until then. Failed notices stay in the denominator. The team compares pickups with the target of 80, checks timestamps and asks readers when they learned about the book and whether they could come. Delivery alone establishes neither pickup nor cause.
+
+In [Evolution, the Reflection Cycle (RC)](en-05.html#rc) uses those observations to reconsider the premise. Learning can overlap with building. There is no required timetable, AI system or vendor. This example illustrates a choice and provides no practical validation of the method.
 
 ## How IDSD grew from practice
 

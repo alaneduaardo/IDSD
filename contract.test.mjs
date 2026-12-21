@@ -22,3 +22,6 @@ for (const name of ['draft.html', 'backup.md']) {
 reject('missing TC label', 'en-03.html', '>Tangibility Cycle (TC)<', '>const headings =<')
 reject('changed pickup denominator', 'pt-tc.html', '80 retiradas em cada 100 reservas disponíveis no próximo mês</strong>', '80 retiradas em cada 100 avisos enviados</strong>')
 reject('wrong handover', 'en-tc.html', 'rel="next" href="en-07.html"', 'rel="next" href="en-08.html"')
+reject('provider acceptance mistaken for delivery', 'en-07.html', 'Receipt is unknown.', 'Acceptance confirms delivery.')
+reject('aceite confundido com entrega', 'pt-07.html', 'Ainda não se sabe se o aviso chegou.', 'O aceite confirma a entrega.')
+reject('production skips reflection', 'pt-07.html', 'href="pt-05.html#rc">Evolução', 'href="pt-05.html#ciclos-4">Evolução')
