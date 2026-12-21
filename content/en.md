@@ -2,7 +2,7 @@
 
 “Should we send a message when the book comes in?” Before the library team picks a channel, it needs to find out why so many books on hold go back on the shelf without anyone coming to pick them up.
 
-**Intent-Driven Software Development** starts with what people want to change and why. It follows that intent into a working product, then revisits it in light of what actually happened. The library and all the numbers in this guide are fictional. You can work through the decisions with pencil and paper.
+**Intent-Driven Software Development** starts with what people want to change and why. It follows that intent into a working product, then revisits it in light of what actually happened. The library and all the numbers in this guide are fictional. You can work through the decisions with pencil and paper. No particular application, AI system or vendor is required.
 
 ## What is IDSD?
 
@@ -134,19 +134,19 @@ Intent keeps the answers consistent. To check for completeness, look for relevan
 
 The first practical use of the IDSDLC supplied decisions to investigate. The underlying structure remains a candidate for the foundation until it has been put into practice and passed the domain test. Specific choices such as Kanban, Clean Architecture and test-driven development (TDD) belong at the operational level. The three pillars of the matrix organize execution. The fourth pillar in the previous chapter concerns when to act.
 
-## How IDSD itself evolves
+## How IDSD grew from practice
 
-### Write down the decision before you know the outcome
+### What the team knew at the time
 
-The method grows through induction. Build something until you face a real decision. Pause and describe what guided the choice in terms another team can assess. Record the context, the alternatives you rejected and your reasons while you’re making the decision. Add the outcome later. The commit history organizes this account by linking each significant change to a decision point.
+IDSD grew by induction. Decisions on a real software project suggested principles that might hold elsewhere. A record made before the outcome was known preserves the reasons for a choice and the alternatives the team rejected. A commit can help locate that decision in time.
 
-At the library, record why the team chose to send notices before trying longer opening hours. If scenario B plays out later, keep the original rationale. Rewriting it with hindsight would erase the very thing the team learned.
+Imagine that the library team chose notices over longer opening hours because readers said they heard too late. In scenario B, the team learns that work schedules kept people away. The original account shows exactly which assumption changed. A story told only after the results came in could make that discovery sound obvious.
 
-### Test beyond the first project
+### What one project can tell us
 
-A project provides real situations from which to draw proposals for the foundation. Validation takes practice. A paper exercise can help explain a proposal, but relying on a single application can hide assumptions specific to its domain. Try the same structure on a different kind of system, such as a compiler.
+Shipping a feature shows progress on the product. Whether the reasoning behind it holds elsewhere is a separate question, even if the product remains unfinished. A paper exercise illustrates a principle. A real decision in another domain, such as compiler design, can reveal where the principle depends on the first project.
 
-Assess progress on the product and on the foundation separately. For IDSD, what counts is the knowledge that holds up even if the application remains unfinished. When the content is uncertain, leave that choice open. If the essential structure is already clear and waiting would compromise its evolution, decide on the structure now.
+The library example illustrates one such distinction. The team already understands what a notice must do. If waiting would make that structure expensive to change, defining it now can protect the team’s freedom to choose a provider later.
 
 ## Earlier ideas
 
@@ -166,7 +166,7 @@ The history of model-driven architecture and development (MDA and MDD), computer
 
 ### What still needs to be tried in practice?
 
-The RC awaits a real case of product evolution in which the team can follow an axiom through confirmation or revision. The underlying structure of the IDSDLC needs a trial in another domain. Until then, both remain candidates for the foundation. This first formulation may evolve.
+The RC has not been validated in practice. How would a team confirm or revise a working axiom as a real product evolves? The underlying structure of the IDSDLC still needs a test in another domain. Both are candidates for the foundation. The library scenarios illustrate the questions and provide no evidence that either proposal works.
 
 ### Tensions in practice
 
@@ -178,5 +178,3 @@ The RC awaits a real case of product evolution in which the team can follow an a
 ### Techniques that span the work
 
 Dependency inversion, the practice of deferring what you don’t yet need (YAGNI) and the SOLID design principles are software techniques rooted in more general decisions. In other domains, preregistering hypotheses or applying statistical rigor may play a similar role across activities. We still need to investigate what holds when the techniques change.
-
-For each new decision about the method, record the context, the choice, the rejected alternatives and the consequences here in an architecture decision record (ADR). Preserve what was known at the time so the next review can distinguish new evidence from an argument the team has already considered.

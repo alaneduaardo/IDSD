@@ -2,7 +2,7 @@
 
 “Vamos mandar uma mensagem quando o livro chegar?” Antes de escolher um canal, a equipe da biblioteca precisa descobrir por que tantos livros reservados voltam para a estante sem que ninguém venha buscá-los.
 
-O **desenvolvimento de software orientado pela intenção** começa com o que as pessoas querem mudar e por quê. Acompanha essa intenção até o produto em uso e volta a examiná-la à luz do que aconteceu. A biblioteca e todos os números deste guia são fictícios. Você pode acompanhar as decisões com papel e lápis.
+O **desenvolvimento de software orientado pela intenção** começa com o que as pessoas querem mudar e por quê. Acompanha essa intenção até o produto em uso e volta a examiná-la à luz do que aconteceu. A biblioteca e todos os números deste guia são fictícios. Você pode acompanhar as decisões com papel e lápis. O método funciona com ou sem IA e não exige um aplicativo ou fornecedor específico.
 
 ## O que é o IDSD
 
@@ -134,19 +134,19 @@ A intenção mantém as respostas coerentes. Para verificar a completude, procur
 
 A primeira aplicação concreta do IDSDLC forneceu decisões para investigar. A metaestrutura continua candidata à fundação até ser exercitada e passar pelo teste de domínio. Já as escolhas concretas, como Kanban, Arquitetura Limpa e desenvolvimento orientado por testes (TDD), pertencem à operação. Os três pilares da matriz organizam a execução. O quarto pilar do capítulo anterior trata de outro problema, o momento de agir.
 
-## Como desenvolver o próprio IDSD
+## Como o IDSD surgiu na prática
 
-### Registrar antes de conhecer o resultado
+### O que a equipe sabia na hora da decisão
 
-O método cresce por indução. Construa algo até encontrar uma decisão real. Pare e descreva o que orientou a escolha em termos que outra equipe possa avaliar. Registre naquele momento o contexto, as alternativas rejeitadas e os motivos. Depois acrescente o resultado. O histórico de commits organiza esse percurso, com cada mudança importante ligada a um ponto de decisão.
+O IDSD surgiu por indução. Decisões reais em um projeto de software sugeriram princípios que talvez valham em outros contextos. Um registro feito antes de conhecer o resultado preserva os motivos da escolha e as alternativas descartadas. O histórico de alterações no código pode ajudar a localizar essa decisão no tempo.
 
-Na biblioteca, registre por que a equipe preferiu avisar antes de testar horários estendidos. Se depois aparecer o cenário B, conserve a justificativa original. Reescrevê-la com o benefício da experiência apagaria justamente o que se aprendeu.
+Imagine que a equipe da biblioteca tenha preferido enviar avisos a ampliar o horário de atendimento porque os leitores disseram que souberam tarde demais. No cenário B, a equipe descobre que o trabalho impedia a visita. O relato original mostra qual premissa mudou. Uma história contada só depois de conhecer o resultado poderia dar a impressão de que isso sempre foi óbvio.
 
-### Testar fora do primeiro projeto
+### O que um único projeto permite concluir
 
-Um projeto fornece situações reais das quais se extraem propostas para a fundação. A validação exige prática. Um exercício no papel ajuda a explicar a proposta, mas usar uma única aplicação pode esconder dependências do próprio domínio. Experimente a mesma estrutura em um sistema de outro tipo, como um compilador.
+Entregar uma funcionalidade representa um avanço no produto. Saber se o raciocínio que levou à escolha vale em outros contextos é uma questão à parte, mesmo que o produto fique inacabado. Um exercício no papel ilustra um princípio. Uma decisão real em outro domínio, como o projeto de um compilador, pode revelar até que ponto esse princípio depende do primeiro projeto.
 
-Avalie separadamente o avanço do produto e o da fundação. Para desenvolver o IDSD, o que conta é o conhecimento que se sustenta mesmo que a aplicação fique inacabada. Quando houver incerteza sobre o conteúdo, preserve a escolha para depois. Se a estrutura essencial já estiver clara e esperar comprometer sua evolução, decida essa estrutura agora.
+A biblioteca ilustra uma dessas distinções. A equipe já sabe o que um aviso precisa fazer. Se o adiamento encarecer mudanças futuras, definir a estrutura agora pode preservar a liberdade de escolher o fornecedor mais tarde.
 
 ## Ideias que vieram antes
 
@@ -166,7 +166,7 @@ As experiências com arquitetura e desenvolvimento orientados por modelos (MDA e
 
 ### O que ainda precisa de experiência prática
 
-O RC aguarda um caso real de evolução que permita acompanhar a confirmação ou a revisão de um axioma. A metaestrutura do IDSDLC precisa ser exercitada em outro domínio. Até lá, ambas continuam candidatas à fundação. Esta primeira formulação pode evoluir.
+O RC ainda não foi validado na prática. Como uma equipe confirmaria ou reveria um axioma de trabalho durante a evolução de um produto real? A metaestrutura do IDSDLC ainda precisa passar por um teste em outro domínio. O ciclo e a metaestrutura continuam como candidatos à fundação. Os cenários da biblioteca ilustram as perguntas e não comprovam que essas propostas funcionam.
 
 ### Tensões da operação
 
@@ -178,5 +178,3 @@ O RC aguarda um caso real de evolução que permita acompanhar a confirmação o
 ### Técnicas que atravessam o trabalho
 
 A inversão de dependência, a prática de adiar o que ainda não é necessário (YAGNI) e os princípios de design SOLID são técnicas de software com raízes em decisões mais gerais. Em outros domínios, o pré-registro de hipóteses ou o rigor estatístico podem cumprir funções transversais. Resta investigar o que se mantém quando as técnicas mudam.
-
-Para cada nova decisão sobre o método, registre aqui o contexto, a escolha, as alternativas descartadas e as consequências, no formato de um registro de decisão de arquitetura (ADR). Preserve o que se sabia na época para que a próxima revisão possa distinguir uma nova evidência de um argumento já examinado.
