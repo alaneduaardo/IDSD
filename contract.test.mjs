@@ -31,5 +31,5 @@ reject('generic Production jump', 'en-tc.html', 'en-07.html#chapter-07-5', 'en-0
 reject('retired bookmark sent to wrong topic', 'en.html', '"tc":"en-tc.html"', '"tc":"en-rc.html"')
 reject('translated figure changed', 'pt-rc.html', '22 dos 29', '12 dos 29')
 reject('skip link lost', 'en-07.html', 'class="skip"', 'class="lost"')
-reject('missing Production on cover', 'en.html', /<a href="en-07.html#chapter-07">IDSDLC · Production<\/a>/, '')
+reject('missing Production on cover', 'en.html', /<a href="en-07.html#chapter-07">build a pickup notice<\/a>/, '')
 reject('missing Production in moment menu', 'pt-04.html', 'href="pt-07.html#chapter-07">Produção', 'href="pt-03.html#chapter-03">Produção')

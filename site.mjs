@@ -71,11 +71,7 @@ function edition(language) {
     const target = ['tc', 'chapter-07', 'rc'][i]
     return `<h3>${link(target, title)}</h3><p>${detail}</p>`
   }).join('\n')
-  const legend = [
-    link('tc', 'TC · ' + labels.tc),
-    link('chapter-07', 'IDSDLC · ' + labels.production),
-    link('rc', 'RC · ' + labels.rc)
-  ].join('\n')
+  const legend = labels.caption(link)
   const cover = template('cover', { ...labels, legend, question: marked.parse(question), intro: marked.parse(intro) })
   const home = `${cover}
     <section class="path" id="moments">

@@ -3,20 +3,22 @@ export const editions = {
     alternate: 'en.html', other: 'en', languageName: 'English',
     skip: 'Ir para o conteúdo', contents: 'Índice', chaptersLabel: 'Capítulos', opening: 'Abertura',
     field: 'Guia de desenvolvimento de produtos',
-    production: 'Produção', map: 'Três momentos', here: 'Nesta página',
+    caption: link => `No Ciclo de Tangibilidade, em azul, ${link('tc', 'defina a meta de retiradas')}. Na Produção, ${link('chapter-07', 'crie um aviso de retirada')}. No Ciclo de Reflexão, em laranja, ${link('rc', 'investigue por que alguns leitores não buscaram os livros')}. Se os leitores souberam a tempo, mas estavam no trabalho, reveja o horário de atendimento.`,
+    map: 'Três momentos', here: 'Nesta página',
     headline: 'O que muda quando a <em>intenção</em> vem primeiro?',
     alt: 'Duas órbitas entrelaçadas representam os ciclos de Tangibilidade e de Reflexão.',
-    tc: 'Tangibilidade', rc: 'Reflexão', chapter: 'Capítulo', back: 'Voltar à pergunta',
+    chapter: 'Capítulo', back: 'Voltar à pergunta',
     missing: 'Seção não encontrada. Abra o índice para escolher um capítulo.'
   },
   en: {
     alternate: 'index.html', other: 'pt-BR', languageName: 'Português',
     skip: 'Skip to content', contents: 'Contents', chaptersLabel: 'Chapters', opening: 'Opening',
     field: 'A guide to product development',
-    production: 'Production', map: 'Three moments', here: 'On this page',
+    caption: link => `In the blue Tangibility Cycle, ${link('tc', 'set a pickup goal')}. In Production, ${link('chapter-07', 'build a pickup notice')}. In the orange Reflection Cycle, ${link('rc', 'check why pickups were missed')}. If readers knew in time but were at work, reconsider opening hours.`,
+    map: 'Three moments', here: 'On this page',
     headline: 'What changes when <em>intent</em> comes first?',
     alt: 'Two interwoven orbits represent the Tangibility and Reflection Cycles.',
-    tc: 'Tangibility', rc: 'Reflection', chapter: 'Chapter', back: 'Back to the question',
+    chapter: 'Chapter', back: 'Back to the question',
     missing: 'Section not found. Open the contents to choose a chapter.'
   }
 }
