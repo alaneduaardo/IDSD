@@ -19,3 +19,6 @@ reject('wrong language topic', 'en-09.html', 'class="language" lang="pt-BR" href
 for (const name of ['draft.html', 'backup.md']) {
   test(name, () => throws(() => validate({ ...files, [name]: 'private' }), /inventory/))
 }
+reject('missing TC label', 'en-03.html', '>Tangibility Cycle (TC)<', '>const headings =<')
+reject('changed pickup denominator', 'pt-tc.html', '80 retiradas em cada 100 reservas disponíveis no próximo mês</strong>', '80 retiradas em cada 100 avisos enviados</strong>')
+reject('wrong handover', 'en-tc.html', 'rel="next" href="en-07.html"', 'rel="next" href="en-08.html"')

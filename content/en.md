@@ -64,29 +64,6 @@ Three rules hold throughout the work. Preserve intent through every transformati
 
 ## The two cycles
 
-### TC — Tangibility Cycle
-
-The *Tangibility Cycle* turns intent into an observable objective. Try working through its four roles with the library team.
-
-1. **Intent.** We want more readers to pick up the books they reserve so they get to read the books they’ve waited for.
-2. **Rationale.** Last month, 100 books on hold became available and readers picked up 70 of them. Of the 30 readers whose holds expired, 20 said they found out too late. The team thinks late notice accounts for a substantial share of missed pickups.
-3. **Challenge.** Try to disprove that explanation. Did readers already know the book was in through another channel? Would knowing sooner have given them a chance to get to the library? In this example, the team checks timestamps and interviews readers. Of the 20, 15 say they could have come in if they’d known earlier. The premise survives the challenge, although those accounts alone can’t establish the effect of sending a notice.
-4. **Objective.** Gain at least 10 pickups per 100 holds ready for collection, going from 70 to at least 80 next month. The team chooses a target within the 15 opportunities it identified. The number is a bet the team will test.
-
-The challenge tests the **soundness** of the premise. Once the premise withstands scrutiny, it becomes a **working axiom**. The team can move on without repeating the same debate. Only new evidence can reopen it.
-
-**Validity** calls for a different question. Does the objective follow from the rationale? Messages sent would be easy to count, but even a hundred messages could lead to zero pickups. Picking a metric first and finding a justification afterward is one way to create a vanity metric.
-
-### How to break down an objective and preserve intent
-
-Repeat the TC each time you divide the work. At the root, the rationale comes from observations or external data. From then on, **the parent’s objective becomes each child’s rationale**. Each child has its own challenge and objective. Stop when the work is concrete enough to act on and breaking it down further adds no clarity.
-
-The team might decide to notify readers as soon as a book arrives and offer a way to arrange pickup. Another team might try a flexible deadline. The objective limits the options while leaving the choice open. This tree records decisions. It can’t generate features automatically.
-
-Trace a path from any leaf back to the root. The chain of axioms should explain how that piece of work preserves the original intent. A proposal to rank readers with no link to the parent objective is an orphan, a sign of scope creep.
-
-Going the other way, check whether the parts together cover the entire parent objective. When aiming for a MECE breakdown, with mutually exclusive and collectively exhaustive parts, look for overlap too. If two channels reach the same reader, count the pickup only once. If both channels leave out people without a mobile phone, investigate the gap.
-
 ### RC — Reflection Cycle
 
 The *Reflection Cycle* takes the return journey. Start with the product in use. Keep the counting rule from the TC and compare two possible outcomes for the same month.

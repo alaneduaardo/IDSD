@@ -9,10 +9,12 @@ const chapterId = n => n === 5 ? 'ciclos' : 'chapter-' + number(n)
 function renderSection(source, chapter, position, page) {
   const [title, ...lines] = source.split('\n')
   const cycle = title.match(/^(TC|RC) — /)?.[1]
-  const id = cycle?.toLowerCase() ?? chapterId(chapter) + '-' + position
+  const id = { tc: ['tc', 'ciclos-2', 'objective'], 5: ['rc', 'ciclos-4'] }[chapter]?.[position - 1]
+    ?? chapterId(chapter) + '-' + position
   let body = marked.parse(lines.join('\n'))
   if (chapter === 3) {
     body = body.replace('IDSDLC', '<a href="' + page(7) + '#chapter-07">IDSDLC</a>')
+    body = body.replace(/(Tangibility Cycle|Ciclo de Tangibilidade) \(TC\)/, '<a href="' + page('tc') + '#tc">$&</a>')
     const headings = [...body.matchAll(/<th>(.*?)<\/th>/g)].map(match => match[1])
     let column = 0
     body = body.replaceAll('<td>', () =>
@@ -44,20 +46,25 @@ function edition(language) {
   const [, question, intro] = opening.trim().split('\n\n')
   if (!intro || parts.length !== 10) throw Error('Unexpected chapter structure')
 
-  const chapters = parts.map((part, i) => {
+  function chapterPage(part, n) {
     const [title, ...sections] = part.trim().split(/^### /m)
-    const n = i + 1
     return {
-      n, id: chapterId(n), title: title.trim(),
+      n, id: n === 'tc' ? 'concept' : chapterId(n), title: title.trim(),
       body: sections.map((s, j) => renderSection(s, n, j + 1, page)).join('\n')
     }
-  })
+  }
+  const chapters = parts.map((part, i) => chapterPage(part, i + 1))
+  const concept = chapterPage(read('content/' + language + '-tc.md').slice(3), 'tc')
+  const articles = [...chapters, concept]
   const destinations = {}
-  for (const chapter of chapters) {
+  for (const chapter of articles) {
     destinations[chapter.id] = page(chapter.n)
     for (const [, id] of chapter.body.matchAll(/<section id="([^"]+)"/g)) destinations[id] = page(chapter.n)
   }
   const link = (id, text) => `<a href="${destinations[id]}#${id}">${text}</a>`
+  const cycles = chapters[4]
+  cycles.body = '<p>' + link('tc', labels.moments[0][0]) + ' → ' + link('chapter-07', labels.moments[1][0]) +
+    ' → ' + link('rc', labels.moments[2][0]) + '</p>' + cycles.body
   const moments = labels.moments.map(([title, detail], i) => {
     const target = ['tc', 'chapter-07', 'rc'][i]
     return `<h3>${link(target, title)}</h3><p>${detail}</p>`
@@ -73,24 +80,25 @@ function edition(language) {
     </section>`
 
   const pages = {}
-  for (const {n, id, title, body} of [{n: 0, title: labels.opening}, ...chapters]) {
+  for (const {n, id, title, body} of [{n: 0, title: labels.opening}, ...articles]) {
     const menuLink = (i, text) => `<a href="${page(i)}"${n === i ? ' aria-current="page"' : ''}>${text}</a>`
     const index = [menuLink(0, labels.opening)]
     for (const chapter of chapters) {
       index.push(menuLink(chapter.n, number(chapter.n) + ' · ' + chapter.title))
       if (chapter.n === 5) {
+        index.push(menuLink('tc', labels.moments[0][0]))
         for (const [, cycle, name] of chapter.body.matchAll(/href="#(tc|rc)">(.*?)<\/a>/g)) {
           index.push(`<a class="sub" href="${destinations[cycle]}#${cycle}">${name}</a>`)
         }
       }
     }
-    const next = chapters[n]
+    const next = n === 'tc' ? chapters[6] : chapters[n]
     const onward = next
       ? `<a class="action" rel="next" href="${page(next.n)}">${number(next.n)} · ${next.title} →</a>`
       : `<a class="action" href="${page(0)}">${labels.back} ↑</a>`
     const content = n ? `<article id="${id}">
       <div class="margin">
-        <p class="label">${labels.chapter} ${number(n)}</p>
+        <p class="label">${n === 'tc' ? 'IDSD' : labels.chapter + ' ' + number(n)}</p>
         <h1><a href="#${id}">${title}</a></h1>
         <a href="${page(0)}">↑ ${labels.back}</a>
       </div>
@@ -99,7 +107,9 @@ function edition(language) {
     pages[page(n)] = template('template', {
       ...labels, index: index.join('\n'), home: page(0), content,
       alternate: route(labels.other, n), bodyId: n ? '' : ' id="inicio"',
-      prefix: n ? title + ' · ' : '', destinations: JSON.stringify(n ? {} : destinations)
+      prefix: n ? title + ' · ' : '', destinations: JSON.stringify(n === 5
+        ? { tc: page('tc'), 'ciclos-2': page('tc') }
+        : n ? {} : destinations)
     })
   }
   return pages
