@@ -71,7 +71,12 @@ function edition(language) {
     const target = ['tc', 'chapter-07', 'rc'][i]
     return `<h3>${link(target, title)}</h3><p>${detail}</p>`
   }).join('\n')
-  const cover = template('cover', { ...labels, question: marked.parse(question), intro: marked.parse(intro) })
+  const legend = [
+    link('tc', 'TC · ' + labels.tc),
+    link('chapter-07', 'IDSDLC · ' + labels.production),
+    link('rc', 'RC · ' + labels.rc)
+  ].join('\n')
+  const cover = template('cover', { ...labels, legend, question: marked.parse(question), intro: marked.parse(intro) })
   const home = `${cover}
     <section class="path" id="moments">
       <div class="margin"><h2>${labels.title}</h2></div>
@@ -84,14 +89,19 @@ function edition(language) {
   const pages = {}
   for (const {n, id, title, body} of [{n: 0, title: labels.opening}, ...articles]) {
     const menuLink = (i, text) => `<a href="${page(i)}"${n === i ? ' aria-current="page"' : ''}>${text}</a>`
-    const index = [menuLink(0, labels.opening)]
-    for (const chapter of chapters) {
-      index.push(menuLink(chapter.n, number(chapter.n) + ' · ' + chapter.title))
-      if (chapter.n === 5) {
-        index.push(menuLink('tc', labels.moments[0][0]))
-        index.push(menuLink('rc', labels.moments[2][0]))
-      }
-    }
+    const index = [
+      menuLink(0, labels.opening),
+      '<p>' + labels.map + '</p>',
+      menuLink('tc', labels.moments[0][0]),
+      link('chapter-07', labels.moments[1][0]),
+      menuLink('rc', labels.moments[2][0]),
+      '<p>' + labels.chaptersLabel + '</p>',
+      ...chapters.map(c => menuLink(c.n, number(c.n) + ' · ' + c.title))
+    ]
+    const headings = [...(body || '').matchAll(/<h2>(<a .*?<\/a>)<\/h2>/g)]
+    const outline = headings.length > 1
+      ? '<div class="outline"><small>' + labels.here + '</small>' + headings.map(m => m[1]).join('') + '</div>'
+      : ''
     const next = n === 'tc' ? chapters[6] : n === 'rc' ? chapters[9] : chapters[n]
     const onward = next
       ? `<a class="action" rel="next" href="${page(next.n)}">${number(next.n)} · ${next.title} →</a>`
@@ -101,6 +111,7 @@ function edition(language) {
         <p class="label">${typeof n === 'string' ? 'IDSD' : labels.chapter + ' ' + number(n)}</p>
         <h1><a href="#${id}">${title}</a></h1>
         <a href="${page(0)}">↑ ${labels.back}</a>
+        ${outline}
       </div>
       <div class="prose">${body}${onward}</div>
     </article>` : home + onward

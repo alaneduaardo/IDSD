@@ -1,6 +1,6 @@
 # IDSD — Intent-Driven Software Development
 
-“Vamos mandar uma mensagem quando o livro chegar?” Antes de escolher um canal, a equipe da biblioteca precisa descobrir por que tantos livros reservados voltam para a estante sem que ninguém venha buscá-los.
+Se o aviso chegasse antes, mais leitores buscariam seus livros? Veja como a equipe de uma biblioteca usa o IDSD para escolher o que construir, colocar a solução em uso e decidir o que mudar, com ou sem IA.
 
 O **desenvolvimento de software orientado pela intenção** começa com o que as pessoas querem mudar e por quê. Acompanha essa intenção até o produto em uso e volta a examiná-la à luz do que aconteceu. A biblioteca e todos os números deste guia são fictícios. Você pode acompanhar as decisões com papel e lápis. Você pode trabalhar com ou sem IA, sem depender de um aplicativo ou fornecedor específico.
 

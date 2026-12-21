@@ -67,6 +67,8 @@ function checkPage(source, language, i) {
   } else {
     requireText('src="cycles.svg"')
     ok(/alt="[^"]+"/.test(source) && source.includes('<figcaption>'), file + ' illustration')
+    const caption = source.split('<figcaption>')[1].split('</figcaption>')[0]
+    ok(caption.includes('href="' + local[7] + '#chapter-07">IDSDLC · '), file + ' cover')
     const legacy = JSON.parse(source.match(/const destinations = (.*)/)[1])
     for (const [j, ids] of topics.entries()) if (j) {
       for (const id of ids) strictEqual(legacy[id], local[j], file + ' legacy ' + id)
@@ -76,6 +78,8 @@ function checkPage(source, language, i) {
       [local[11] + '#tc', local[7] + '#chapter-07', local[12] + '#rc', local[4] + '#chapter-04'])
   }
   const menu = source.split('<nav ')[1].split('</nav>')[0]
+  deepStrictEqual([...menu.matchAll(/href="([^"]+)"/g)].map(m => m[1]),
+    [local[0], local[11], local[7] + '#chapter-07', local[12], ...local.slice(1, 11)])
   for (const dest of local) ok(menu.includes(`href="${dest}"`), file + ' menu ' + dest)
   requireText(i === 10 ? `class="action" href="${local[0]}"` : `rel="next" href="${local[i === 11 ? 7 : i === 12 ? 10 : i + 1]}"`)
   for (const [, target] of source.matchAll(/(?:href|src)="([^"]+)"/g)) {

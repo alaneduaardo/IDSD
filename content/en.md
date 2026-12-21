@@ -1,6 +1,6 @@
 # IDSD — Intent-Driven Software Development
 
-“Should we send a message when the book comes in?” Before the library team picks a channel, it needs to find out why so many books on hold go back on the shelf without anyone coming to pick them up.
+Would earlier notices help more readers collect their books? Follow a library team as it uses IDSD to choose what to build, put it into service and decide what to change, with or without AI.
 
 **Intent-Driven Software Development** starts with what people want to change and why. It follows that intent into a working product, then revisits it in light of what actually happened. The library and all the numbers in this guide are fictional. You can work through the decisions with pencil and paper. No particular application, AI system or vendor is required.
 

@@ -2,7 +2,8 @@ export const editions = {
   'pt-BR': {
     alternate: 'en.html', other: 'en', languageName: 'English',
     skip: 'Ir para o conteúdo', contents: 'Índice', chaptersLabel: 'Capítulos', opening: 'Abertura',
-    field: 'Desenvolvimento de software',
+    field: 'Guia de desenvolvimento de produtos',
+    production: 'Produção', map: 'Três momentos', here: 'Nesta página',
     headline: 'O que muda quando a <em>intenção</em> vem primeiro?',
     alt: 'Duas órbitas entrelaçadas representam os ciclos de Tangibilidade e de Reflexão.',
     tc: 'Tangibilidade', rc: 'Reflexão', chapter: 'Capítulo', back: 'Voltar à pergunta',
@@ -11,7 +12,8 @@ export const editions = {
   en: {
     alternate: 'index.html', other: 'pt-BR', languageName: 'Português',
     skip: 'Skip to content', contents: 'Contents', chaptersLabel: 'Chapters', opening: 'Opening',
-    field: 'Software development',
+    field: 'A guide to product development',
+    production: 'Production', map: 'Three moments', here: 'On this page',
     headline: 'What changes when <em>intent</em> comes first?',
     alt: 'Two interwoven orbits represent the Tangibility and Reflection Cycles.',
     tc: 'Tangibility', rc: 'Reflection', chapter: 'Chapter', back: 'Back to the question',
@@ -28,7 +30,7 @@ export const orientation = {
     principle: 'Preserve the intent, check the evidence and name who owns each choice.',
     moments: [
       ['Conceptualization · Tangibility Cycle (TC)', 'Derive an objective. If late notice explains missed pickups, could readers collect at least 80 of every 100 available holds next month, up from 70?'],
-      ['Production · IDSDLC', 'Build a working product. The team chooses a notification service, checks that notices reach readers and decides who handles failures.'],
+      ['Production · IDSDLC', 'Build the notice. Include the branch and pickup deadline. Give the librarian an alert if delivery fails and a way to contact the reader while there’s still time.'],
       ['Evolution · Reflection Cycle (RC)', 'Reconsider the premise. Compare actual pickups with readers’ accounts. If library hours are the obstacle, take that evidence back to the TC and rethink the objective.']
     ]
   },
@@ -39,9 +41,9 @@ export const orientation = {
     foundation: 'A fundação de decisão vale nos três momentos',
     principle: 'Preserve a intenção, confira as evidências e identifique quem responde por cada escolha.',
     moments: [
-      ['Conceitualização · Ciclo de Tangibilidade (TC)', 'Definir um objetivo a partir da justificativa. Se o aviso tardio explica as perdas, seria possível passar de 70 para pelo menos 80 retiradas em cada 100 reservas disponíveis no próximo mês?'],
-      ['Produção · IDSDLC', 'Construir um produto que funcione. A equipe implementa um serviço de avisos, verifica se eles chegam aos leitores e define quem resolve as falhas.'],
-      ['Evolução · Ciclo de Reflexão (RC)', 'Reexaminar a premissa. Compare as retiradas com os relatos dos leitores. Se o obstáculo for o horário da biblioteca, leve essa evidência de volta ao TC para repensar o objetivo.']
+      ['Conceitualização · Ciclo de Tangibilidade (TC)', 'Defina um objetivo. Se o aviso tardio explica as perdas, seria possível passar de 70 para pelo menos 80 retiradas em cada 100 reservas disponíveis no próximo mês?'],
+      ['Produção · IDSDLC', 'Crie um aviso com a unidade e o prazo de retirada. Se o envio falhar, alerte a equipe do balcão e ofereça outra forma de contato enquanto ainda dá tempo de buscar o livro.'],
+      ['Evolução · Ciclo de Reflexão (RC)', 'Reexamine a premissa. Compare as retiradas com os relatos dos leitores. Se o obstáculo for o horário da biblioteca, leve essa evidência de volta ao TC para repensar o objetivo.']
     ]
   }
 }
