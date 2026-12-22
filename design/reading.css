@@ -323,3 +323,7 @@ blockquote { border-left: 3px solid var(--blue); margin: 1.5em 0; padding-left: 
   #rc .diagram li { grid-template-columns: 1fr }
 }
 .skip:hover { color: white; text-decoration-thickness: 2px }
+.cover p + p:not(.label) { margin-top: 1em }
+.intro a { color: var(--blue) }
+.bookmarks a { display: none }
+.bookmarks a:target { display: block; padding: 1rem; color: var(--blue); scroll-margin-top: 6rem }

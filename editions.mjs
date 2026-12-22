@@ -1,6 +1,6 @@
 export const editions = {
   'pt-BR': {
-    alternate: 'en.html', other: 'en', languageName: 'English',
+    other: 'en', languageName: 'English',
     skip: 'Ir para o conteúdo', contents: 'Índice', chaptersLabel: 'Capítulos', opening: 'Abertura',
     field: 'Guia de desenvolvimento de produtos',
     caption: link => `No Ciclo de Tangibilidade, em azul, ${link('tc', 'defina a meta de retiradas')}. A sobreposição das curvas ilustra a Produção, em que a equipe pode ${link('chapter-07', 'criar um serviço para avisar os leitores mais cedo')}. No Ciclo de Reflexão, em laranja, ${link('rc', 'investigue por que alguns leitores não buscaram os livros')}. Se os leitores relatarem que o trabalho impediu a visita, confira os turnos e reavalie o horário de atendimento.`,
@@ -19,7 +19,7 @@ export const editions = {
     missing: 'Seção não encontrada. Abra o índice para escolher um capítulo.'
   },
   en: {
-    alternate: 'index.html', other: 'pt-BR', languageName: 'Português',
+    other: 'pt-BR', languageName: 'Português',
     skip: 'Skip to content', contents: 'Contents', chaptersLabel: 'Chapters', opening: 'Opening',
     field: 'A guide to product development',
     caption: link => `In the blue Tangibility Cycle, ${link('tc', 'set a pickup goal')}. The overlap illustrates Production, where the team can ${link('chapter-07', 'build a service that notifies readers sooner')}. In the orange Reflection Cycle, ${link('rc', 'check why pickups were missed')}. If readers report that work prevented a visit, check their shifts and reconsider opening hours.`,
@@ -41,6 +41,7 @@ export const editions = {
 
 export const orientation = {
   en: {
+    start: '<strong>Try it on your product.</strong> Write down who needs what to change. Name one assumption behind your proposed fix and one observation that would make you reconsider. <a href="en-05.html#draft">See how this works in a text editor</a>.',
     action: 'Explore the three moments',
     title: 'From intent to a product in use',
     overview: 'These three moments can overlap. There’s no fixed schedule. While one person builds a notification service, another can investigate whether library hours prevent pickups.',
@@ -48,11 +49,12 @@ export const orientation = {
     principle: 'Preserve the intent, check the evidence and name who owns each choice.',
     moments: [
       ['Conceptualization · Tangibility Cycle (TC)', 'Derive an objective. Some readers found out too late. Could earlier notice raise pickups from 70 to at least 80 per 100 ready holds next month?'],
-      ['Production · IDSDLC', 'Build the notice. Include the branch and pickup deadline. Give the librarian an alert if delivery fails and a way to contact the reader while there’s still time.'],
+      ['Production · IDSDLC', 'IDSDLC is the working name for the way a team puts IDSD into practice. Build the notice. Include the branch and pickup deadline. Give the librarian an alert if delivery fails and a way to contact the reader while there’s still time.'],
       ['Evolution · Reflection Cycle (RC)', 'Reconsider the premise. Compare actual pickups with readers’ accounts. If library hours are the obstacle, take that evidence back to the TC and rethink the objective.']
     ]
   },
   'pt-BR': {
+    start: '<strong>Experimente no seu produto.</strong> Escreva o que precisa mudar e para quem. Do que depende a solução proposta? Que observação faria você mudar de ideia? <a href="pt-05.html#draft">Veja como fazer isso em um editor de texto</a>.',
     action: 'Explorar os três momentos',
     title: 'Da intenção ao produto em uso',
     overview: 'Os três momentos podem se sobrepor. Não há um calendário obrigatório. Enquanto uma pessoa desenvolve o serviço de avisos, outra pode investigar se o horário da biblioteca impede as retiradas.',
@@ -60,7 +62,7 @@ export const orientation = {
     principle: 'Preserve a intenção, confira as evidências e identifique quem responde por cada escolha.',
     moments: [
       ['Conceitualização · Ciclo de Tangibilidade (TC)', 'Defina um objetivo. Alguns leitores souberam tarde demais. Avisar antes ajudaria a passar de 70 para pelo menos 80 retiradas em cada 100 reservas disponíveis no próximo mês?'],
-      ['Produção · IDSDLC', 'Crie um aviso com a unidade e o prazo de retirada. Se o envio falhar, alerte a equipe do balcão e ofereça outra forma de contato enquanto ainda dá tempo de buscar o livro.'],
+      ['Produção · IDSDLC', 'IDSDLC é o nome provisório do método para pôr o IDSD em prática. Crie um aviso com a unidade e o prazo de retirada. Se o envio falhar, alerte a equipe do balcão e ofereça outra forma de contato enquanto ainda dá tempo de buscar o livro.'],
       ['Evolução · Ciclo de Reflexão (RC)', 'Reexamine a premissa. Compare as retiradas com os relatos dos leitores. Se o obstáculo for o horário da biblioteca, leve essa evidência de volta ao TC para repensar o objetivo.']
     ]
   }

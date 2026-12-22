@@ -8,9 +8,9 @@ const topics = names.map((name, i) => [
 ])
 topics.push(['concept', 'tc', 'ciclos-2', 'objective', 'access'], ['evolution', 'rc', 'revision'])
 const routes = (prefix, home) => topics.map((_, i) => i ? prefix + '-' + (i === 11 ? 'tc' : i === 12 ? 'rc' : String(i).padStart(2, '0')) + '.html' : home)
-const pages = { 'pt-BR': routes('pt', 'index.html'), en: routes('en', 'en.html') }
+const pages = { 'pt-BR': routes('pt', 'pt.html'), en: routes('en', 'en.html') }
 const assets = ['reading.css', 'cycles.svg']
-const inventory = [...assets, ...Object.values(pages).flat()].sort()
+const inventory = ['index.html', ...assets, ...Object.values(pages).flat()].sort()
 
 function checkPage(source, language, i) {
   const local = pages[language]
@@ -123,6 +123,20 @@ function checkPage(source, language, i) {
 
 export function validate(files) {
   deepStrictEqual(Object.keys(files).sort(), inventory, 'Unexpected site inventory')
+  const entry = files['index.html']
+  ok(entry.includes('<html lang="en">') && entry.includes('href="en.html#moments"'))
+  const normalized = entry
+    .replace('<body>', '<body id="inicio">')
+    .replace(/<noscript class="bookmarks">[\s\S]*?<\/noscript>/, '')
+    .replace('href="en.html#moments"', 'href="#moments"')
+    .replace('id="overview"', 'id="moments"')
+  const withoutRoutes = html => html.replace(/const destinations = .*/, '')
+  strictEqual(withoutRoutes(normalized), withoutRoutes(files['en.html']), 'English home parity')
+  const routes = JSON.parse(entry.match(/const destinations = (.*)/)[1])
+  for (const [j, ids] of topics.entries()) for (const id of ids) {
+    strictEqual(routes[id], pages['pt-BR'][j])
+    ok(entry.includes(`id="${id}" href="${routes[id]}#${id}"`))
+  }
   ok(files["reading.css"].includes(".skip:hover { color: white;"), "skip link hover contrast")
   for (const [file, text] of Object.entries(files)) {
     ok(text && !/\{\{|undefined|\bADR\b|_idsd|_sdlc|MEMORY\.md|\/Users\/|Copero/i.test(text), file + ' unexpected content')

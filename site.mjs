@@ -44,11 +44,11 @@ function renderSection(source, chapter, position, page, labels) {
 const template = (file, values) => read('design/' + file + '.html')
   .replace(/{{(\w+)}}/g, (_, key) => values[key])
 
-function edition(language) {
+function edition(language, bookmarks) {
   const labels = { ...editions[language], ...orientation[language], language }
   const route = (lang, n) => n
     ? lang.slice(0, 2) + '-' + number(n) + '.html'
-    : lang === 'en' ? 'en.html' : 'index.html'
+    : lang === 'en' ? 'en.html' : 'pt.html'
   const page = n => route(language, n)
   const [opening, ...parts] = read('content/' + language + '.md').trim().split(/^## /m)
   const [, question, intro] = opening.trim().split('\n\n')
@@ -79,15 +79,17 @@ function edition(language) {
     return `<h3>${link(target, title)}</h3><p>${detail}</p>`
   }).join('\n')
   const legend = labels.caption(link)
-  const cover = template('cover', { ...labels, legend, question: marked.parse(question), intro: marked.parse(intro) })
-  const home = `${cover}
-    <section class="path" id="moments">
-      <div class="margin"><h2>${labels.title}</h2></div>
-      <div class="prose"><p>${labels.overview}</p>
-        ${moments}
-        <p>${link('chapter-04', labels.foundation)}. ${labels.principle}</p>
-      </div>
-    </section>`
+  function openingPage(entry) {
+    const cover = template('cover', { ...labels, legend, destination: entry ? 'en.html#moments' : '#moments', question: marked.parse(question), intro: marked.parse(intro) })
+    return `${cover}
+      <section class="path" id="${entry ? 'overview' : 'moments'}">
+        <div class="margin"><h2>${labels.title}</h2></div>
+        <div class="prose"><p>${labels.overview}</p>
+          ${moments}
+          <p>${link('chapter-04', labels.foundation)}. ${labels.principle}</p>
+        </div>
+      </section>`
+  }
 
   const pages = {}
   for (const {n, id, title, body} of [{n: 0, title: labels.opening}, ...articles]) {
@@ -117,21 +119,36 @@ function edition(language) {
         ${outline}
       </div>
       <div class="prose">${body}${onward}</div>
-    </article>` : home + onward
-    pages[page(n)] = template('template', {
+    </article>` : openingPage(false) + onward
+    const layout = {
       ...labels, index: index.join('\n'), home: page(0), content,
       alternate: route(labels.other, n), bodyId: n ? '' : ' id="inicio"',
       prefix: n ? title + ' · ' : '', destinations: JSON.stringify(n === 5
         ? { tc: page('tc'), rc: page('rc'), 'ciclos-2': page('tc') }
         : n ? {} : destinations)
-    })
+    }
+    pages[page(n)] = template('template', layout)
+    if (!n && bookmarks) {
+      const fallback = Object.entries(bookmarks).map(([id, page]) =>
+        `<a id="${id}" href="${page}#${id}" lang="pt-BR">Abrir esta seção em português →</a>`
+      ).join('\n')
+      pages['index.html'] = template('template', {
+        ...layout, bodyId: '', destinations: JSON.stringify(bookmarks),
+        content: `<noscript class="bookmarks">${fallback}</noscript>` + openingPage(true) + onward
+      })
+    }
   }
-  return pages
+  return { pages, destinations }
 }
+
+// Bare visits are English. Fragment bookmarks on the previous index were Portuguese.
+const portuguese = edition('pt-BR')
+const bookmarks = { inicio: 'pt.html', moments: 'pt.html', ...portuguese.destinations }
+const english = edition('en', bookmarks)
 
 export const output = '.vitepress/dist'
 export const files = {
-  ...edition('pt-BR'), ...edition('en'),
+  ...portuguese.pages, ...english.pages,
   'reading.css': read('design/reading.css'),
   'cycles.svg': read('design/cycles.svg')
 }

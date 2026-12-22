@@ -2,7 +2,7 @@
 
 **IDSD** vem de *Intent-Driven Software Development*, desenvolvimento de software orientado pela intenção. É um método para decidir o que deve mudar na vida de quem usa o produto, construir o software e verificar se ele ajudou. Você pode usá-lo com ou sem IA.
 
-Uma biblioteca quer agilizar os avisos de reserva. Quem trabalha até a hora de fechar pode receber o aviso na hora e ainda assim perder a viagem. O que mudar no sistema e no atendimento? Acompanhe este caso fictício e [experimente o método em outro produto](pt-05.html#draft).
+Imagine uma biblioteca onde muitos livros reservados ficam no balcão até o prazo vencer. A bibliotecária pede avisos mais rápidos. Mas de que adianta um aviso imediato para quem trabalha até a biblioteca fechar?
 
 ## O que é o IDSD
 

@@ -45,8 +45,9 @@
     if (returningToHeader) return
     const hash = location.hash.slice(1)
     const target = document.getElementById(hash)
+    const translated = hash === 'overview' && target ? '#moments' : location.hash
     if (hash && !target) {
-      switcher.href = alternate + location.hash
+      switcher.href = alternate + translated
       return
     }
     // Preserve explicit destinations, including those too near the end to reach the top.
@@ -55,14 +56,15 @@
       const top = target.getBoundingClientRect().top + scrollY - offset
       const max = document.documentElement.scrollHeight - innerHeight
       if (Math.abs(scrollY - Math.max(0, Math.min(top, max))) < 3) {
-        switcher.href = alternate + location.hash
+        switcher.href = alternate + translated
         return
       }
     }
     const edge = document.querySelector('header').offsetHeight + 48
     const atEnd = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2
     const current = atEnd ? sections.at(-1) : sections.findLast(section => section.getBoundingClientRect().top <= edge)
-    switcher.href = alternate + (current ? '#' + current.id : '')
+    const anchor = current?.id === 'overview' ? 'moments' : current?.id
+    switcher.href = alternate + (anchor ? '#' + anchor : '')
   }
 
   function showDestination() {

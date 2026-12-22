@@ -2,7 +2,7 @@
 
 **Intent-Driven Software Development (IDSD)** is a method for deciding what software should change for people, building it and checking whether it helped. You can use it with or without AI.
 
-A library asks for faster notices. A reader who works until closing time could get one instantly and still miss the pickup. Should the team change the software, the opening hours or both? Follow this fictional case, then [try the method on a different product](en-05.html#draft).
+Imagine a library where too many books go uncollected. A librarian asks for faster notices. But what good is an instant alert to someone who works until the library closes?
 
 ## What is IDSD?
 
