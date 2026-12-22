@@ -25,7 +25,7 @@ A equipe pode comparar registros e questionar as interpretações dos colegas. A
 
 Uma biblioteca pretende ajudar mais leitores a retirar os livros antes do vencimento das reservas. A [premissa de trabalho](pt-tc.html#tc) é que saber tarde demais impede algumas visitas que seriam viáveis. Para dar tempo de planejá-las, a biblioteca escolheu [avisar de imediato e informar o prazo de retirada](pt-07.html#chapter-07-3).
 
-Há uma previsão separada de que só antecipar os avisos poderia cobrir toda a diferença até a meta. A meta para o mês seguinte é passar de 70 para **pelo menos 80 retiradas por 100 reservas disponíveis**.
+A decisão em análise é manter ou ampliar o alcance da intenção atual: dar tempo para a visita **dentro do horário habitual**. Mantenha esse limite se o serviço atingir a meta e os relatos sustentarem a premissa. Reveja o limite se obstáculos comprovados tornarem a meta inviável nesse horário. Essa decisão independe da previsão de que só antecipar os avisos cobriria a diferença até a meta. A meta para o mês seguinte é passar de 70 para **pelo menos 80 retiradas por 100 reservas disponíveis**.
 
 A e B são alternativas para o mesmo mês. Cada cenário acompanha 100 reservas distintas que ficaram disponíveis naquele mês até o vencimento, mesmo que o prazo termine no mês seguinte. Inclua as falhas de envio. Conte cada reserva retirada uma única vez pelo registro de empréstimos.
 
@@ -33,7 +33,7 @@ Nos dois cenários, os horários registrados nos aparelhos indicam que os avisos
 
 <!-- example -->
 
-**A · Confirmação.** Leitores que antes perdiam o prazo dizem que o aviso antecipado ajudou a planejar a visita. Quem responde pelos empréstimos mantém a intenção original e a mesma meta de pelo menos 80 retiradas. O serviço atingiu a meta. Os relatos sustentam a premissa de que saber tarde demais impede a visita de alguns leitores. Com isso, fecha-se a decisão de continuar dando tempo para planejar a visita. Manter o serviço atual é uma decisão reversível e dispensa novo investimento.
+**A · Confirmação.** Leitores que antes perdiam o prazo dizem que o aviso antecipado ajudou a planejar a visita. Quem responde pelos empréstimos mantém a intenção de viabilizar visitas no horário habitual e a mesma meta de pelo menos 80 retiradas. O serviço atingiu a meta. Os relatos sustentam a premissa de que saber tarde demais impede a visita de alguns leitores. Com isso, fecha-se a decisão de continuar dando tempo para planejar a visita. Manter o serviço atual é uma decisão reversível e dispensa novo investimento.
 
 Não se sabe quantos leitores responderam nem como foram escolhidos. Antes de generalizar, a pessoa responsável pelos empréstimos ouve também quem perdeu o prazo e verifica se o perfil dos leitores mudou ou se a equipe também telefonou para reforçar o aviso. Ambos os fatores poderiam ajudar a explicar as 82 retiradas. Mesmo que as ligações tenham ajudado, o tempo para planejar ainda seria importante para esses leitores. Ainda não se sabe se os avisos sozinhos bastariam. Investigue essa questão antes de suspender qualquer apoio por telefone.
 
@@ -43,7 +43,7 @@ Não se sabe quantos leitores responderam nem como foram escolhidos. Antes de ge
 
 **B · Evidência contrária.** As 29 reservas vencidas pertenciam a 29 leitores distintos. Além dos registros dos aparelhos, há relatos de 22 dos 29 leitores que dizem que sabiam da chegada do livro, mas trabalhavam durante todo o atendimento. Os relatos não esclarecem quando souberam. Os outros sete casos continuam sem explicação.
 
-Quem responde pelos empréstimos compara os turnos com o horário de atendimento. Se os 22 conflitos se confirmarem e o horário continuar igual, recuperar as outras sete retiradas levaria o total a apenas 78. Nesse grupo, só antecipar o aviso não basta para chegar a 80. Isso descarta a previsão, ainda que alguns leitores possam se beneficiar. Amplie a intenção para incluir o acesso de quem trabalha durante o atendimento.
+Quem responde pelos empréstimos compara os turnos com o horário de atendimento. Se os 22 conflitos se confirmarem e o horário continuar igual, recuperar as outras sete retiradas levaria o total a apenas 78. Nesse grupo, só antecipar o aviso não basta para chegar a 80. Isso descarta a previsão, ainda que alguns leitores possam se beneficiar. A meta geral continua em 80. A intenção revista passa a exigir uma oportunidade de retirada fora do horário habitual para quem não consegue ir nesse período. Trocar o provedor de avisos deixaria essa exigência sem resposta.
 
 No [próximo TC](pt-tc.html#access), verifique se o tempo de deslocamento após o trabalho permitiria visitas suficientes. Se for viável, busque 10 retiradas distintas fora do horário habitual por leitores antes excluídos, a cada 100 reservas disponíveis no mês seguinte. Dez é a diferença entre as 70 retiradas iniciais e a meta. Essas retiradas contam para as mesmas 80. Confira também o total. Dez retiradas à noite e apenas 68 durante o dia ainda deixariam o resultado abaixo da meta.
 
