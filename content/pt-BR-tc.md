@@ -32,6 +32,8 @@ Na raiz da árvore de decisões, a justificativa vem das entrevistas e dos regis
 - **Dar tempo para planejar a visita.** Se os 15 relatos se sustentarem, procure fazer com que o leitor saiba da chegada do livro enquanto ainda tem ao menos uma chance de ir à biblioteca. O comprovante de entrega prova que ele soube? Uma mensagem pode chegar ao aparelho e ficar sem leitura.
 - **Viabilizar a visita.** Se o trabalho impedir a ida à biblioteca, procure oferecer um horário em que o leitor consiga chegar depois do expediente. Confira também o tempo de deslocamento. Uma hora a mais não ajuda se o ônibus chegar depois do fechamento.
 
+**Quanta evidência basta?** O objetivo maior dá sentido a cada caminho. Ainda é preciso verificar se ele pode ajudar. Quanto mais caro for errar, mais evidências vale exigir. Alguns relatos conferidos podem justificar um teste fácil de desfazer. Antes de manter uma equipe à noite em definitivo, abra por uma noite e confira quem conseguiu ir. Se as duas opções parecerem promissoras, comece pelo teste que esclarecer mais cedo a dúvida de maior impacto.
+
 Suponha que os relatos iniciais resistam ao contraditório. Escolha o primeiro caminho porque as entrevistas indicam que havia tempo para a visita. Confira uma reserva. Um leitor leva 30 minutos para chegar à unidade, que fecha às 18h. O aviso chegou ao aparelho às 16h. Ele conta que só viu a mensagem às 17h45. Mesmo saindo na hora, chegaria às 18h15.
 
 **Dá para parar aqui.** Essa **folha** é uma verificação que a equipe já pode fazer. Compare o momento em que o leitor soube com a última hora em que poderia sair. Refaça o caminho de volta pelo tempo para planejar a visita, pela possibilidade de retirada e pelo acesso ao livro. Só o empréstimo registrado conta para a meta.

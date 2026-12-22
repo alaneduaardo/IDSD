@@ -32,6 +32,8 @@ At the root of the decision tree, interviews and checkout records supply the rat
 - **Give readers time to plan.** If the 15 accounts hold up, try to ensure a reader learns about the book while at least one feasible visit remains. Would a delivery receipt prove that? A device can receive an unread message.
 - **Make a visit possible.** If schedules rule out a visit, try to offer a pickup window the reader can reach after work. Check travel time too. An extra hour is useless if the bus arrives after closing.
 
+**How much evidence is enough?** The parent gives each branch a purpose. You still need evidence that it can help. Match the strength of the evidence to the cost of being wrong. A few checked accounts might justify a reversible trial. Before committing to permanent evening staffing, try one evening and check who could actually come. When both options look promising, start with the trial that resolves the most consequential uncertainty soonest.
+
 Assume the original accounts stand up to scrutiny. Choose the first branch because the interviews suggest there was time to visit. Now test one hold. A reader needs 30 minutes to reach a branch that closes at 6 p.m. The device received a notice at 4 p.m. The reader says they first saw it at 5:45. Even leaving immediately, they would arrive at 6:15.
 
 **Stop here.** This **leaf** is a check someone can perform now. Compare first awareness with the last feasible departure. Trace it back through time to plan, a possible pickup and access to a book. Only a checkout counts toward the pickup goal.
