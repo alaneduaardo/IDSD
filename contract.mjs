@@ -44,8 +44,11 @@ function checkPage(source, language, i) {
     ok(source.split('<section id="chapter-07-4">')[1].split('</section>')[0].includes('href="' + local[12] + '#rc"'), file + ' RC')
     requireText(language === 'en' ? 'at River Street Library' : 'à Biblioteca da Rua do Rio')
     requireText(language === 'en' ? 'The librarian on duty checks' : 'Às 9h15, quem está no balcão')
-    const outcomes = source.split('<section id="chapter-07-3">')[1].split('</section>')[0]
-    const variants = outcomes.split('<li>').slice(1).map(item => item.split('</li>')[0])
+    const pillars = language === 'en' ? ['Product', 'Technology', 'Process'] : ['Produto', 'Tecnologia', 'Processo']
+    const matrix = source.split('<section id="chapter-07-3">')[1].split('</section>')[0]
+    deepStrictEqual([...matrix.matchAll(/<th>(.*?)<\/th>/g)].map(match => match[1]), pillars, file + ' matrix')
+    deepStrictEqual([...matrix.matchAll(/<td><span class="column" aria-hidden="true">(.*?)<\/span>/g)].map(match => match[1]), [...pillars, ...pillars], file + ' mobile matrix')
+    const variants = matrix.split('<li>').slice(1).map(item => item.split('</li>')[0])
     const evidence = language === 'en'
       ? ['Receipt is unknown.', 'confirms delivery to the device', 'no confirmation', 'hold expires']
       : ['Ainda não se sabe se o aviso chegou.', 'confirma a entrega ao aparelho', 'não há confirmação', 'a reserva vence']

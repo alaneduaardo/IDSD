@@ -57,3 +57,5 @@ reject('preserve Portuguese root bookmarks', 'index.html', '"chapter-07":"pt-07.
 reject('missing visible switch at entry', 'index.html', 'class="language"', '')
 reject('incomplete English entry', 'index.html', 'Imagine a library', '')
 reject('missing old static bookmark', 'index.html', 'href="pt-07.html#chapter-07"', '')
+reject('missing Production matrix', 'en-07.html', /<table>[\s\S]*?<\/table>/, '')
+reject('missing mobile Process label in Production', 'pt-07.html', '<span class="column" aria-hidden="true">Processo</span>', '')

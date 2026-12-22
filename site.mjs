@@ -16,6 +16,8 @@ function renderSection(source, chapter, position, page, labels) {
     body = body.replace('IDSDLC', '<a href="' + page(7) + '#chapter-07">IDSDLC</a>')
     body = body.replace(/(Tangibility Cycle|Ciclo de Tangibilidade) \(TC\)/, '<a href="' + page('tc') + '#tc">$&</a>')
     body = body.replace(/(Reflection Cycle|Ciclo de Reflexão) \(RC\)/, name => '<a href="' + page('rc') + '#rc">' + name + '</a>')
+  }
+  if (chapter === 3 || chapter === 7) {
     const headings = [...body.matchAll(/<th>(.*?)<\/th>/g)].map(match => match[1])
     let column = 0
     body = body.replaceAll('<td>', () =>

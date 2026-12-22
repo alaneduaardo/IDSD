@@ -124,70 +124,71 @@ If every rule for managing holds calls a messaging provider directly, switching 
 
 ## Production with IDSDLC
 
-### How a team defines its own way of working
+### From objective to working product
 
-At 9 a.m. on Tuesday, a book arrives at the library. By 9:15, if nobody can tell whether the notice reached the reader’s device, the librarian on duty has an alert and a decision to make. That follow-up is part of the product.
+**Intent-Driven Software Development (IDSD)** is a methodology for turning an intent into a product and learning from its use. In **Production**, the team builds and operates a capability to meet an objective. **IDSDLC** is the working name for the structure that guides execution.
 
-Why build this first? In [Conceptualization](en-tc.html#objective), the fictional library set a target of **at least 80 pickups per 100 holds ready for collection next month**, up from 70. Last month’s 30 expired holds belonged to 30 different readers. Of the 20 who reported hearing too late, 15 said they could have visited with earlier notice. The other five remain an open question. The team tries immediate notices before adding an evening shift. If opening hours prevent visits, that choice deserves another look.
+**Input.** Conceptualization supplies a testable objective and the premise behind it through the Tangibility Cycle (TC). The team chooses a product behavior that could achieve the objective and states how to check it.
 
-**When to act** is distinct from the three pillars of execution. The trigger and deadline are known (tangibility), staff can cover exceptions (capacity) and a small release fits before next month (time). That makes the work feasible. Waiting would cost a month of pickup opportunities. The team builds the notice now but keeps the provider replaceable. A permanent contract can wait while switching remains cheap.
+**Timing.** Start by assessing feasibility. The work must be sufficiently understood (tangibility), the team must have the means to do it (capacity) and the work must fit the time available. For feasible work, weigh the cost of delay against the cost of committing too soon. Give priority to decisions that become expensive to reverse if deferred. Timing is separate from the three execution pillars.
 
-IDSDLC is the provisional name for the method of putting IDSD into practice. Its underlying structure organizes three independent pillars in a matrix. Each pillar prompts questions that the team answers to define its own practice.
+**Output and feedback.** Deliver the capability with a way to observe its use, failures and outcomes. In Evolution, the Reflection Cycle (RC) uses those observations to confirm or revise the premise. New evidence can take a revised intent back to the TC while work continues. The three moments can overlap, with or without AI.
 
-Intent-Driven Software Development (IDSD) gives a team a way to move from intent to a product, then learn from that product. IDSDLC is its provisional execution structure. Teams use its questions to decide who does what, what the product must do and how technology supports it. The structure does not generate software or prescribe one universal process. Its value depends on the team's answers and on evidence from use.
+### The execution matrix
 
-- **Process.** Who follows up on a failed delivery, and when do they step in?
-- **Product.** How much time does a reader need to have left to pick up the book?
-- **Technology (Tech).** How do we know whether the notice arrived and prevent duplicate messages?
+Each pillar frames a different decision. The team’s answers define how it will work.
 
-A **cell** is where the answers affect one another. The first design promised to tell every reader in time. The provider could acknowledge a request without reporting delivery. Who would discover a silent failure?
+- **Product** specifies what a user can do, under which conditions and what would demonstrate success.
+- **Technology** determines how the system supplies that behavior and which results it can verify.
+- **Process** assigns responsibility for decisions, exceptions and follow-up.
 
-- **Product** promises a prompt attempt with the branch and deadline, plus a fallback while a visit is still possible.
-- **Technology** tracks each hold separately. It flags a rejection immediately and missing confirmation after 15 minutes.
-- **Process** puts the alert on the circulation librarian’s desk. The librarian checks the hold, tries the agreed backup channel and records the outcome.
+A **cell** is a point where the answers constrain one another. For each promised behavior, compare what the technology can verify with what the user needs. Assign responsibility for any gap. If nobody can handle an exception, change the design or narrow the promise. Check completeness against the objective. For each required outcome, identify a working behavior, an observable result and an owner for exceptions. A missing link leaves the decision open.
 
-Check the decision against the intent. If a reader has to leave in ten minutes, the alert would come too late. Before the last pickup window the librarian reviews pending holds and intervenes sooner where necessary. If a visit is already impossible, record that constraint. Faster software alone cannot extend opening hours.
+**Example · offline editor.** The product promises recovery of confirmed edits on the same device. The editor must save a local copy before confirming. If storage is full, it keeps the text open for copying. Support checks the save status before recommending a restart. Closing the editor first could destroy the only copy.
 
-**Carry the same questions to another product.**
+The matrix remains a candidate for the decision foundation. It needs further use and testing across domains. Teams choose operational methods such as Kanban or test-driven development according to context.
 
-For a different product, keep the questions and replace the answers. In an offline writing app, a promise might be “your draft remains available after you close the app.” Product defines what “available” means to the writer. Technology stores and restores the draft. Process gives support a recovery path when restoration fails. If support cannot recover the draft, the team must decide whether to narrow the promise, improve recovery or add a backup before claiming success. The library's 15-minute alert is not a reusable rule. The relationship between promise, implementation and responsibility is.
+### Example · library pickup notices
 
-**Hand the evidence to Evolution.**
+**Objective.** In this fictional [library example](en-tc.html#objective), the target is **at least 80 pickups per 100 holds ready for collection next month**, up from 70. Last month’s 30 expired holds belonged to 30 different readers. Of the 20 who reported learning too late, 15 said they could have visited with earlier notice. The other five remain uncertain.
 
-Production makes the chosen behavior real and leaves observable evidence: the hold, notice status, alert and staff action. Evolution can compare that evidence with the objective and reader reports. Provider acceptance does not prove delivery. A delivered notice does not prove a pickup. The Reflection Cycle (RC) proposes how to interpret such evidence and decide whether to revisit an assumption. The original project has not yet exercised the RC as its product evolves.
+**Decision.** Test immediate notices before adding evening shifts. The trigger and deadline are known, staff can handle exceptions and a small release fits before next month. Waiting loses a month of opportunities. A long-term provider choice can wait while switching remains cheap.
 
-### What can we generalize?
+**Conflict.** The provider accepts requests without guaranteeing delivery. The library can promise a prompt attempt and follow-up. It cannot guarantee that everyone learns in time. Each row below covers one situation. Each cell records the decision for one pillar. Read across to check that the three decisions work together.
 
-The first practical use of the IDSDLC supplied decisions to investigate. The underlying structure remains a candidate for the foundation until it has been put into practice and passed the domain test. Specific choices such as Kanban, Clean Architecture and test-driven development (TDD) belong at the operational level. The three pillars of the matrix organize execution. The fourth pillar in the previous chapter concerns when to act.
+| Product | Technology | Process |
+| --- | --- | --- |
+| Follow up on an uncertain notice. | Flag rejection immediately or missing confirmation after 15 minutes. | The librarian checks the hold, calls and logs the result. |
+| Allow time to travel when only ten minutes remain before the last feasible departure. | Use the optional departure time supplied when placing the hold. Flag it immediately. | The librarian calls now, before the usual timeout. |
 
-### A book is ready
+The second row corrects a gap in the first. Without a departure time from the reader, staff use the standard rule and leave travel feasibility unknown. They record any reported barrier to visiting.
 
-When staff mark hold 42 ready on Tuesday at 9 a.m., the service sends this notice.
+**Release behavior.** Marking hold 42 ready on Tuesday at 9 a.m. triggers a single notice.
 
 > **Hold 42 · Ready for pickup**
 >
-> Your copy of *A Map of the River* is at River Street Library. Pick it up at the circulation desk by Wednesday at 6 p.m.
+> Your book is at River Street Library. Collect it at the circulation desk by Wednesday at 6 p.m.
 
-The desk shows the ready time, deadline, contact attempts and checkout separately. Trace the same hold through the alternatives below. A rejection takes the place of acceptance. After acceptance, delivery may be confirmed or remain uncertain.
+Staff see the ready time, deadline, attempts and checkout separately. These are alternative outcomes for the same hold.
 
-- **Accepted.** At 9:01 the provider accepts the request. Receipt is unknown. A duplicate ready event creates no second notice. The librarian can see the attempt and its time.
-- **Delivered.** At 9:03 the channel confirms delivery to the device. Whether the reader saw it is unknown. At noon the reader collects the book. The checkout scan records one pickup and cancels reminders. A late delivery report cannot restart them.
-- **Uncertain.** At 9:15 there is no confirmation. The librarian on duty checks that hold 42 is still open, calls the agreed number and logs the result. If the reader collects at noon, the checkout counts once even without delivery confirmation.
-- **Failed.** At 9:01 a rejection alerts the librarian immediately. The same check and call follow. Nobody answers. On Wednesday at 6 p.m. the hold expires without checkout. The failed attempt stays visible and the pickup count is zero.
+- **Accepted.** At 9:01 the provider accepts the request. Receipt is unknown. A duplicate ready event creates no second notice.
+- **Delivered.** At 9:03 the channel confirms delivery to the device. Reading remains unknown. A noon checkout records one pickup and cancels reminders.
+- **Uncertain.** At 9:15 there is no confirmation. The librarian on duty checks that the hold is open, calls the agreed number and logs the result. A noon checkout counts once even without confirmation.
+- **Failed.** Rejection at 9:01 alerts the librarian immediately. The same check and call apply. With no answer or checkout, the hold expires on Wednesday at 6 p.m. The failed attempt remains visible. Pickups total zero.
 
-Before any retry the service checks for collection or expiry. Test it by replaying the ready event after checkout. Staff should see the original pickup and no new notice.
+Before any retry the service checks for collection or expiry. Neither a repeated ready event nor a late delivery report can restart notices after closure.
 
-### What can the team learn?
+### Example · evidence for Evolution
 
-For every 100 distinct holds that become ready next month, count each collected hold once, even across channels. Follow those holds through their deadlines, including any that fall in the following month. Keep unresolved outcomes open until then. Failed notices stay in the denominator. The team compares pickups with the target of 80, checks timestamps and asks readers when they learned about the book and whether they could come. Delivery alone establishes neither pickup nor cause.
+Count each distinct hold that becomes ready next month, including failed sends. Follow it through its deadline even if that falls in the following month. Keep unresolved cases open. Count at most one pickup per hold across all channels.
 
-**Who benefited?** Imagine 70 people collecting one book each in one month and 41 collecting two each the next, with 100 ready holds in each month. The pickup count rises to 82 while fewer people collect anything. Compare the share of people with a ready hold who collect at least one book, and check how many collect none. If access gets worse for occasional borrowers, revisit the objective before expanding the service.
+Compare pickups per 100 ready holds with the target of 80. For [Evolution through the Reflection Cycle](en-rc.html#rc), compare timestamps with readers’ accounts of when they learned and whether they could visit. Delivery alone establishes neither pickup nor cause. To test the effect of earlier notices, compare similar groups using standard and immediate notices in the same month. Check for differences in access to the branch before attributing a change to the notices. The RC still awaits practical validation in the original project.
 
-In [Evolution, the Reflection Cycle (RC)](en-rc.html#rc) uses those observations to reconsider the premise. Learning can overlap with building. There is no required timetable, AI system or vendor. This example illustrates a choice and provides no practical validation of the method.
+**Measurement limit.** With 100 ready holds in each month, 70 people collecting one book each yield 70 pickups. Only 41 people collecting two each yield 82. The target can be met while fewer people collect anything. Check the share of readers with ready holds who collect at least one book before concluding that access improved. If that share falls, the circulation lead should revisit the objective in the TC before expanding the service. Meeting the pickup target alone cannot settle the access question.
 
-### A possible evening pickup window
+### Alternative · evening pickup
 
-If [the new objective](en-tc.html#access) survives scrutiny, the library could try a staffed evening window before investing in lockers. The circulation lead checks staffing and travel times first. Readers see the extended deadline in their notice. Staff record the checkout time and ask whether a regular visit was possible. The 10 after-hours pickups sought per 100 ready holds count toward the same 80, never on top of them. This is a possible trial, separate from the original release.
+If opening hours prevent visits, [a revised objective](en-tc.html#access) could justify a staffed evening window before investing in lockers. The circulation lead checks staffing and travel times. The notice gives the extended deadline. Staff record checkout times and ask whether a regular visit was possible. The proposed 10 after-hours pickups per 100 ready holds count toward the same 80. This option is separate from the example release.
 
 ## How IDSD grew from practice
 

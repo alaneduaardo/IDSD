@@ -124,70 +124,71 @@ Se cada regra de reserva chamar diretamente um fornecedor de mensagens, mudar de
 
 ## Produção com o IDSDLC
 
-### Como a equipe define o próprio modo de trabalhar
+### Do objetivo ao produto em uso
 
-Na terça às 9h, um livro chega à biblioteca. Se às 9h15 ainda não houver confirmação de entrega do aviso ao aparelho do leitor, a pessoa de plantão no balcão recebe um alerta e precisa decidir como agir. Esse acompanhamento faz parte do produto.
+**Intent-Driven Software Development (IDSD)**, ou desenvolvimento de software orientado pela intenção, é uma metodologia para transformar uma intenção em produto e aprender com seu uso. Na **Produção**, a equipe constrói e coloca em uso uma funcionalidade para alcançar um objetivo. **IDSDLC** é o nome provisório da estrutura que orienta a execução.
 
-Por que começar por aí? Na [Conceitualização](pt-tc.html#objective), a biblioteca fictícia decidiu passar de 70 para **pelo menos 80 retiradas em cada 100 reservas disponíveis no próximo mês**. As 30 reservas vencidas no mês passado eram de 30 leitores diferentes. Vinte disseram que souberam tarde demais. Desses, 15 afirmaram que teriam conseguido ir se soubessem antes. Não sabemos se os outros cinco conseguiriam. A equipe testa o aviso imediato antes de criar um turno à noite. Se o horário impedir a visita, vale rever a escolha.
+**Entrada.** Na Conceitualização, o Ciclo de Tangibilidade (TC) fornece um objetivo verificável e a premissa que o sustenta. A equipe escolhe um comportamento do produto que possa alcançar esse objetivo e define como verificá-lo.
 
-**Quando agir** é uma decisão distinta dos três pilares da execução. A equipe conhece o evento que dispara o aviso e o prazo de retirada (tangibilidade), tem pessoal para tratar exceções (capacidade) e consegue entregar uma versão pequena antes do próximo mês (tempo). O trabalho é viável. Adiar custaria um mês de oportunidades de retirada. A equipe implementa o aviso agora e preserva a possibilidade de trocar de fornecedor. Enquanto a troca for barata, o contrato de longo prazo pode esperar.
+**Momento de agir.** Primeiro, avalie a viabilidade. É preciso entender o trabalho o suficiente (tangibilidade), ter os meios para realizá-lo (capacidade) e conseguir concluí-lo no tempo disponível. Se for viável, compare o custo de adiar com o de se comprometer cedo demais. Priorize decisões que ficarão caras de reverter com o adiamento. Essa escolha é separada dos três pilares da execução.
 
-IDSDLC é o nome provisório da metodologia de execução. Sua metaestrutura organiza três pilares independentes em uma matriz. Cada pilar gera perguntas que a equipe responde para definir a própria prática.
+**Saída e aprendizado.** Entregue a funcionalidade com meios de observar seu uso, suas falhas e seus resultados. Na Evolução, o Ciclo de Reflexão (RC) usa essas observações para confirmar ou rever a premissa. Novas evidências podem levar a intenção revista de volta ao TC enquanto o trabalho continua. Os três momentos podem se sobrepor, com ou sem IA.
 
-IDSD vem de Intent-Driven Software Development, desenvolvimento de software orientado pela intenção. A proposta oferece à equipe um caminho da intenção ao produto e, depois, ao aprendizado com esse produto. O IDSDLC é sua estrutura provisória de execução. A equipe usa suas perguntas para decidir quem faz o quê, o que o produto deve fazer e como a tecnologia dá suporte. A estrutura não gera software nem prescreve um processo universal. Seu valor depende das respostas da equipe e das evidências de uso.
+### A matriz de execução
 
-- **Processo.** Quem acompanha uma falha no envio e quando intervém?
-- **Produto.** Quanto tempo precisa sobrar para o leitor conseguir buscar o livro?
-- **Tecnologia (Tech).** Como saber se o aviso chegou e evitar repetições?
+Cada pilar orienta um tipo de decisão. As respostas da equipe definem seu modo de trabalhar.
 
-Uma **célula** é o ponto em que uma resposta afeta as outras. A primeira versão prometia avisar todos a tempo. O fornecedor podia aceitar o pedido sem informar se entregou a mensagem. Quem perceberia uma falha silenciosa?
+- **Produto** especifica o que o usuário pode fazer, em que condições e como verificar o sucesso.
+- **Tecnologia** define como o sistema oferece esse comportamento e quais resultados consegue verificar.
+- **Processo** atribui responsabilidades pelas decisões, pelas exceções e pelo acompanhamento.
 
-- **Produto** prevê uma tentativa imediata com a unidade e o prazo, além de uma alternativa enquanto ainda dá tempo de ir à biblioteca.
-- **Tecnologia** acompanha cada reserva. Sinaliza uma recusa na hora e a falta de confirmação após 15 minutos.
-- **Processo** encaminha o alerta a quem está de plantão no balcão de empréstimos. Essa pessoa confere a reserva, tenta o canal alternativo combinado e registra o resultado.
+Uma **célula** é o ponto em que as respostas limitam umas às outras. Para cada compromisso com o usuário, compare o que a tecnologia permite verificar com o que ele precisa. Defina quem responde por eventuais lacunas. Se ninguém puder tratar uma exceção, mude a solução ou restrinja o compromisso. Confira se a matriz cobre o objetivo. Para cada resultado necessário, identifique uma funcionalidade em uso, uma evidência observável e um responsável pelas exceções. Se faltar algum desses elementos, a decisão continua em aberto.
 
-Confira a decisão à luz da intenção. Se o leitor precisar sair em dez minutos, o alerta chegará tarde. Antes do último período de retirada, a pessoa de plantão revisa as pendências e antecipa o contato quando necessário. Se já for impossível ir à biblioteca, registra essa limitação. Acelerar o envio não amplia o horário de atendimento.
+**Exemplo · editor offline.** O produto garante a recuperação das alterações confirmadas no mesmo aparelho. O editor precisa salvar uma cópia local antes de confirmar. Se faltar espaço, mantém o texto aberto para cópia. O suporte confere se o texto foi salvo antes de recomendar que se reinicie o aplicativo. Fechar o editor antes disso pode destruir a única cópia.
 
-**Leve as mesmas perguntas a outro produto.**
+A matriz ainda é candidata a integrar a fundação de decisão. Precisa de mais aplicações e testes em diferentes domínios. A equipe escolhe métodos operacionais, como Kanban ou desenvolvimento orientado por testes, conforme o contexto.
 
-Em outro produto, mantenha as perguntas e substitua as respostas. Em um aplicativo de escrita offline, uma promessa poderia ser: “seu rascunho continuará disponível depois que você fechar o aplicativo”. Produto define o que “disponível” significa para quem escreve. Tecnologia salva e restaura o rascunho. Processo oferece ao suporte um caminho de recuperação quando a restauração falha. Se o suporte não consegue recuperar o rascunho, a equipe precisa decidir se restringe a promessa, melhora a recuperação ou acrescenta um backup antes de declarar sucesso. O alerta de 15 minutos da biblioteca não é uma regra reutilizável. A relação entre promessa, implementação e responsabilidade é.
+### Exemplo · avisos de retirada na biblioteca
 
-**Entregue as evidências à Evolução.**
+**Objetivo.** No [exemplo da biblioteca fictícia](pt-tc.html#objective), a meta é passar de 70 para **pelo menos 80 retiradas em cada 100 reservas disponíveis no próximo mês**. As 30 reservas vencidas no mês passado eram de 30 leitores diferentes. Dos 20 que disseram que souberam tarde demais, 15 afirmaram que teriam conseguido ir se soubessem antes. Não sabemos se os outros cinco conseguiriam.
 
-A Produção torna o comportamento escolhido real e deixa evidências observáveis: a reserva, o estado do aviso, o alerta e a ação da equipe. A Evolução pode comparar essas evidências com o objetivo e os relatos dos leitores. A aceitação do pedido pelo fornecedor não prova a entrega. Um aviso entregue não prova a retirada. O Ciclo de Reflexão (RC) propõe como interpretar essas evidências e decidir se uma premissa deve ser revista. O projeto original ainda não aplicou o RC enquanto seu produto evolui.
+**Decisão.** Testar avisos imediatos antes de criar um turno à noite. A equipe conhece o evento que dispara o aviso e o prazo, tem pessoal para tratar exceções e consegue entregar uma versão pequena antes do próximo mês. Adiar custaria um mês de oportunidades. Enquanto for barato trocar de fornecedor, o contrato de longo prazo pode esperar.
 
-### O que pode ser generalizado
+**Conflito.** O fornecedor aceita pedidos sem garantir a entrega. A biblioteca pode se comprometer com uma tentativa imediata e com o acompanhamento. Não pode garantir que todos saibam a tempo. Cada linha abaixo cobre uma situação. Cada célula registra a decisão de um pilar. A leitura da linha inteira permite verificar se as três decisões funcionam em conjunto.
 
-A primeira aplicação concreta do IDSDLC forneceu decisões para investigar. A metaestrutura continua candidata à fundação até ser exercitada e passar pelo teste de domínio. Já as escolhas concretas, como Kanban, Arquitetura Limpa e desenvolvimento orientado por testes (TDD), pertencem à operação. Os três pilares da matriz organizam a execução. O quarto pilar do capítulo anterior trata de outro problema, o momento de agir.
+| Produto | Tecnologia | Processo |
+| --- | --- | --- |
+| Acompanhar um aviso de entrega incerta. | Sinalizar a recusa na hora ou a falta de confirmação após 15 minutos. | A pessoa de plantão confere a reserva, liga e registra o resultado. |
+| Preservar a chance de visita quando faltam dez minutos para o último horário possível de saída. | Usar o horário de saída informado opcionalmente ao fazer a reserva. Sinalizar a reserva na hora. | A pessoa de plantão liga de imediato, antes do prazo habitual. |
 
-### Um livro está disponível
+A segunda linha corrige uma lacuna da primeira. Sem informação do leitor sobre o horário de saída, a equipe usa a regra habitual e deixa em aberto a viabilidade da visita. Registra qualquer impedimento relatado.
 
-Na terça às 9h, a equipe marca a reserva 42 como disponível. O serviço envia este aviso.
+**Funcionamento.** Marcar a reserva 42 como disponível na terça às 9h gera um único aviso.
 
 > **Reserva 42 · Disponível para retirada**
 >
-> Seu exemplar de *O mapa do rio* chegou à Biblioteca da Rua do Rio. Retire o livro no balcão de empréstimos até quarta às 18h.
+> Seu livro chegou à Biblioteca da Rua do Rio. Retire o livro no balcão de empréstimos até quarta às 18h.
 
-No balcão, a equipe vê em separado o horário de disponibilidade, o prazo, as tentativas de contato e o empréstimo. Acompanhe os caminhos da mesma reserva. O fornecedor pode recusar ou aceitar o pedido. Se aceitar, a entrega pode ser confirmada ou ficar em aberto.
+No balcão, a equipe vê em separado o horário de disponibilidade, o prazo, as tentativas e o empréstimo. Estes são desfechos alternativos para a mesma reserva.
 
-- **Pedido aceito.** Às 9h01 o fornecedor aceita o pedido. Ainda não se sabe se o aviso chegou. A repetição do evento de disponibilidade não gera outro aviso. A equipe vê a tentativa e o horário.
-- **Aviso entregue.** Às 9h03 o canal confirma a entrega ao aparelho. Ainda não se sabe se houve leitura. Ao meio-dia, o leitor busca o livro. O registro do empréstimo conta uma retirada e cancela os lembretes. Uma confirmação tardia não os reativa.
-- **Entrega incerta.** Ainda não há confirmação. Às 9h15, quem está no balcão confere se a reserva 42 continua aberta, liga para o número combinado e registra o resultado. Se o leitor buscar o livro ao meio-dia, o empréstimo conta uma vez mesmo sem confirmação de entrega.
-- **Falha.** Às 9h01 o fornecedor recusa o pedido. O alerta chega na hora. A pessoa de plantão faz a mesma verificação e liga. Ninguém atende. Na quarta às 18h, a reserva vence sem empréstimo. A tentativa frustrada continua visível e a contagem de retiradas fica em zero.
+- **Pedido aceito.** Às 9h01 o fornecedor aceita o pedido. Ainda não se sabe se o aviso chegou. A repetição do evento de disponibilidade não gera outro aviso.
+- **Aviso entregue.** Às 9h03 o canal confirma a entrega ao aparelho. A leitura continua incerta. Um empréstimo ao meio-dia registra uma retirada e cancela os lembretes.
+- **Entrega incerta.** Ainda não há confirmação. Às 9h15, quem está no balcão confere se a reserva continua aberta, liga para o número combinado e registra o resultado. Um empréstimo ao meio-dia conta uma vez mesmo sem confirmação.
+- **Falha.** A recusa às 9h01 gera um alerta imediato no balcão. Valem a mesma verificação e a mesma ligação. Sem resposta nem empréstimo, a reserva vence na quarta às 18h. A tentativa frustrada continua visível. O total de retiradas é zero.
 
-Antes de repetir o envio, o serviço verifica se houve retirada ou vencimento. Repita o evento de disponibilidade depois do empréstimo. A equipe deve ver a retirada original e nenhum aviso novo.
+Antes de repetir o envio, o serviço verifica se houve retirada ou vencimento. Depois do encerramento, nem a repetição do evento de disponibilidade nem uma confirmação tardia reativam os avisos.
 
-### O que a equipe pode aprender?
+### Exemplo · evidências para a Evolução
 
-A cada 100 reservas distintas que ficarem disponíveis no próximo mês, conte uma vez cada reserva retirada, mesmo com vários canais de contato. Acompanhe essas reservas até os respectivos prazos, inclusive os que terminarem no mês seguinte. Até lá, mantenha em aberto os casos sem desfecho. Reservas com falha no envio continuam no denominador. A equipe compara as retiradas com a meta de 80, confere os horários e pergunta aos leitores quando souberam da chegada do livro e se podiam ir à biblioteca. A entrega do aviso, por si só, não comprova a retirada nem sua causa.
+Conte cada reserva distinta que ficar disponível no próximo mês, mesmo se o envio falhar. Acompanhe a reserva até o prazo de retirada, ainda que ele caia no mês seguinte. Mantenha em aberto os casos sem desfecho. Conte no máximo uma retirada por reserva, mesmo com vários canais de contato.
 
-**Quem se beneficiou?** Imagine 70 pessoas retirando um livro cada em um mês e 41 retirando dois cada no mês seguinte, com 100 reservas disponíveis em cada mês. As retiradas sobem para 82, mas menos pessoas levam livros. Entre as pessoas com reservas disponíveis, compare a proporção que retirou pelo menos um livro e confira quantas não retiraram nenhum. Se o acesso piorar para quem reserva pouco, reveja o objetivo antes de ampliar o serviço.
+Compare as retiradas por 100 reservas disponíveis com a meta de 80. Na [Evolução com o Ciclo de Reflexão](pt-rc.html#rc), compare os horários registrados com os relatos dos leitores sobre quando souberam e se podiam ir à biblioteca. A entrega do aviso por si só não comprova a retirada nem sua causa. Para testar o efeito da antecipação, compare grupos semelhantes com avisos habituais e imediatos no mesmo mês. Verifique se há diferenças no acesso à unidade antes de atribuir a mudança aos avisos. O RC ainda aguarda validação prática no projeto original.
 
-Na [Evolução, o Ciclo de Reflexão (RC)](pt-rc.html#rc) usa essas observações para reexaminar a premissa. É possível aprender enquanto se constrói. Não há calendário obrigatório nem exigência de IA ou de um fornecedor específico. O exemplo ilustra uma escolha e não valida o método na prática.
+**Limite da medida.** Com 100 reservas disponíveis em cada mês, 70 pessoas retirando um livro cada somam 70 retiradas. Apenas 41 pessoas retirando dois livros cada somam 82. É possível atingir a meta com menos pessoas retirando livros. Antes de concluir que o acesso melhorou, confira a proporção de leitores com reservas disponíveis que retiraram pelo menos um livro. Se essa proporção cair, quem responde pelos empréstimos deve rever o objetivo no TC antes de ampliar o serviço. Atingir a meta de retiradas por si só não resolve a questão do acesso.
 
-### Uma opção de retirada à noite
+### Alternativa · retirada à noite
 
-Se [o novo objetivo](pt-tc.html#access) resistir ao exame, a biblioteca pode testar um plantão à noite antes de investir em armários de retirada. Quem responde pelos empréstimos verifica primeiro a escala e o tempo de deslocamento. Os leitores veem o prazo estendido no aviso. A equipe registra o horário da retirada e pergunta se seria possível ir no horário habitual. As 10 retiradas fora do horário pretendidas a cada 100 reservas disponíveis entram na conta das mesmas 80. Esse teste é uma possibilidade para o futuro, separada da entrega original.
+Se o horário impedir as visitas, [um objetivo revisto](pt-tc.html#access) pode justificar um plantão à noite antes de investir em armários de retirada. Quem responde pelos empréstimos verifica a escala e o tempo de deslocamento. O aviso informa o prazo estendido. A equipe registra o horário da retirada e pergunta se seria possível ir no horário habitual. As 10 retiradas fora do horário previstas a cada 100 reservas disponíveis entram na conta das mesmas 80. Essa opção é separada da entrega do exemplo.
 
 ## Como o IDSD surgiu na prática
 
