@@ -23,7 +23,9 @@ The team can compare records and question each other’s interpretations directl
 
 <h3>Example · pickup notices</h3>
 
-A library chose [immediate notices with a pickup deadline](en-07.html#chapter-07-3) on the premise that earlier warning would give enough readers time to visit. The target for next month is to raise pickups from 70 to **at least 80 per 100 ready holds**.
+A library intends to help more readers collect books before their holds expire. Its [working premise](en-tc.html#tc) is that learning too late prevents some otherwise feasible visits. The library chose [immediate notices with a pickup deadline](en-07.html#chapter-07-3) to give those readers time to plan.
+
+A separate prediction is that earlier notices alone could close the entire pickup gap. The target for next month is to raise pickups from 70 to **at least 80 per 100 ready holds**.
 
 A and B are alternatives for the same month. Each follows 100 distinct holds made ready that month through their deadlines, even into the next month. Include failed sends. Count each collected hold once from the checkout log.
 
@@ -31,7 +33,7 @@ In both alternatives, device timestamps show arrival before the deadline for not
 
 <!-- example -->
 
-**A · Confirmation.** Readers who previously missed pickup say earlier warning helped them plan. The circulation lead confirms a narrow intention for the next month: keep giving readers time to plan a visit. The service met its target and those readers describe a concrete use for the extra time. Keeping the current service is reversible and requires no new investment.
+**A · Confirmation.** Readers who previously missed pickup say earlier warning helped them plan. The circulation lead retains the original intention and the same target of at least 80. The service met the target. These accounts support the working premise about late discovery for some readers. That completes the decision to keep giving readers time to plan. Keeping the current service is reversible and requires no new investment.
 
 The sample size and selection are unknown. Before generalizing, the circulation lead seeks accounts from people who missed pickup too and checks whether the mix of readers changed or staff also called to follow up. Either could help explain the 82 pickups. Even if calls helped, time to plan would still matter to those readers. Whether notices alone would suffice is a separate, open question. Investigate it before dropping any phone support.
 
@@ -41,7 +43,7 @@ The sample size and selection are unknown. Before generalizing, the circulation 
 
 **B · Contrary evidence.** The 29 expired holds belonged to 29 different readers. Alongside the device records, interviews show that 22 of the 29 report knowing the book was ready but working throughout opening hours. Their reports leave the timing of that knowledge unclear. The other seven cases remain unexplained.
 
-The circulation lead compares shifts with opening hours. If all 22 conflicts hold and hours stay fixed, recovering the other seven yields only 78 pickups. Earlier warning alone cannot reach 80 in this group. Extend the intention to include access for people who work during opening hours.
+The circulation lead compares shifts with opening hours. If all 22 conflicts hold and hours stay fixed, recovering the other seven yields only 78 pickups. Earlier warning alone cannot reach 80 in this group. That rules out the prediction even though some readers may still benefit. Extend the intention to include access for people who work during opening hours.
 
 In [the next TC](en-tc.html#access), check whether travel after work would allow enough visits. If feasible, aim for 10 distinct after-hours pickups by otherwise excluded readers per 100 ready holds the following month. Ten is the gap from the baseline of 70. These pickups count toward the same 80. Check the total separately. Ten evening pickups with only 68 daytime pickups would still miss the target.
 
