@@ -4,7 +4,7 @@ export const editions = {
     skip: 'Ir para o conteúdo', contents: 'Índice', chaptersLabel: 'Capítulos', opening: 'Abertura',
     field: 'Guia de desenvolvimento de produtos',
     caption: link => `No Ciclo de Tangibilidade, em azul, ${link('tc', 'defina a meta de retiradas')}. A sobreposição das curvas ilustra a Produção, em que a equipe pode ${link('chapter-07', 'criar um serviço para avisar os leitores mais cedo')}. No Ciclo de Reflexão, em laranja, ${link('rc', 'investigue por que alguns leitores não buscaram os livros')}. Se os leitores relatarem que o trabalho impediu a visita, confira os turnos e reavalie o horário de atendimento.`,
-    TC: ['Mais livros retirados', 'Neste exemplo, 30 reservas venceram, uma por leitor. Dos 30 leitores, 20 disseram que souberam tarde demais.', 'Avisar antes daria tempo de ir? 15 dos 20 dizem que sim. Sobre os outros cinco, não sabemos.', 'De 70 para pelo menos 80 retiradas por 100 reservas disponíveis no próximo mês'],
+    TC: ['Mais livros retirados', 'Das 100 reservas disponíveis, 70 terminaram em retirada e 30 reservas venceram, uma por leitor. Dos 30 leitores, 20 disseram que souberam tarde demais.', 'Avisar antes daria tempo de ir? 15 dos 20 dizem que sim. Sobre os outros cinco, não sabemos.', 'De 70 para pelo menos 80 retiradas por 100 reservas disponíveis no próximo mês'],
     RC: [
       ['82 retiradas · 18 vencidas', '71 retiradas · 29 vencidas'],
       ['Leitores dizem que o tempo extra ajudou na visita.', '29 reservas vencidas, uma por leitor. 22 dizem que sabiam da chegada do livro, mas trabalhavam durante todo o atendimento. Sete casos ficam em aberto.'],
@@ -23,7 +23,7 @@ export const editions = {
     skip: 'Skip to content', contents: 'Contents', chaptersLabel: 'Chapters', opening: 'Opening',
     field: 'A guide to product development',
     caption: link => `In the blue Tangibility Cycle, ${link('tc', 'set a pickup goal')}. The overlap illustrates Production, where the team can ${link('chapter-07', 'build a service that notifies readers sooner')}. In the orange Reflection Cycle, ${link('rc', 'check why pickups were missed')}. If readers report that work prevented a visit, check their shifts and reconsider opening hours.`,
-    TC: ['More books collected', 'In this example, 30 expired holds belonged to 30 different readers. Of these, 20 said they found out too late.', 'Would earlier notice have left time to visit? 15 of the 20 say yes. We don’t know whether the other five could have visited.', 'From 70 to at least 80 pickups per 100 ready holds next month'],
+    TC: ['More books collected', 'Of 100 ready holds, 70 led to pickups. The 30 expired holds belonged to 30 different readers. Of these, 20 said they found out too late.', 'Would earlier notice have left time to visit? 15 of the 20 say yes. We don’t know whether the other five could have visited.', 'From 70 to at least 80 pickups per 100 ready holds next month'],
     RC: [
       ['82 pickups · 18 expired', '71 pickups · 29 expired'],
       ['Readers say the extra time helped them visit.', '29 expired holds, one per reader. 22 say they knew the book was ready but worked throughout opening hours. Seven cases remain unexplained.'],

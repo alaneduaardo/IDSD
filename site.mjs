@@ -33,7 +33,11 @@ function renderSection(source, chapter, position, page, labels) {
     })
     const context = cycle === 'RC' ? `<p class="comparison">${labels.comparison}</p>` : ''
     const diagram = context + `<ol class="diagram" aria-label="${title}">${rows.join('')}</ol>`
-    body = body.replace('<ol>', diagram + '<ol>')
+    if (cycle === 'TC') {
+      body = body.replace('<!-- example -->', diagram)
+    } else {
+      body = body.replace('<ol>', diagram + '<ol>')
+    }
   }
   return `<section id="${id}">
     <h2><a href="#${id}">${title}</a></h2>
