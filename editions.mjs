@@ -9,7 +9,7 @@ export const editions = {
       ['82 retiradas · 18 vencidas', '71 retiradas · 29 vencidas'],
       ['Leitores dizem que o tempo extra ajudou na visita.', '29 reservas vencidas, uma por leitor. 22 dizem que sabiam da chegada do livro, mas trabalhavam durante todo o atendimento. Sete casos ficam em aberto.'],
       ['Os relatos sustentam a premissa. A causa continua em aberto.', 'Se os conflitos se confirmarem e o horário não mudar, o máximo nesse grupo é 78 (71 + 7).'],
-      ['Mantenha o aviso antecipado.', 'Confira os turnos e reavalie o acesso depois do trabalho.']
+      ['Mantenha o tempo para planejar a visita. Verifique se os avisos sozinhos bastam.', 'Confira os turnos e reavalie o acesso depois do trabalho.']
     ],
     comparison: 'Mesmo mês, dois cenários · 100 reservas disponíveis em cada um · meta de pelo menos 80 retiradas',
     map: 'Três momentos', here: 'Nesta página',
@@ -28,7 +28,7 @@ export const editions = {
       ['82 pickups · 18 expired', '71 pickups · 29 expired'],
       ['Readers say the extra time helped them visit.', '29 expired holds, one per reader. 22 say they knew the book was ready but worked throughout opening hours. Seven cases remain unexplained.'],
       ['The accounts support the premise. Causation remains open.', 'If the conflicts hold and hours stay the same, this group can reach at most 78 (71 + 7).'],
-      ['Keep the earlier notice.', 'Check shifts and reconsider access after work.']
+      ['Keep giving readers time to plan. Check whether notices alone suffice.', 'Check shifts and reconsider access after work.']
     ],
     comparison: 'Same month, two alternatives · 100 ready holds each · target of at least 80 pickups',
     map: 'Three moments', here: 'On this page',

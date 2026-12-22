@@ -31,7 +31,9 @@ In both alternatives, device timestamps show arrival before the deadline for not
 
 <!-- example -->
 
-**A · Confirmation.** Readers who previously missed pickup say earlier warning helped them plan. Their accounts support retaining the intention to give readers time to visit. The sample size and selection are unknown. Before generalizing, the circulation lead seeks accounts from people who missed pickup too and checks whether the mix of readers changed or staff also called to follow up. Either could help explain the 82 pickups. Record the support and uncertainty without attributing the gain to notices alone.
+**A · Confirmation.** Readers who previously missed pickup say earlier warning helped them plan. The circulation lead confirms a narrow intention for the next month: keep giving readers time to plan a visit. The service met its target and those readers describe a concrete use for the extra time. Keeping the current service is reversible and requires no new investment.
+
+The sample size and selection are unknown. Before generalizing, the circulation lead seeks accounts from people who missed pickup too and checks whether the mix of readers changed or staff also called to follow up. Either could help explain the 82 pickups. Even if calls helped, time to plan would still matter to those readers. Whether notices alone would suffice is a separate, open question. Investigate it before dropping any phone support.
 
 ### Revision · access outside working hours
 

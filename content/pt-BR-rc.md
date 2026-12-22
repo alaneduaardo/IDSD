@@ -31,7 +31,9 @@ Nos dois cenários, os horários registrados nos aparelhos indicam que os avisos
 
 <!-- example -->
 
-**A · Confirmação.** Leitores que antes perdiam o prazo dizem que o aviso antecipado ajudou a planejar a visita. Os relatos sustentam a intenção de dar tempo para a retirada. Não se sabe quantos leitores responderam nem como foram escolhidos. Antes de generalizar, a pessoa responsável pelos empréstimos ouve também quem perdeu o prazo e verifica se o perfil dos leitores mudou ou se a equipe também telefonou para reforçar o aviso. Ambos os fatores poderiam ajudar a explicar as 82 retiradas. Registre as evidências e as dúvidas sem atribuir o ganho apenas aos avisos.
+**A · Confirmação.** Leitores que antes perdiam o prazo dizem que o aviso antecipado ajudou a planejar a visita. Quem responde pelos empréstimos confirma uma intenção específica para o mês seguinte: continuar dando tempo para planejar a visita. O serviço atingiu a meta e esses leitores descrevem um uso concreto do tempo extra. Manter o serviço atual é uma decisão reversível e dispensa novo investimento.
+
+Não se sabe quantos leitores responderam nem como foram escolhidos. Antes de generalizar, a pessoa responsável pelos empréstimos ouve também quem perdeu o prazo e verifica se o perfil dos leitores mudou ou se a equipe também telefonou para reforçar o aviso. Ambos os fatores poderiam ajudar a explicar as 82 retiradas. Mesmo que as ligações tenham ajudado, o tempo para planejar ainda seria importante para esses leitores. Ainda não se sabe se os avisos sozinhos bastariam. Investigue essa questão antes de suspender qualquer apoio por telefone.
 
 ### Revisão · acesso depois do trabalho
 
