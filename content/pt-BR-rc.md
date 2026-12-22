@@ -2,23 +2,49 @@
 
 ### RC — Ciclo de Reflexão
 
-O leitor recebe o aviso na terça de manhã e mesmo assim perde o prazo de quarta. A biblioteca resolveu o problema certo? O Ciclo de Reflexão (RC) usa o que se aprende com o produto em uso para reexaminar a decisão que levou a ele.
+A Evolução é o momento da metodologia Intent-Driven Software Development (IDSD) em que a equipe usa evidências do produto em uso para confirmar ou rever a intenção original. O Ciclo de Reflexão (RC) relaciona o que aconteceu na Produção às premissas do objetivo definido no Ciclo de Tangibilidade (TC).
 
-A biblioteca fictícia passou a [avisar mais cedo e informar o prazo de retirada](pt-07.html#chapter-07-3). A hipótese era simples. Se muitos leitores perdiam o prazo por saberem tarde demais, avisar antes poderia elevar as retiradas de 70 para **pelo menos 80 retiradas por 100 reservas disponíveis**. Nas entrevistas iniciais, 15 dos 20 leitores que souberam tarde demais disseram que poderiam ter ido se soubessem antes. Sobre os outros cinco, não sabemos.
+Comece pelo objetivo, pelo público a que ele se aplica, pelo período e pelas regras de contagem. Registre a decisão em análise e a premissa que a justificou.
 
-Compare **dois resultados possíveis para o mesmo mês após a entrega**. Em cada cenário, acompanhe as 100 reservas distintas que ficaram disponíveis naquele mês até os respectivos prazos, mesmo que terminem no mês seguinte. Inclua as falhas de envio. Conte cada reserva retirada uma única vez, por mais avisos que tenham sido enviados.
+1. **Sinal.** Registre o que aconteceu e a origem da evidência. Compare dados de uso, incidentes e relatos com o resultado esperado.
+2. **Interpretação.** Confira o que cada fonte permite afirmar, quem ficou de fora dos dados e que outras explicações são plausíveis.
+3. **Aprendizado.** Identifique a premissa que as evidências sustentam ou põem em dúvida. Explicite as incertezas.
+4. **Decisão.** Registre a intenção confirmada ou revista, os motivos e a pessoa responsável.
 
-1. **Sinal.** Comece pelos empréstimos registrados. Em A, houve 82 retiradas. Em B, 71. Consulte também os dados de uso, os incidentes e os relatos. Nos casos com entrega confirmada, os horários registrados mostram que o aviso chegou ao aparelho antes do prazo. Se o fornecedor apenas aceitou o pedido, a entrega continua incerta. Mesmo a confirmação do aparelho não revela quando houve leitura nem se ainda dava tempo de ir.
-2. **Interpretação.** Em A, leitores que costumavam perder o prazo contam que o tempo extra ajudou a planejar a visita. Em B, as 29 reservas vencidas eram de 29 leitores diferentes. **22 dos 29** dizem que sabiam da chegada do livro, mas trabalhavam durante todo o horário de atendimento. Os relatos não indicam quando souberam. Os outros sete casos continuam sem explicação.
-3. **Aprendizado.** Em A, os relatos explicam como antecipar o aviso pode ter ajudado. Uma mudança no perfil dos leitores também pode ter afetado a contagem. Em B, imagine que a equipe confirme os 22 conflitos e mantenha o horário de atendimento. Mesmo que o aviso antecipado recuperasse as sete reservas restantes, esse grupo chegaria a apenas 78 retiradas. Ainda faltariam duas.
-4. **Intenção revista ou confirmada.** Em A, continue ajudando os leitores a planejar a visita e registre as novas evidências que sustentam a premissa. A confirmação é um resultado completo e dispensa uma nova funcionalidade. Em B, quem responde pelos empréstimos compara os turnos com os horários da biblioteca. Se houver conflito, vale reabrir o contraditório e ampliar a intenção para atender também a quem trabalha durante o expediente da biblioteca.
+**Investigue** quando o resultado ficar abaixo da meta e a causa for incerta. Busque evidências que permitam distinguir as explicações antes de mudar a premissa. Quanto maior o risco da decisão, mais sólidas devem ser as evidências. Continue investigando se uma explicação ainda não examinada puder inverter a decisão.
 
-### Quando a premissa muda?
+**Confirme** quando novas evidências sustentarem a premissa. Atingir a meta, por si só, não estabelece a causa. A confirmação encerra o ciclo e pode dispensar mudanças no produto.
 
-**Mantenha as 71 retiradas. Retire os relatos e os registros de entrega.** Agora há motivo para investigar. Confira as anotações do balcão, pergunte quando os leitores souberam e compare o tempo de deslocamento com o prazo de retirada. Só a contagem não revela o obstáculo. Os 22 relatos dão motivo para conferir os turnos. Confirmar os conflitos muda a decisão mesmo com a mesma contagem.
+**Revise** quando as evidências contradisserem a premissa. Leve a nova intenção ao TC para questionar a justificativa e definir um objetivo observável. A Produção então escolhe e entrega uma mudança cujos efeitos a equipe possa avaliar.
 
-No [próximo Ciclo de Tangibilidade (TC)](pt-tc.html#access), questione a nova premissa. Esses leitores conseguiriam chegar depois do trabalho? Se houver visitas viáveis em número suficiente, a equipe pode buscar 10 retiradas distintas fora do horário habitual por leitores antes excluídos, a cada 100 reservas disponíveis no mês seguinte. Elas contam para as mesmas 80. A equipe pode [testar um plantão à noite](pt-07.html#chapter-07-5) antes de investir em armários de retirada.
+A equipe pode comparar registros e questionar as interpretações dos colegas. A IA pode sugerir padrões ou alternativas. As pessoas conferem as fontes, avaliam as incertezas e respondem pela decisão. A reflexão pode ocorrer durante a Produção, sem calendário obrigatório.
 
-Sem IA, a equipe pode comparar entrevistas e empréstimos em duplas e questionar as explicações dos colegas. Uma ferramenta de IA pode sugerir alternativas, mas quem responde pelos empréstimos confere as evidências e assume a decisão. É possível aprender durante a Produção, sem calendário obrigatório.
+**Estágio do método.** O RC é uma proposta sem validação prática. O IDSD prevê mais confirmações do que revisões. Os exemplos fictícios a seguir não comprovam essa expectativa.
 
-**O RC continua sendo uma proposta sem validação prática.** A expectativa é que a confirmação seja mais frequente que a revisão. Os cenários fictícios não comprovam essa expectativa nem a eficácia do método.
+<h3>Exemplo · avisos de retirada</h3>
+
+Uma biblioteca escolheu [avisar de imediato e informar o prazo de retirada](pt-07.html#chapter-07-3). A premissa era que o aviso antecipado daria tempo de ir à biblioteca a um número suficiente de leitores. A meta para o mês seguinte é passar de 70 para **pelo menos 80 retiradas por 100 reservas disponíveis**.
+
+A e B são alternativas para o mesmo mês. Cada cenário acompanha 100 reservas distintas que ficaram disponíveis naquele mês até o vencimento, mesmo que o prazo termine no mês seguinte. Inclua as falhas de envio. Conte cada reserva retirada uma única vez pelo registro de empréstimos.
+
+Nos dois cenários, os horários registrados nos aparelhos indicam que os avisos com entrega confirmada chegaram antes do prazo. Se o provedor apenas aceitou o pedido de envio, a entrega continua incerta. Mesmo a confirmação do aparelho não revela quando a pessoa leu o aviso ou se podia ir à biblioteca.
+
+<!-- example -->
+
+**A · Confirmação.** Leitores que antes perdiam o prazo dizem que o aviso antecipado ajudou a planejar a visita. Os relatos sustentam a intenção de dar tempo para a retirada. Não se sabe quantos leitores responderam nem como foram escolhidos. Antes de generalizar, a pessoa responsável pelos empréstimos ouve também quem perdeu o prazo e verifica se o perfil dos leitores mudou ou se a equipe também telefonou para reforçar o aviso. Ambos os fatores poderiam ajudar a explicar as 82 retiradas. Registre as evidências e as dúvidas sem atribuir o ganho apenas aos avisos.
+
+### Revisão · acesso depois do trabalho
+
+**B · Investigação.** Com 71 retiradas e sem registros de entrega nem entrevistas, cabe verificar falhas de envio e perguntar quando os leitores souberam da disponibilidade. A contagem por si só não justifica ampliar o horário.
+
+**B · Evidência contrária.** As 29 reservas vencidas pertenciam a 29 leitores distintos. Além dos registros dos aparelhos, há relatos de 22 dos 29 leitores que dizem que sabiam da chegada do livro, mas trabalhavam durante todo o atendimento. Os relatos não esclarecem quando souberam. Os outros sete casos continuam sem explicação.
+
+Quem responde pelos empréstimos compara os turnos com o horário de atendimento. Se os 22 conflitos se confirmarem e o horário continuar igual, recuperar as outras sete retiradas levaria o total a apenas 78. Nesse grupo, só antecipar o aviso não basta para chegar a 80. Amplie a intenção para incluir o acesso de quem trabalha durante o atendimento.
+
+No [próximo TC](pt-tc.html#access), verifique se o tempo de deslocamento após o trabalho permitiria visitas suficientes. Se for viável, busque 10 retiradas distintas fora do horário habitual por leitores antes excluídos, a cada 100 reservas disponíveis no mês seguinte. Dez é a diferença entre as 70 retiradas iniciais e a meta. Essas retiradas contam para as mesmas 80. Confira também o total. Dez retiradas à noite e apenas 68 durante o dia ainda deixariam o resultado abaixo da meta.
+
+A pessoa responsável confere a escala da equipe antes de [testar um plantão à noite](pt-07.html#chapter-07-5) ou investir em armários de retirada. Confira os horários das retiradas e pergunte se a visita seria possível no horário habitual. O conflito de horários não permite prever quem usará o novo serviço.
+
+<h3>Aplicação em outro produto · agendamento de consultas</h3>
+
+Em um serviço de agendamento, compare as consultas realizadas com a meta do período original de marcação. A falta de registros de cancelamento exige investigação. Conflitos comprovados entre consultas e turnos de trabalho põem em dúvida a premissa de que bastam lembretes para reduzir as faltas. Verifique a viabilidade de outros horários antes de mudar a agenda.

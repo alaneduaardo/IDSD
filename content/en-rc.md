@@ -2,23 +2,49 @@
 
 ### RC — Reflection Cycle
 
-A reader gets the notice on Tuesday morning and still misses Wednesday’s deadline. Did the library solve the right problem? The Reflection Cycle (RC) brings evidence from a product in use back to the decision that shaped it.
+Evolution is the part of the Intent-Driven Software Development (IDSD) methodology in which a team uses evidence from a working product to confirm or revise its original intention. The Reflection Cycle (RC) connects what happened in Production to the assumptions behind the objective set in the Tangibility Cycle (TC).
 
-The fictional library built [earlier notices with a pickup deadline](en-07.html#chapter-07-3). The team assumed that many readers missed pickup because they heard too late. If so, earlier notices could raise pickups from 70 to **at least 80 per 100 ready holds**. In the original interviews, 15 of 20 readers who heard late thought they could have visited sooner. The other five remained an open question.
+Start with the objective, the people it concerns, the period and the counting rules. Record the decision under review and the premise that justified it.
 
-Compare **two possible outcomes for the same month after release**. Each follows 100 distinct holds that became ready that month through their deadlines, even into the following month. Include failed sends. Count each collected hold once, however many messages went out.
+1. **Signal.** Record what happened and where the evidence came from. Compare usage, incidents and feedback with the expected outcome.
+2. **Interpretation.** Check what each source can establish, whose experience is missing and which other explanations fit.
+3. **Learning.** Identify the premise that the evidence supports or challenges. State what remains uncertain.
+4. **Decision.** Record the confirmed or revised intention, the reasons and the person responsible.
 
-1. **Signal.** Start with the checkout record. In A, 82 holds ended in pickup. In B, 71 did. Check usage, incidents and feedback too. For the notices with confirmed delivery in these examples, the device timestamps precede the pickup deadlines. Acceptance alone leaves delivery unknown. Even a device receipt cannot tell us when someone read the notice or whether there was time to visit.
-2. **Interpretation.** In A, readers who used to miss pickup say the extra time helped them plan a visit. In B, the 29 expired holds belonged to 29 different readers. **22 of the 29** say they knew the book was ready but worked throughout opening hours. Their accounts do not establish when they found out. The other seven cases remain unexplained.
-3. **Learning.** In A, the accounts explain how earlier notice could have helped. A different mix of readers could also affect the total. In B, suppose the team confirms all 22 conflicts and keeps the same opening hours. Even if earlier notices recovered all seven unexplained misses, this group would reach only 78 pickups. That leaves two to go.
-4. **Revised or confirmed intent.** In A, keep helping readers plan a visit and record the fresh evidence supporting the working assumption. Confirmation is a complete outcome and requires no new feature. In B, the circulation lead checks shifts against opening hours. If they conflict, reopen the assumption and extend the intent to include access for people who work while the library is open.
+**Investigate** if the result falls short and the cause is unclear. Look for evidence that distinguishes the explanations before changing the premise. Match the strength of the evidence to the risk of the decision. Keep investigating if an unchecked explanation could reverse it.
 
-### When does the premise change?
+**Confirm** when fresh evidence supports the premise. Meeting a target alone cannot establish cause. Confirmation completes the cycle and may require no product change.
 
-**Keep the count at 71. Take away the interviews and the delivery records.** Now the team has a reason to investigate. Check the desk log, ask when readers found out and compare travel times with the last pickup window. The count alone cannot identify the obstacle. The 22 reports give the team a reason to check for schedule conflicts. Confirming those conflicts changes the decision even though the count stays the same.
+**Revise** when evidence contradicts the premise. Take the new intention into the TC to challenge its rationale and set an observable objective. Production then chooses and delivers a change whose effects the team can assess.
 
-In [the next Tangibility Cycle (TC)](en-tc.html#access), challenge the new premise. Could these readers get to the branch after work? If enough trips look feasible, aim for 10 distinct after-hours pickups by otherwise excluded readers per 100 ready holds the following month. They count toward the same 80. The team could [try a staffed evening window](en-07.html#chapter-07-5) before buying lockers.
+The team can compare records and question each other’s interpretations directly. AI can suggest patterns or alternatives. People verify sources, weigh uncertainty and own the decision. Reflection can overlap Production without a fixed schedule.
 
-Without AI, staff can compare interviews and checkout records in pairs and question each other’s explanations. An AI tool can suggest alternatives, but the circulation lead checks them against the evidence and owns the decision. Learning can overlap with Production without a fixed timetable.
+**Status.** The RC is a proposal awaiting practical validation. IDSD anticipates more confirmations than revisions. The fictional examples below cannot establish that expectation.
 
-**The RC remains a proposal awaiting practical validation.** The method anticipates that confirmation will be more common than revision. These fictional alternatives cannot establish that expectation or prove that the method works.
+<h3>Example · pickup notices</h3>
+
+A library chose [immediate notices with a pickup deadline](en-07.html#chapter-07-3) on the premise that earlier warning would give enough readers time to visit. The target for next month is to raise pickups from 70 to **at least 80 per 100 ready holds**.
+
+A and B are alternatives for the same month. Each follows 100 distinct holds made ready that month through their deadlines, even into the next month. Include failed sends. Count each collected hold once from the checkout log.
+
+In both alternatives, device timestamps show arrival before the deadline for notices with confirmed delivery. A provider may simply accept a request. Acceptance alone leaves delivery unknown. Even a device receipt cannot establish when someone read the notice or could visit.
+
+<!-- example -->
+
+**A · Confirmation.** Readers who previously missed pickup say earlier warning helped them plan. Their accounts support retaining the intention to give readers time to visit. The sample size and selection are unknown. Before generalizing, the circulation lead seeks accounts from people who missed pickup too and checks whether the mix of readers changed or staff also called to follow up. Either could help explain the 82 pickups. Record the support and uncertainty without attributing the gain to notices alone.
+
+### Revision · access outside working hours
+
+**B · Investigation.** With 71 pickups and no delivery records or interviews, the shortfall warrants checking send failures and asking when readers learned of availability. The count alone gives no reason to choose longer hours.
+
+**B · Contrary evidence.** The 29 expired holds belonged to 29 different readers. Alongside the device records, interviews show that 22 of the 29 report knowing the book was ready but working throughout opening hours. Their reports leave the timing of that knowledge unclear. The other seven cases remain unexplained.
+
+The circulation lead compares shifts with opening hours. If all 22 conflicts hold and hours stay fixed, recovering the other seven yields only 78 pickups. Earlier warning alone cannot reach 80 in this group. Extend the intention to include access for people who work during opening hours.
+
+In [the next TC](en-tc.html#access), check whether travel after work would allow enough visits. If feasible, aim for 10 distinct after-hours pickups by otherwise excluded readers per 100 ready holds the following month. Ten is the gap from the baseline of 70. These pickups count toward the same 80. Check the total separately. Ten evening pickups with only 68 daytime pickups would still miss the target.
+
+The lead checks staffing before [trying an evening window](en-07.html#chapter-07-5) or investing in lockers. Check pickup times and ask whether regular hours would have worked. A schedule conflict cannot predict who will use the new service.
+
+<h3>Transfer · appointment scheduling</h3>
+
+For a scheduling service, compare completed visits with the objective for the original booking period. Missing cancellation records call for investigation. Verified conflicts between appointment times and work shifts challenge the premise that reminders alone can reduce absences. Test the feasibility of different time slots before changing the schedule.

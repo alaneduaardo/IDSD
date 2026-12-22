@@ -56,6 +56,10 @@ function checkPage(source, language, i) {
     evidence.forEach((text, index) => ok(variants[index].includes(text), file + ' evidence ' + index))
   }
   if (i === 12) {
+    const example = language === 'en' ? '<h3>Example · pickup notices' : '<h3>Exemplo · avisos de retirada'
+    const boundary = source.indexOf(example)
+    ok(boundary > source.indexOf('<section id="rc">') && boundary < source.indexOf('<ol class="diagram"'), file + ' separate RC example')
+    requireText(language === 'en' ? '29 different readers' : '29 leitores distintos')
     const comparison = source.split('<ol class="diagram"')[1].split('</ol>')[0]
     const conditions = language === 'en'
       ? ['22 say they knew the book was ready', 'If the conflicts hold and hours stay the same']
