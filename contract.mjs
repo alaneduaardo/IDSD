@@ -59,7 +59,7 @@ function checkPage(source, language, i) {
     const example = language === 'en' ? '<h3>Example · pickup notices' : '<h3>Exemplo · avisos de retirada'
     const boundary = source.indexOf(example)
     ok(boundary > source.indexOf('<section id="rc">') && boundary < source.indexOf('<ol class="diagram"'), file + ' separate RC example')
-    requireText(language === 'en' ? '29 different readers' : '29 leitores distintos')
+    requireText(language === 'en' ? 'The 29 expired holds belonged to 29 different readers' : 'As 29 reservas vencidas pertenciam a 29 leitores distintos')
     const comparison = source.split('<ol class="diagram"')[1].split('</ol>')[0]
     const conditions = language === 'en'
       ? ['22 say they knew the book was ready', 'If the conflicts hold and hours stay the same']
@@ -88,7 +88,7 @@ function checkPage(source, language, i) {
       ? "at least 80 pickups per 100 holds ready for collection next month"
       : "pelo menos 80 retiradas em cada 100 reservas disponíveis no próximo mês"
     const goal = language === "en" ? "80 pickups per 100 ready holds next month" : objective
-    ok(source.split('<section id="tc">')[1].split("</section>")[0].split('</ol>')[1].includes(goal), file + " initial goal")
+    ok(source.split('<section id="tc">')[1].split("</section>")[0].split('</ol>').at(-1).includes(goal), file + " initial goal")
     ok(handoff.includes(objective), file + " objective")
   }
   if (i) {
@@ -103,16 +103,21 @@ function checkPage(source, language, i) {
     const caption = source.split('<figcaption>')[1].split('</figcaption>')[0]
     deepStrictEqual([...caption.matchAll(/href="([^"]+)"/g)].map(m => m[1]),
       [local[11] + '#tc', local[7] + '#chapter-07', local[12] + '#rc'])
-    ok(caption.includes(language === 'en' ? 'opening hours' : 'horário de atendimento'), file + ' revision')
-    ok(caption.includes(language === "en" ? "overlap illustrates Production" : "sobreposição das curvas ilustra a Produção"), file + " overlap")
+    ok(caption.includes(language === 'en' ? 'return to the TC' : 'voltar ao TC'), file + ' revision')
+    ok(caption.includes(language === "en" ? "At the overlap," : "Na sobreposição das curvas,"), file + " overlap")
     const legacy = JSON.parse(source.match(/const destinations = (.*)/)[1])
     for (const [j, ids] of topics.entries()) if (j) {
       for (const id of ids) strictEqual(legacy[id], local[j], file + ' legacy ' + id)
     }
     const path = source.split('id="moments">')[1].split('</section>')[0]
-    ok(path.includes(language === 'en' ? 'readers found out too late' : 'leitores souberam tarde demais'), file + ' discovery')
-    deepStrictEqual([...path.matchAll(/href="([^"]+)"/g)].map(m => m[1]),
+    requireText('Intent-Driven</em> Software Development (IDSD)')
+    requireText('href="' + local[10] + '#chapter-10-4"')
+    ok(path.includes(language === 'en' ? 'an observable objective' : 'um objetivo observável'), file + ' objective')
+    deepStrictEqual([...path.replace(/<noscript.*?<\/noscript>/g, '').matchAll(/href="([^"]+)"/g)].map(m => m[1]),
       [local[11] + '#tc', local[7] + '#chapter-07', local[12] + '#rc', local[4] + '#chapter-04'])
+  }
+  for (const id of topics[i].filter(id => id !== 'inicio')) {
+    requireText(`<noscript class="translation"><a lang="${other}" href="${alternate}#${id}"`)
   }
   const menu = source.split('<nav ')[1].split('</nav>')[0]
   deepStrictEqual([...menu.matchAll(/href="([^"]+)"/g)].map(m => m[1]),
@@ -120,9 +125,11 @@ function checkPage(source, language, i) {
   for (const dest of local) ok(menu.includes(`href="${dest}"`), file + ' menu ' + dest)
   requireText(i === 10 ? `class="action" href="${local[0]}"` : `rel="next" href="${local[i === 11 ? 7 : i === 12 ? 10 : i + 1]}"`)
   for (const [, target] of source.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    if (i === 9 && target === 'https://www.infoq.com/articles/real-options-enhance-agility/') continue
     if (i === 10 && target === 'https://github.com/alaneduaardo/IDSD/issues') continue
     if (target === '#main' || assets.includes(target) || target === alternate) continue
     const [dest, id] = target.split('#')
+    if (dest === alternate && topics[i].includes(id)) continue
     const j = local.indexOf(dest || file)
     ok(target && j >= 0 && (id === undefined || topics[j].includes(id)), file + ' invalid link ' + target)
   }

@@ -1,40 +1,38 @@
 # IDSD — Intent-Driven Software Development
 
-**IDSD** vem de *Intent-Driven Software Development*, desenvolvimento de software orientado pela intenção. É um método para decidir o que deve mudar na vida de quem usa o produto, construir o software e verificar se ele ajudou. Você pode usá-lo com ou sem IA.
+O IDSD é uma metodologia de desenvolvimento de software orientado pela intenção. A equipe define o que precisa mudar para as pessoas, cria um produto e verifica os efeitos, com ou sem inteligência artificial (IA).
 
-Imagine uma biblioteca onde muitos livros reservados ficam no balcão até o prazo vencer. A bibliotecária pede avisos mais rápidos. Mas de que adianta um aviso imediato para quem trabalha até a biblioteca fechar?
+Um recurso pode passar em todos os testes sem resolver o problema original. O IDSD liga cada decisão ao resultado pretendido e às evidências que justificariam revê-la.
 
-## O que é o IDSD
+## Finalidade e alcance
 
 ### Da intenção à escolha
 
-A biblioteca pode enviar todos os avisos no prazo e ainda assim devolver à estante a mesma quantidade de livros reservados. Como saber se a mudança deu certo? Para a equipe de empréstimos, o que conta é o leitor sair da biblioteca com o livro que reservou. Isso muda tanto a solução quanto a maneira de avaliá-la.
+No Intent-Driven Software Development (IDSD), a **intenção** descreve uma mudança para alguém e por que ela importa. O objetivo torna a mudança observável. A solução é uma forma de buscá-la. Essa distinção permite trocar um recurso sem perder sua finalidade.
 
-No IDSD, **intenção** é o que alguém quer mudar e por que isso importa. “Agilizar os avisos” já aponta uma solução. “Ajudar o leitor a conseguir o livro que esperou” dá um motivo para comparar alternativas. O IDSD atua acima do ciclo de vida de desenvolvimento de software (SDLC). Você pode manter seu processo de entrega e suas ferramentas. Experimente responder no papel com um colega.
+O IDSD orienta decisões ao longo do ciclo de vida do desenvolvimento de software (SDLC). A equipe pode manter o processo de entrega e as ferramentas. Registre a premissa, quem responde pela escolha e o que levaria a revê-la. Confira o comportamento entregue em relação ao objetivo e reavalie a premissa diante de evidências contrárias.
 
-- **O que deve mudar e para quem?** Quem reserva um livro deve correr menos risco de perdê-lo por vencimento do prazo.
-- **O que impede a retirada?** Alguns ficam sabendo tarde demais. Outros trabalham durante todo o horário de atendimento.
-- **O que faria a equipe mudar de ideia?** Se os leitores já sabem a tempo, mas não conseguem ir, vale experimentar um horário mais amplo.
+**Primeira decisão.** Use um item de trabalho ou uma nota de projeto já existente. Um registro curto pode reunir a mudança pretendida, as evidências, a principal objeção, o objetivo, o responsável e o motivo para rever a escolha. Não é preciso criar um formulário. Um teste reversível pode avançar quando o benefício plausível justifica o risco e a equipe consegue detectar danos. Investigue mais se uma explicação alternativa plausível puder mudar uma decisão cara.
 
-Anote em qual resposta você está apostando, quem vai conferir e o que faria a equipe rever a escolha. Guarde essa anotação junto com a mudança entregue. Os números do guia são fictícios e ilustram esse raciocínio. Você não precisa de nenhum aplicativo ou fornecedor específico.
+**Exemplo fictício · reservas.** A intenção é facilitar a retirada de livros antes do vencimento. Avisar mais cedo ajuda quem soube tarde demais. Ampliar o horário ajuda quem trabalha durante o atendimento. Para escolher, compare quando cada pessoa soube da disponibilidade e quando poderia ir.
 
 ## Os três níveis
 
 ### O que cada nível explica
 
-Alguém pede um teste do serviço de avisos. O teste pode passar assim que o serviço aceitar o pedido. Por que a equipe também precisa saber se ainda havia tempo para buscar o livro?
+O Intent-Driven Software Development (IDSD) distingue o raciocínio que orienta uma escolha, as atividades do ciclo de vida de desenvolvimento de software (SDLC) e as decisões concretas da entrega.
 
 - **Conceito.** O IDSD aborda duas questões complementares. A sequência natural descreve como a intenção ganha forma e evolui. A fundação de decisão orienta as escolhas ao longo de toda essa sequência.
 - **SDLC convencional.** Entre o conceito e a operação, os nomes das atividades, como análise, design e testes, ajudam a empresa a coordenar e registrar o trabalho. Por si só, dizem o que se faz. Deixam em aberto como escolher, por que escolher e como resolver conflitos concretos.
-- **Operação.** Aqui aparecem as responsabilidades de quem desenvolve e as dificuldades do trabalho real. Quem pode alterar o prazo de uma reserva? Como evitar que alguém receba um aviso depois de já ter retirado o livro?
+- **Prática.** As pessoas distribuem responsabilidades, resolvem conflitos e verificam o comportamento resultante.
 
-Às 17h55 o serviço aceita o pedido. O teste passa. A biblioteca fecha às 18h e o leitor está a meia hora dali. Além de manter o teste do serviço, a equipe pode conferir com o balcão quando o leitor soube da reserva e se ainda dava tempo de chegar.
+**Exemplo · serviço aprovado no teste.** O serviço aceita o aviso às 17h55. A biblioteca fecha às 18h. Quem está a meia hora dali não consegue retirar o livro. Mantenha o teste e verifique à parte se houve tempo para a visita.
 
 ## A sequência natural
 
 ### Três momentos do trabalho
 
-Os momentos descrevem a relação entre a intenção e o produto. A equipe pode estar repensando o prazo de retirada enquanto constrói o envio de avisos. Não há datas obrigatórias para passar de um momento a outro.
+No Intent-Driven Software Development (IDSD), os momentos descrevem a relação da intenção com o produto. Eles podem se sobrepor sem calendário fixo. IDSDLC é o nome provisório da camada de execução.
 
 | Momento | O que acontece | Camada abstrata | Na prática |
 | --- | --- | --- | --- |
@@ -42,25 +40,29 @@ Os momentos descrevem a relação entre a intenção e o produto. A equipe pode 
 | Produção | Construir o que ganhou forma | Metaestrutura do IDSDLC | Pilares e métodos de trabalho |
 | Evolução | Aprender com o produto e ajustá-lo | Ciclo de Reflexão (RC) | Métricas e processos de evolução |
 
-Pense em uma reserva. Na Conceitualização, a equipe pergunta se o leitor conseguiria buscar o livro caso soubesse antes. Na Produção, inclui a unidade e o prazo no aviso e cria uma forma de a equipe do balcão identificar falhas de envio. Na Evolução, compara o registro do empréstimo com o relato do leitor. O Ciclo de Reflexão é uma proposta para decidir quando essas evidências justificam uma mudança.
+O primeiro ciclo define um objetivo. A Produção entrega uma mudança e meios de observá-la. O segundo ciclo, ainda em avaliação, confronta a premissa com o uso real. Uma intenção revista inicia outro Ciclo de Tangibilidade.
 
-[Acompanhe a escolha](pt-tc.html#tc) das entrevistas até o objetivo, [veja o que a equipe constrói](pt-07.html#chapter-07-3) e [compare dois desfechos possíveis](pt-rc.html#rc). Cada ciclo responde a uma pergunta. O que vale a pena construir? O que aprendemos com o uso?
+**Exemplo · biblioteca.** [Definir uma meta de retiradas](pt-tc.html#tc), [entregar um serviço de avisos](pt-07.html#chapter-07-3) e [comparar dois resultados possíveis](pt-rc.html#rc).
 
 ## A fundação de decisão
 
-### O que permanece quando as ferramentas mudam?
+### Critérios para um princípio geral
 
-Retire a inteligência artificial (IA), os arquivos YAML e as etapas formais de aprovação. O que ainda orienta uma decisão? Para pertencer à fundação, uma estrutura precisa se manter nos três eixos ao mesmo tempo.
+No Intent-Driven Software Development (IDSD), a fundação de decisão reúne os princípios que a equipe pode levar de um projeto para outro. Ela ajuda a decidir quanta evidência buscar antes de assumir um compromisso. Um princípio só pertence à fundação se valer nas três dimensões ao mesmo tempo.
 
 - **Fase.** Vale nos requisitos, no design, no código e na operação?
 - **Executor.** Vale para uma pessoa iniciante, uma especialista e um sistema de IA?
 - **Domínio.** Vale em um site, um compilador, um fluxo de dados e um sistema embarcado?
 
-Uma prática que depende de uma fase, ferramenta, executor ou domínio pertence à operação. A escolha de um serviço de mensagens é operacional. A exigência de que alguém responda pela decisão continua valendo em qualquer um desses contextos.
+Uma prática que depende de uma fase, ferramenta, executor ou domínio pertence à operação.
+
+**Exemplo · responsabilidade.** A escolha de um serviço de mensagens é operacional. A exigência de que alguém responda pela decisão continua valendo em qualquer um desses contextos.
 
 ### Como descrever uma decisão
 
-Comece pelo que se sabe. Parte da incerteza vem da variabilidade dos acontecimentos (**aleatória**). Outra parte vem do que ainda se desconhece (**epistêmica**). Mesmo conhecendo a rotina de um leitor, é difícil prever um imprevisto. Já a dúvida sobre o horário em que o aviso chegou pode ser resolvida consultando o registro de entrega.
+Comece pelo que se sabe. Parte da incerteza vem da variabilidade dos acontecimentos (**aleatória**). Outra parte vem do que ainda se desconhece (**epistêmica**).
+
+**Exemplo · incerteza.** Mesmo conhecendo a rotina de um leitor, é difícil prever um imprevisto. Já a dúvida sobre o horário em que o aviso chegou pode ser resolvida consultando o registro de entrega.
 
 Considere o custo de errar e o de esperar, a facilidade de desfazer a escolha, o tempo e o custo para obter retorno e o grau de compromisso já assumido. Três **heurísticas** ajudam a combinar essas informações.
 
@@ -68,57 +70,55 @@ Considere o custo de errar e o de esperar, a facilidade de desfazer a escolha, o
 - Quanto mais difícil desfazer a escolha e maior o que está em jogo, mais cuidado o processo de decisão exige.
 - Quanto maior a lacuna de conhecimento e mais caro o compromisso seguinte, mais vale procurar evidências contra a premissa agora.
 
-### Quanta precisão se pode prometer?
+### Limites da precisão
 
 Declare o alcance de cada recurso. Um **modelo** é mensurável e verificável. Uma **heurística** ordena preferências, como nas três relações acima. Um **mnemônico** apenas ajuda a lembrar. Se usar uma fórmula, confira se as unidades dos dois lados são compatíveis. Uma conta que inventa precisão pode induzir mais erro do que admitir a dúvida, sobretudo quando outras decisões vão depender dela.
 
-Por exemplo, “avisar mais cedo dá tempo de buscar o livro” vira uma previsão verificável quando se conhece o tempo de deslocamento do leitor e a hora de fechamento. “Experimente primeiro a mudança mais barata de desfazer” ajuda a ordenar opções. “Quem, o quê, quando?” ajuda a lembrar os dados do aviso. Só a primeira frase traz uma previsão para testar.
+**Exemplo · previsão.** “Avisar mais cedo dá tempo de buscar o livro” vira uma previsão verificável quando se conhece o tempo de deslocamento do leitor e a hora de fechamento. “Experimente primeiro a mudança mais barata de desfazer” ajuda a ordenar opções. “Quem, o quê, quando?” ajuda a lembrar os dados do aviso. Só a primeira frase traz uma previsão para testar.
 
 Três regras valem em todo o trabalho. Preserve a intenção em cada transformação. Verifique toda afirmação. Identifique quem responde por cada decisão.
 
-Experimente tirar o prazo de um aviso para caber no limite de caracteres. A mensagem passa no teste de tamanho, mas deixa o leitor em dúvida. Quem responde pelos empréstimos pode pedir a alguém que planeje a visita só com o aviso em mãos. Esse teste simples liga a escolha das palavras à intenção original.
+**Exemplo · tamanho do aviso.** Retirar um prazo pode atender ao limite de caracteres e impedir que o leitor planeje a visita. Verifique se a mensagem sozinha permite esse planejamento.
 
 ## Os dois ciclos
 
 ### Como fechar o laço com ou sem IA
 
-O painel do fornecedor mostra 100 pedidos de envio aceitos. Dá para concluir que 100 leitores souberam a tempo? Uma pessoa pode ter várias reservas. O serviço pode aceitar o pedido e o aviso nunca chegar ao aparelho. Mesmo que chegue, pode ficar sem leitura.
+O Intent-Driven Software Development (IDSD) liga o planejamento às evidências de uso. IDSDLC é o nome provisório da camada de execução.
 
-**Sem IA**, um colega pode procurar um contraexemplo nos registros. **Com IA**, a equipe pode pedir hipóteses para explicar uma retirada perdida. Suponha que a resposta seja “o leitor ignorou o aviso”. Qual registro mostra que ele viu a mensagem? Se não houver nenhum, a pessoa responsável pelos empréstimos deixa a causa em aberto e ouve o leitor. Nos dois casos, é ela quem responde pela decisão.
+O Ciclo de Tangibilidade (TC) transforma uma intenção em objetivo observável. A Produção entrega uma mudança no produto. O Ciclo de Reflexão (RC) compara os efeitos com o objetivo e testa a premissa. Confirmar a intenção pode encerrar o ciclo. Revê-la inicia outro TC.
 
-Isso muda o produto. Na Produção, a equipe separa a situação do aviso do registro do empréstimo. Na Evolução, conta cada reserva retirada uma única vez. Se uma pessoa reservar vários livros, cada reserva terá seu próprio desfecho.
+**Sem inteligência artificial (IA)**, um colega pode buscar contraexemplos nos registros originais. **Com IA**, um modelo pode sugerir explicações concorrentes ou testes. Nos dois casos, pessoas verificam as afirmações de forma independente, identificam o responsável pela decisão e deixam em aberto as explicações sem respaldo.
 
-A intenção ganha forma no TC, a produção entrega o produto e o RC traz o aprendizado de volta. Quando algo muda, o próximo TC conduz a nova decisão à produção. O RC tem antecedentes em PDCA (Deming), OODA (Boyd), aprendizagem de ciclo duplo (Argyris) e construir, medir e aprender (Lean Startup). Ainda é uma proposta sem exercício prático na evolução do projeto de origem. O exemplo ilustra o raciocínio e deixa essa validação em aberto.
+O RC se inspira em planejar, fazer, verificar e agir (Deming), observar, orientar, decidir e agir (Boyd), aprendizagem de ciclo duplo (Argyris) e construir, medir e aprender (Lean Startup). A validação prática continua em aberto.
 
-### Dá para recuperar um rascunho perdido?
+### Exemplo fictício · recuperação de rascunhos
 
-Alguém pede um botão maior para salvar textos. Que perda essa pessoa quer evitar? Veja uma investigação possível.
+Um pedido para ampliar o botão Salvar parte da premissa de que as pessoas perdem alterações porque não encontram o botão.
 
-1. **Conceitualização.** Uma autora conta que o trem entrou num túnel e o rascunho sumiu. Desligue a internet depois de salvar. Se as alterações seguintes se perderem mesmo quando ela aperta o botão, aumentar o botão não basta. Combine um objetivo verificável. Depois de perder a conexão e reabrir o aplicativo no mesmo aparelho, a autora consegue recuperar toda alteração indicada como salva.
+1. **Conceitualização.** Desligue a internet depois de salvar. Se as alterações seguintes se perderem mesmo quando a autora aperta o botão, aumentar o botão não basta. Combine um objetivo verificável. Depois de perder a conexão e reabrir o aplicativo no mesmo aparelho, a autora consegue recuperar toda alteração indicada como salva.
 2. **Produção.** Grave uma cópia local antes de exibir “Salvo neste aparelho”. Oriente o suporte a ajudar na recuperação. Para testar, desligue a internet, digite uma frase inédita, aguarde a confirmação e feche o aplicativo. Abra de novo sem conexão e compare o texto palavra por palavra.
 3. **Evolução.** Convide quem relatou perdas a recuperar um rascunho. Talvez o texto esteja intacto, mas a autora o procure em outro aparelho. O teste passa e a sensação de perda continua. Antes de investir em sincronização, a pessoa responsável pelo produto pode rever com os autores o que o aplicativo deve garantir.
 
-**Monte sua [matriz de produção](pt-07.html#chapter-07).** No papel, reserve uma linha para cada compromisso com a autora. Faça três colunas. Em Produto, escreva o que a autora pode esperar. Em Tecnologia, como o aplicativo garante isso. Em Processo, quem cuida das exceções. Leia uma linha inteira com a equipe.
+**[Matriz de produção](pt-07.html#chapter-07).** Uma promessa envolve três decisões.
 
 - **Produto.** Toda alteração confirmada pode ser recuperada neste aparelho.
-- **Tecnologia.** O espaço em disco pode acabar antes da gravação da cópia.
-- **Processo.** O suporte pede que a autora reabra o aplicativo. Isso pode apagar a única cópia do texto.
+- **Tecnologia.** Grave localmente antes de confirmar. O espaço em disco pode acabar antes da gravação da cópia.
+- **Processo.** O suporte confere se o texto foi salvo antes de recomendar que a autora reinicie o aplicativo. Reiniciar antes da hora pode apagar a única cópia do texto.
 
 A linha revela um conflito. Com o disco cheio, o aplicativo precisa suspender a confirmação, manter o texto aberto e permitir que a autora o copie para outro lugar. O suporte deve conferir se o texto foi salvo antes de sugerir que ela reinicie o aplicativo. Encha o disco num ambiente de teste e veja se o alerta aparece enquanto ainda dá para salvar o texto.
 
-Agora escolha um pedido da sua equipe. O que faria vocês decidirem construir outra coisa?
-
 ## O quarto pilar da decisão
 
-### Construir agora ou adiar?
+### Momento de assumir um compromisso
 
-Três dimensões determinam se dá para construir. A **tangibilidade** indica quanto do trabalho já se consegue conhecer. A **capacidade** indica se há meios de fazê-lo. O **tempo** delimita o que cabe no período disponível.
+No Intent-Driven Software Development (IDSD), a decisão de quando assumir um compromisso é distinta dos três pilares da execução, Produto, Tecnologia e Processo. Três dimensões determinam se dá para construir. A **tangibilidade** indica quanto do trabalho já se consegue conhecer. A **capacidade** indica se há meios de fazê-lo. O **tempo** delimita o que cabe no período disponível.
 
 Quando é viável, entra o quarto pilar, a decisão de **quando agir**. Avalie o custo de adiar combinando a velocidade com que se perde a possibilidade de voltar atrás e a importância das consequências. Trata-se de uma heurística. Conhecer a estrutura permite antecipá-la, mas só o custo de esperar justifica essa antecipação. Adiar uma estrutura já compreendida que ficará cara de mudar cria dívida.
 
-### Uma escolha que pode esperar
+### Exemplo · teste reversível
 
-E se só uma unidade precisar dos avisos nesta semana e outra aderir no mês que vem? Um teste no balcão pode revelar em um dia se há gente suficiente para atender às falhas. Assinar agora um contrato de vários anos com o fornecedor pode encarecer uma mudança que o teste indicar.
+Uma unidade precisa de avisos nesta semana e outra começa no próximo mês. Um teste no balcão pode revelar em um dia se há gente suficiente para atender às falhas. Assinar agora um contrato de vários anos com o fornecedor pode encarecer uma mudança que o teste indicar.
 
 Se cada regra de reserva chamar diretamente um fornecedor de mensagens, mudar de fornecedor exigirá rever todas as regras. Pelo princípio da inversão de dependência (DIP), a equipe pode definir agora a operação de avisar o leitor e fazer os serviços concretos se adaptarem a ela. Assim preserva a possibilidade de escolher ou trocar o canal mais tarde, com menos retrabalho.
 
@@ -194,61 +194,65 @@ Se o horário impedir as visitas, [um objetivo revisto](pt-tc.html#access) pode 
 
 ### O que a equipe sabia na hora da decisão
 
-O IDSD surgiu por indução. Decisões reais em um projeto de software sugeriram princípios que talvez valham em outros contextos. Um registro feito antes de conhecer o resultado preserva os motivos da escolha e as alternativas descartadas. O histórico de alterações no código pode ajudar a localizar essa decisão no tempo.
+O Intent-Driven Software Development (IDSD) surgiu por indução. Decisões reais em um projeto de software sugeriram princípios que talvez valham em outros contextos. Um registro feito antes de conhecer o resultado preserva os motivos da escolha e as alternativas descartadas. O histórico de alterações no código pode ajudar a localizar essa decisão no tempo. Os exemplos públicos ilustram o raciocínio. Eles não demonstram que o método melhorou um produto real.
 
-Veja como a equipe da biblioteca fictícia poderia explicar a escolha antes de entregar a primeira versão.
+**Exemplo fictício · registro anterior à entrega.**
 
-> Vamos testar o aviso imediato. Em 15 das 30 reservas vencidas, os leitores disseram que teriam conseguido ir se soubessem antes. Vamos adiar a abertura à noite porque ela exige outro turno. Se os leitores souberem a tempo e ainda assim não puderem ir, a pessoa responsável pelos empréstimos vai reavaliar o horário.
+Prioridade para avisos imediatos. Em 15 de 30 reservas vencidas, leitores relatam que saber antes daria tempo de ir. O atendimento à noite exige outro turno. A equipe de empréstimos reavaliará o horário se os leitores souberem a tempo e ainda assim não puderem ir.
 
-Mais tarde, os leitores relatam que trabalhavam durante todo o atendimento. Agora a equipe sabe qual premissa está em dúvida. Se a história fosse escrita só depois de ouvir esses relatos, abrir à noite poderia parecer a escolha óbvia desde o início.
+Conflitos de horário confirmados colocariam a premissa em dúvida. Registrar a justificativa original evita que uma escolha posterior pareça inevitável em retrospecto.
 
 ### O que um único projeto permite concluir
 
 Entregar uma funcionalidade representa um avanço no produto. Saber se o raciocínio que levou à escolha vale em outros contextos é uma questão à parte, mesmo que o produto fique inacabado. Um exercício no papel ilustra um princípio. Uma decisão real em outro domínio, como o projeto de um compilador, pode revelar até que ponto esse princípio depende do primeiro projeto.
 
-A biblioteca ilustra uma dessas distinções. A equipe já sabe o que um aviso precisa fazer. Se o adiamento encarecer mudanças futuras, definir a estrutura agora pode preservar a liberdade de escolher o fornecedor mais tarde.
+**Exemplo · flexibilidade.** A equipe de uma biblioteca já sabe o que um aviso precisa fazer. Se o adiamento encarecer mudanças futuras, definir a estrutura agora pode preservar a liberdade de escolher o fornecedor mais tarde.
 
-No exemplo do editor de textos, o registro poderia dizer “Escolhemos a recuperação local porque há perdas sem conexão. Adiamos a sincronização porque ninguém relatou troca de aparelho.” O primeiro relato de troca já daria motivo para rever a escolha.
+**Exemplo · editor offline.** Perdas sem conexão justificam recuperação local. Evidências de troca de aparelho levariam a rever o adiamento da sincronização.
 
 ## Ideias que vieram antes
 
 ### O que aproveitar de cada referência
 
+O Intent-Driven Software Development (IDSD) incorpora ideias sobre atraso, incerteza e escolhas reversíveis. Essas influências ajudam a explicar o método, mas não o validam.
+
 - **Donald Reinertsen, *The Principles of Product Development Flow*.** É a referência para tratar filas, custo do atraso, tamanho de lote e CD3, a comparação do custo do atraso dividido pela duração do trabalho.
 - **John Boyd, OODA.** Observar, orientar-se, decidir e agir chama a atenção para o tempo que se leva para completar uma decisão.
 - **Dave Snowden, Cynefin.** O contexto importa. Reduzir toda incerteza a um único número esconde diferenças como a que existe entre variabilidade e falta de conhecimento.
-- **Beck e Matts, opções reais.** Ciclos curtos permitem obter informação a baixo custo enquanto ainda há alternativas.
+- **Ciclos curtos e opções reais.** Ciclos curtos de aprendizado, uma influência de Kent Beck, permitem obter informação a baixo custo. [Olav Maassen e Chris Matts](https://www.infoq.com/articles/real-options-enhance-agility/) descrevem como preservar opções permite incorporar novas informações às decisões.
 - **Jeff Bezos, portas de uma ou duas vias.** A possibilidade de desfazer uma escolha ajuda a calibrar o cuidado que ela merece, junto com o que está em jogo.
 
 ### Onde termina a automação
 
-“Avisar a tempo” deixa uma escolha em aberto. Se o envio falhar, o sistema deve acionar o balcão na hora ou tentar outro canal primeiro? Um gerador poderia implementar qualquer uma das regras. Cabe à equipe decidir qual delas ainda dá tempo para a visita e como descobrir se errou.
+Gerar código a partir de uma intenção deixa escolhas em aberto. Cabe às pessoas definir a implementação e verificar seus efeitos.
 
-As experiências com arquitetura e desenvolvimento orientados por modelos (MDA e MDD), engenharia de software assistida por computador (CASE) e linguagens de quarta geração (4GL) alertam para os fracassos recorrentes da promessa de converter especificações em código automaticamente. No IDSD, uma mesma intenção admite soluções diferentes. Escolher entre elas, testar a justificativa e assumir a decisão continuam sendo parte do trabalho, mesmo quando uma ferramenta gera o código.
+As experiências com arquitetura e desenvolvimento orientados por modelos (MDA e MDD), engenharia de software assistida por computador (CASE) e linguagens de quarta geração (4GL) levam o IDSD a investigar quais decisões a especificação consegue resolver antes de gerar código. No IDSD, uma mesma intenção admite soluções diferentes. Escolher entre elas, testar a justificativa e assumir a decisão continuam sendo parte do trabalho, mesmo quando uma ferramenta gera o código.
 
 ## Questões em aberto
 
-### O que ainda precisa de experiência prática
+### Candidatos à fundação de decisão
 
-O RC ainda não foi validado na prática. Como uma equipe confirmaria ou reveria um axioma de trabalho durante a evolução de um produto real? A metaestrutura do IDSDLC ainda precisa passar por um teste em outro domínio. O ciclo e a metaestrutura continuam como candidatos à fundação. Os cenários da biblioteca ilustram as perguntas e não comprovam que essas propostas funcionam.
+No Intent-Driven Software Development (IDSD), o Ciclo de Reflexão (RC) confronta a intenção com o uso do produto. IDSDLC é o nome provisório da camada de execução. O RC ainda não foi validado na prática. Como uma equipe confirmaria ou reveria um [axioma de trabalho](pt-tc.html#tc), premissa aceita após o contraditório, durante a evolução de um produto real? A metaestrutura do IDSDLC ainda precisa passar por um teste em outro domínio. O ciclo e a metaestrutura continuam como candidatos à [fundação de decisão](pt-04.html#chapter-04), conjunto de princípios válidos em diferentes projetos. Os cenários da biblioteca ilustram as perguntas e não comprovam que essas propostas funcionam.
 
 ### Tensões da operação
 
-Imagine uma especificação que trate cada envio bem-sucedido como uma retirada. O relatório e o teste gerados a partir dela podem concordar em 100 retiradas quando só 70 livros saíram da biblioteca. Uma contagem independente no balcão revelaria o erro. Em que outras situações a equipe pode estar testando a mesma premissa duas vezes?
+Evidências independentes importam quando uma especificação gera a implementação e o teste.
+
+**Exemplo · erro de contagem.** Se a especificação equipara envio e retirada, os dois resultados gerados podem indicar 100 retiradas quando apenas 70 livros saíram. Uma contagem independente no balcão revela o erro.
 
 - Até onde vale comparar o desenvolvimento a um compilador? Em que ponto uma especificação tão precisa que gera o programa vira outra linguagem de programação?
-- Se uma única fonte de verdade gerar o código e também o resultado esperado nos testes, o que restará de independente no oráculo que deveria detectar o erro?
+- Se uma única fonte de verdade gerar o código e também o resultado esperado nos testes, o que restará de independente no oráculo de teste, a regra para determinar se o resultado está correto?
 - Quando uma ferramenta simplifica o código, que parte da dívida técnica desaparece e que parte apenas muda de lugar?
 - Como manter a fundação independente de modelos de linguagem (LLMs) se a flexibilidade desses modelos pode ser justamente o que diferencia a execução atual das antigas tentativas de geração automática?
 
 ### Técnicas que atravessam o trabalho
 
-A inversão de dependência, a prática de adiar o que ainda não é necessário (YAGNI) e os princípios de design SOLID são técnicas de software com raízes em decisões mais gerais. Em outros domínios, o pré-registro de hipóteses ou o rigor estatístico podem cumprir funções transversais. Resta investigar o que se mantém quando as técnicas mudam.
+A inversão de dependência (depender de abstrações), a prática de adiar o que ainda não é necessário (YAGNI) e os princípios SOLID de organização de responsabilidades e dependências no código são técnicas de software com raízes em decisões mais gerais. Em outros domínios, o pré-registro de hipóteses ou o rigor estatístico podem cumprir funções transversais. Resta investigar o que se mantém quando as técnicas mudam.
 
-O que o IDSD acrescenta ao desenvolvimento iterativo? A proposta é seguir o raciocínio nos dois sentidos. Escolha um detalhe, como o alerta de falha ao salvar, identifique a perda que ele evita e diga que evidência faria a equipe rever a escolha. Outras abordagens também permitem isso. Não há aqui evidência comparativa de que o IDSD faça melhor.
+O IDSD liga as decisões da intenção ao comportamento e dos efeitos observados de volta à premissa. Outros métodos iterativos também podem fazer isso. Não há evidência comparativa de superioridade.
 
 ### Como questionar o método
 
-Volte ao [teste de recuperação](pt-05.html#draft). Num computador compartilhado, o rascunho pode ficar à vista da próxima pessoa. O que a equipe presumiu sobre a autora ou o aparelho sem conferir? Que teste você faria?
+**Exemplo de objeção.** O [teste de recuperação](pt-05.html#draft) pressupõe uso exclusivo do aparelho. Em um computador compartilhado, verifique se outra pessoa consegue abrir o rascunho. Uma recuperação bem-sucedida pode expor texto privado.
 
 Para contribuir, [consulte as discussões nas issues do IDSD no GitHub](https://github.com/alaneduaardo/IDSD/issues). Entre na sua conta do GitHub para comentar em uma que trate do assunto ou abrir outra. Cite o trecho, descreva uma situação em que a orientação falha e diga o que permitiria distinguir sua explicação da original. Deixe de fora os dados privados.

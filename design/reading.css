@@ -327,3 +327,7 @@ blockquote { border-left: 3px solid var(--blue); margin: 1.5em 0; padding-left: 
 .intro a { color: var(--blue) }
 .bookmarks a { display: none }
 .bookmarks a:target { display: block; padding: 1rem; color: var(--blue); scroll-margin-top: 6rem }
+
+.translation { display: none }
+:target > .translation, :target > .margin > .translation { display: block; margin: .75rem 0; color: var(--blue) }
+.cover h1 { font-size: clamp(2.4rem, 6vw, 5.2rem) }

@@ -123,9 +123,16 @@ function edition(language, bookmarks) {
       </div>
       <div class="prose">${body}${onward}</div>
     </article>` : openingPage(false) + onward
+    const alternate = route(labels.other, n)
+    // Without scripts, expose a direct translation at the bookmarked heading.
+    const translated = content.replace(/<(section|article)(?: class="path")? id="([^"]+)">([\s\S]*?<\/h[12]>)/g,
+      (heading, tag, anchor) => heading + passageLink(anchor))
+    function passageLink(anchor) {
+      return `<noscript class="translation"><a lang="${labels.other}" href="${alternate}#${anchor}">${labels.languageName} ↔</a></noscript>`
+    }
     const layout = {
-      ...labels, index: index.join('\n'), home: page(0), content,
-      alternate: route(labels.other, n), bodyId: n ? '' : ' id="inicio"',
+      ...labels, index: index.join('\n'), home: page(0), content: translated,
+      alternate, bodyId: n ? '' : ' id="inicio"',
       prefix: n ? title + ' · ' : '', destinations: JSON.stringify(n === 5
         ? { tc: page('tc'), rc: page('rc'), 'ciclos-2': page('tc') }
         : n ? {} : destinations)
@@ -137,7 +144,7 @@ function edition(language, bookmarks) {
       ).join('\n')
       pages['index.html'] = template('template', {
         ...layout, bodyId: '', destinations: JSON.stringify(bookmarks),
-        content: `<noscript class="bookmarks">${fallback}</noscript>` + openingPage(true) + onward
+        content: `<noscript class="bookmarks">${fallback}</noscript>` + openingPage(true).replace('</h2>', '</h2>' + passageLink('moments')) + onward
       })
     }
   }
