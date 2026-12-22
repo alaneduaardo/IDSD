@@ -17,6 +17,8 @@ Start with the objective, the people it concerns, the period and the counting ru
 
 **Revise** when evidence contradicts the premise. Take the new intention into the TC to challenge its rationale and set an observable objective. Production then chooses and delivers a change whose effects the team can assess.
 
+**What changes in a revision.** Compare the old and new requirements. If a different implementation can deliver the same outcome to the same people under the same conditions, change the implementation in Production. If the evidence requires a new outcome, population or condition of access, revise that part of the intention in the TC. A failed prediction by itself settles neither decision.
+
 The team can compare records and question each other’s interpretations directly. AI can suggest patterns or alternatives. People verify sources, weigh uncertainty and own the decision. Reflection can overlap Production without a fixed schedule.
 
 **Status.** The RC is a proposal awaiting practical validation. IDSD anticipates more confirmations than revisions. The fictional examples below cannot establish that expectation.
@@ -43,7 +45,7 @@ The sample size and selection are unknown. Before generalizing, the circulation 
 
 **B · Contrary evidence.** The 29 expired holds belonged to 29 different readers. Alongside the device records, interviews show that 22 of the 29 report knowing the book was ready but working throughout opening hours. Their reports leave the timing of that knowledge unclear. The other seven cases remain unexplained.
 
-The circulation lead compares shifts with opening hours. If all 22 conflicts hold and hours stay fixed, recovering the other seven yields only 78 pickups. Earlier warning alone cannot reach 80 in this group. That rules out the prediction even though some readers may still benefit. The overall goal stays at 80. The revised intention now requires a pickup opportunity outside regular hours for people who cannot attend during them. A different notice provider would leave that requirement unmet.
+The circulation lead compares shifts with opening hours. If all 22 conflicts hold and hours stay fixed, recovering the other seven yields only 78 pickups. Earlier warning alone cannot reach 80 in this group. The premise that some readers benefit can still hold. What fails is the assumption that access within existing hours is sufficient. The overall goal stays at 80. The revised intention now requires a pickup opportunity outside regular hours for people who cannot attend during them. A different notice provider would leave that requirement unmet.
 
 In [the next TC](en-tc.html#access), check whether travel after work would allow enough visits. If feasible, aim for 10 distinct after-hours pickups by otherwise excluded readers per 100 ready holds the following month. Ten is the gap from the baseline of 70. These pickups count toward the same 80. Check the total separately. Ten evening pickups with only 68 daytime pickups would still miss the target.
 

@@ -17,6 +17,8 @@ Comece pelo objetivo, pelo público a que ele se aplica, pelo período e pelas r
 
 **Revise** quando as evidências contradisserem a premissa. Leve a nova intenção ao TC para questionar a justificativa e definir um objetivo observável. A Produção então escolhe e entrega uma mudança cujos efeitos a equipe possa avaliar.
 
+**O que muda na revisão.** Compare os requisitos anteriores com os novos. Se outra implementação puder entregar o mesmo resultado às mesmas pessoas nas mesmas condições, mude a implementação na Produção. Se as evidências exigirem outro resultado, público ou condição de acesso, reveja essa parte da intenção no TC. Uma previsão frustrada, por si só, não decide a questão.
+
 A equipe pode comparar registros e questionar as interpretações dos colegas. A IA pode sugerir padrões ou alternativas. As pessoas conferem as fontes, avaliam as incertezas e respondem pela decisão. A reflexão pode ocorrer durante a Produção, sem calendário obrigatório.
 
 **Estágio do método.** O RC é uma proposta sem validação prática. O IDSD prevê mais confirmações do que revisões. Os exemplos fictícios a seguir não comprovam essa expectativa.
@@ -43,7 +45,7 @@ Não se sabe quantos leitores responderam nem como foram escolhidos. Antes de ge
 
 **B · Evidência contrária.** As 29 reservas vencidas pertenciam a 29 leitores distintos. Além dos registros dos aparelhos, há relatos de 22 dos 29 leitores que dizem que sabiam da chegada do livro, mas trabalhavam durante todo o atendimento. Os relatos não esclarecem quando souberam. Os outros sete casos continuam sem explicação.
 
-Quem responde pelos empréstimos compara os turnos com o horário de atendimento. Se os 22 conflitos se confirmarem e o horário continuar igual, recuperar as outras sete retiradas levaria o total a apenas 78. Nesse grupo, só antecipar o aviso não basta para chegar a 80. Isso descarta a previsão, ainda que alguns leitores possam se beneficiar. A meta geral continua em 80. A intenção revista passa a exigir uma oportunidade de retirada fora do horário habitual para quem não consegue ir nesse período. Trocar o provedor de avisos deixaria essa exigência sem resposta.
+Quem responde pelos empréstimos compara os turnos com o horário de atendimento. Se os 22 conflitos se confirmarem e o horário continuar igual, recuperar as outras sete retiradas levaria o total a apenas 78. Nesse grupo, só antecipar o aviso não basta para chegar a 80. A premissa de que alguns leitores se beneficiam pode continuar válida. O que cai é a suposição de que basta oferecer acesso no horário habitual. A meta geral continua em 80. A intenção revista passa a exigir uma oportunidade de retirada fora do horário habitual para quem não consegue ir nesse período. Trocar o provedor de avisos deixaria essa exigência sem resposta.
 
 No [próximo TC](pt-tc.html#access), verifique se o tempo de deslocamento após o trabalho permitiria visitas suficientes. Se for viável, busque 10 retiradas distintas fora do horário habitual por leitores antes excluídos, a cada 100 reservas disponíveis no mês seguinte. Dez é a diferença entre as 70 retiradas iniciais e a meta. Essas retiradas contam para as mesmas 80. Confira também o total. Dez retiradas à noite e apenas 68 durante o dia ainda deixariam o resultado abaixo da meta.
 
