@@ -134,6 +134,8 @@ Why build this first? In [Conceptualization](en-tc.html#objective), the fictiona
 
 IDSDLC is the provisional name for the method of putting IDSD into practice. Its underlying structure organizes three independent pillars in a matrix. Each pillar prompts questions that the team answers to define its own practice.
 
+Intent-Driven Software Development (IDSD) gives a team a way to move from intent to a product, then learn from that product. IDSDLC is its provisional execution structure. Teams use its questions to decide who does what, what the product must do and how technology supports it. The structure does not generate software or prescribe one universal process. Its value depends on the team's answers and on evidence from use.
+
 - **Process.** Who follows up on a failed delivery, and when do they step in?
 - **Product.** How much time does a reader need to have left to pick up the book?
 - **Technology (Tech).** How do we know whether the notice arrived and prevent duplicate messages?
@@ -145,6 +147,14 @@ A **cell** is where the answers affect one another. The first design promised to
 - **Process** puts the alert on the circulation librarian’s desk. The librarian checks the hold, tries the agreed backup channel and records the outcome.
 
 Check the decision against the intent. If a reader has to leave in ten minutes, the alert would come too late. Before the last pickup window the librarian reviews pending holds and intervenes sooner where necessary. If a visit is already impossible, record that constraint. Faster software alone cannot extend opening hours.
+
+**Carry the same questions to another product.**
+
+For a different product, keep the questions and replace the answers. In an offline writing app, a promise might be “your draft remains available after you close the app.” Product defines what “available” means to the writer. Technology stores and restores the draft. Process gives support a recovery path when restoration fails. If support cannot recover the draft, the team must decide whether to narrow the promise, improve recovery or add a backup before claiming success. The library's 15-minute alert is not a reusable rule. The relationship between promise, implementation and responsibility is.
+
+**Hand the evidence to Evolution.**
+
+Production makes the chosen behavior real and leaves observable evidence: the hold, notice status, alert and staff action. Evolution can compare that evidence with the objective and reader reports. Provider acceptance does not prove delivery. A delivered notice does not prove a pickup. The Reflection Cycle (RC) proposes how to interpret such evidence and decide whether to revisit an assumption. The original project has not yet exercised the RC as its product evolves.
 
 ### What can we generalize?
 

@@ -134,6 +134,8 @@ Por que começar por aí? Na [Conceitualização](pt-tc.html#objective), a bibli
 
 IDSDLC é o nome provisório da metodologia de execução. Sua metaestrutura organiza três pilares independentes em uma matriz. Cada pilar gera perguntas que a equipe responde para definir a própria prática.
 
+IDSD vem de Intent-Driven Software Development, desenvolvimento de software orientado pela intenção. A proposta oferece à equipe um caminho da intenção ao produto e, depois, ao aprendizado com esse produto. O IDSDLC é sua estrutura provisória de execução. A equipe usa suas perguntas para decidir quem faz o quê, o que o produto deve fazer e como a tecnologia dá suporte. A estrutura não gera software nem prescreve um processo universal. Seu valor depende das respostas da equipe e das evidências de uso.
+
 - **Processo.** Quem acompanha uma falha no envio e quando intervém?
 - **Produto.** Quanto tempo precisa sobrar para o leitor conseguir buscar o livro?
 - **Tecnologia (Tech).** Como saber se o aviso chegou e evitar repetições?
@@ -145,6 +147,14 @@ Uma **célula** é o ponto em que uma resposta afeta as outras. A primeira vers�
 - **Processo** encaminha o alerta a quem está de plantão no balcão de empréstimos. Essa pessoa confere a reserva, tenta o canal alternativo combinado e registra o resultado.
 
 Confira a decisão à luz da intenção. Se o leitor precisar sair em dez minutos, o alerta chegará tarde. Antes do último período de retirada, a pessoa de plantão revisa as pendências e antecipa o contato quando necessário. Se já for impossível ir à biblioteca, registra essa limitação. Acelerar o envio não amplia o horário de atendimento.
+
+**Leve as mesmas perguntas a outro produto.**
+
+Em outro produto, mantenha as perguntas e substitua as respostas. Em um aplicativo de escrita offline, uma promessa poderia ser: “seu rascunho continuará disponível depois que você fechar o aplicativo”. Produto define o que “disponível” significa para quem escreve. Tecnologia salva e restaura o rascunho. Processo oferece ao suporte um caminho de recuperação quando a restauração falha. Se o suporte não consegue recuperar o rascunho, a equipe precisa decidir se restringe a promessa, melhora a recuperação ou acrescenta um backup antes de declarar sucesso. O alerta de 15 minutos da biblioteca não é uma regra reutilizável. A relação entre promessa, implementação e responsabilidade é.
+
+**Entregue as evidências à Evolução.**
+
+A Produção torna o comportamento escolhido real e deixa evidências observáveis: a reserva, o estado do aviso, o alerta e a ação da equipe. A Evolução pode comparar essas evidências com o objetivo e os relatos dos leitores. A aceitação do pedido pelo fornecedor não prova a entrega. Um aviso entregue não prova a retirada. O Ciclo de Reflexão (RC) propõe como interpretar essas evidências e decidir se uma premissa deve ser revista. O projeto original ainda não aplicou o RC enquanto seu produto evolui.
 
 ### O que pode ser generalizado
 
