@@ -46,6 +46,8 @@ Na [Produção com o IDSDLC](pt-07.html#chapter-07), a equipe ainda precisa esco
 
 ### Dá para buscar o livro depois do trabalho?
 
+Imagine que a biblioteca passe a avisar mais cedo. Em [dois cenários possíveis depois da mudança](pt-rc.html#rc), os leitores retiram 82 ou 71 das próximas 100 reservas disponíveis. Mesmo 82 retiradas não revelam a causa do aumento. Os leitores souberam antes ou esse grupo tinha mais tempo livre? Compare quando souberam e quando podiam ir à biblioteca nos dois meses antes de atribuir a melhora ao serviço.
+
 Na [alternativa com 71 retiradas](pt-rc.html#revision), as 29 reservas vencidas são de leitores diferentes. Desses, 22 relatam que trabalhavam durante todo o atendimento. Quem responde pelos empréstimos compara turnos, tempo de deslocamento e horários propostos. Se o transporte parar cedo demais, abrir até mais tarde ainda pode excluir parte dessas pessoas.
 
 Se pelo menos dez visitas parecerem viáveis, a equipe pode buscar 10 retiradas distintas fora do horário habitual por leitores antes excluídos a cada 100 reservas disponíveis no mês seguinte. Elas contam para a meta geral de pelo menos 80. Ainda falta [escolher como oferecer acesso na Produção](pt-07.html#chapter-07-5).

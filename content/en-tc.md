@@ -46,6 +46,8 @@ In [Production with IDSDLC](en-07.html#chapter-07), the team still has to choose
 
 ### Can readers visit after work?
 
+Suppose the library tries earlier notices. In [two possible outcomes after release](en-rc.html#rc), readers collect either 82 or 71 of the next 100 ready holds. Even 82 cannot tell us what caused the increase. Did people learn sooner, or did this group simply have more time? Compare when readers knew and when they could travel in both months before crediting the service.
+
 In [the alternative with 71 pickups](en-rc.html#revision), the 29 expired holds belong to different readers. Of these, 22 report working throughout opening hours. The circulation lead compares shifts, travel time and proposed hours. If transport stops too early, opening later may still leave people out.
 
 If at least ten such visits look feasible, try for 10 distinct after-hours pickups by otherwise excluded readers per 100 holds ready the following month. These count toward the overall target of at least 80. The team still needs to [choose how to offer access in Production](en-07.html#chapter-07-5).
